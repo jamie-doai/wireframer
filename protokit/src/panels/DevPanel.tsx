@@ -1,0 +1,50 @@
+import { useState } from 'react'
+import { createPortal } from 'react-dom'
+import { prototype } from '../config/prototype'
+
+export function DevPanel() {
+  const [open, setOpen] = useState(false)
+
+  const entries: { label: string; value: string }[] = [
+    { label: 'name', value: prototype.name },
+    { label: 'nav', value: prototype.nav },
+    { label: 'layout', value: prototype.layout },
+    { label: 'data', value: prototype.data },
+    { label: 'analytics', value: String(prototype.analytics) },
+    { label: 'flows', value: prototype.flows.join(', ') },
+  ]
+
+  return createPortal(
+    <div className="fixed bottom-4 right-4 z-50">
+      {open ? (
+        <div className="border border-gray-400 bg-white">
+          <div className="flex items-center justify-between border-b border-gray-400 px-3 py-2">
+            <span className="text-xs font-medium text-gray-800">Active config</span>
+            <button
+              onClick={() => setOpen(false)}
+              className="text-xs text-gray-800 hover:underline"
+            >
+              close
+            </button>
+          </div>
+          <ul className="space-y-1 p-3">
+            {entries.map(({ label, value }) => (
+              <li key={label} className="flex items-baseline gap-2 text-xs">
+                <span className="w-16 shrink-0 text-gray-800">{label}</span>
+                <span className="bg-gray-100 px-2 py-0.5 text-gray-800">{value}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : (
+        <button
+          onClick={() => setOpen(true)}
+          className="border border-gray-400 bg-white px-3 py-1.5 text-xs text-gray-800 hover:bg-gray-100"
+        >
+          dev
+        </button>
+      )}
+    </div>,
+    document.getElementById('overlay')!,
+  )
+}

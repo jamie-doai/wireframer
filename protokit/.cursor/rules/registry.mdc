@@ -1,0 +1,72 @@
+---
+description: ProtoKit registry rules — active for all variant files
+globs: src/components/variants/**/*.tsx
+alwaysApply: false
+---
+
+# Registry Rules
+
+Every file in `src/components/variants/` must follow these rules.
+
+## Required meta export
+
+Every variant file must export a `meta` object as a named export:
+
+```ts
+export const meta = {
+  category: 'nav',       // matches the folder name
+  label: 'Top nav, logo left, links right',
+}
+```
+
+Without a `meta` export, the variant will not appear in the registry.
+
+## Naming convention
+
+Files and component names follow `{CategoryName}{Letter}`:
+- `NavA`, `NavB`, `NavC`
+- `HeroA`, `HeroB`
+- `LayoutFull`, `LayoutSidebar`, `LayoutDashboard`
+- `CardA`, `CardB`
+- `FormA`, `FormB`
+- `TableA`
+- `SidebarA`
+
+The letter increments for each new variant in a category. Do not reuse letters.
+
+## File structure
+
+```tsx
+// src/components/variants/nav/NavA.tsx
+
+export const meta = {
+  category: 'nav',
+  label: 'Top nav, logo left, links right',
+}
+
+type NavAProps = {
+  links: { label: string; href: string }[]
+}
+
+export function NavA({ links }: NavAProps) {
+  // ...
+}
+```
+
+Default export is also required for dynamic import compatibility:
+
+```tsx
+export default NavA
+```
+
+## Category rules
+
+| Folder | Purpose |
+|---|---|
+| `nav` | Top or sidebar navigation bars |
+| `layout` | Page layout wrappers (nav slot + main slot) |
+| `hero` | Full-width header/hero sections |
+| `card` | Card components for grids and lists |
+| `form` | Form layouts |
+| `table` | Data tables |
+| `sidebar` | Sidebar navigation panels |

@@ -1,0 +1,39 @@
+---
+description: ProtoKit config file rules — active for config files (stub, completed in T2)
+globs: src/config/**/*.ts
+alwaysApply: false
+---
+
+# Config File Rules
+
+## prototype.ts
+
+Required fields:
+
+```ts
+export const prototype = {
+  name: string,          // Display name shown in splash screen and dev panel
+  nav: string,           // Key from registry.nav
+  layout: string,        // Key from registry.layout
+  data: string,          // Key matching a file in /src/data/
+  analytics: boolean,    // Must be false unless PostHog is configured
+  flows: string[],       // Array of flow IDs from /src/flows/*.json — acts as a filter
+} as const
+```
+
+- `flows` is a filter, not a label. Only flows listed here appear on the flow selector.
+- Do not add fields not in this schema without updating this rule file.
+
+## registry.ts (Tier 0 only)
+
+In Tier 0, manually maintained. In Tier 1+, auto-assembled — do not edit by hand.
+
+Shape:
+
+```ts
+{
+  [category: string]: {
+    [componentName: string]: { label: string }
+  }
+}
+```

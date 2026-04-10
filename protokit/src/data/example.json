@@ -1,0 +1,33 @@
+{
+  "nav": {
+    "logo": "Acme Co",
+    "links": [
+      { "label": "Home", "href": "/" },
+      { "label": "Product", "href": "/product" }
+    ]
+  },
+  "product": {
+    "name": "Wireless Headphones",
+    "price": "$89",
+    "description": "Over-ear, noise cancelling headphones with a 30-hour battery and USB-C charging.",
+    "specs": [
+      "Bluetooth 5.0",
+      "30hr battery",
+      "USB-C charging",
+      "Foldable design"
+    ]
+  },
+  "cart": {
+    "items": [
+      { "name": "Wireless Headphones", "price": "$89", "qty": 1 }
+    ],
+    "subtotal": "$89",
+    "shipping": "$5",
+    "total": "$94"
+  },
+  "confirmation": {
+    "orderNumber": "ORD-00142",
+    "message": "Your order has been placed.",
+    "estimatedDelivery": "3–5 business days"
+  }
+}

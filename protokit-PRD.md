@@ -1,0 +1,456 @@
+# ProtoKit — Product Requirements Document
+
+**Version:** 2.0  
+**Status:** Planning  
+**Last Updated:** April 2026
+
+---
+
+## 1. Overview
+
+### 1.1 Product Summary
+
+ProtoKit is a local React boilerplate for building interactive lo-fi wireframe prototypes fast. One repo per client project — clone, scaffold, build. Screens are composed from a named component registry via Cursor chat. No backend, no design system overhead, no production tooling noise.
+
+### 1.2 Core Problem
+
+Existing prototyping tools are either too high-fidelity, too slow to iterate, or produce AI output that needs significant cleanup. ProtoKit fills the gap: interactive, clickable, clearly wireframe-grade, built fast from reusable parts.
+
+### 1.3 Success Criteria
+
+- A new prototype screen scaffolded in under 3 minutes via Cursor chat
+- Clients can navigate flows without developer guidance
+- All prototypes are visually consistent and unambiguously lo-fi
+- Agent defaults to existing components; new ones require explicit confirmation
+- Any prototype can be cloned and adapted without manual cleanup
+
+---
+
+## 2. Architecture Decisions
+
+| Decision | Choice | Rationale |
+|---|---|---|
+| Scope | One repo per client prototype | No cross-contamination, simpler scoping, easy to share |
+| Framework | Vite + React + TypeScript | Fast dev server, minimal config |
+| Routing | React Router v6 | Real URLs, back/forward, link-driven navigation |
+| Styling | Tailwind CSS (restricted palette) | Utility-first, minimal file count |
+| Config location | `/src/config/` | Inside Vite module graph — statically importable, TS-typed, hot-reloadable |
+| Registry | Auto-generated from variant `meta` exports | No manual JSON — variant files self-register |
+| Data | Static JSON in `/src/data/` | No backend, no API, fully controllable |
+| Variant switching | Set in `prototype.ts`, not at runtime | Removes dynamic import complexity; hot-reloads on file save |
+| Dev panel | Read-only active config display | Reference only — no live swapping |
+| Analytics | PostHog, env-var gated, added post-testing | Off by default, existing stack |
+| Diagrams | Mermaid | Flow visualisation, no extra dep |
+| Notes | Floating button + modal, page-level JSON | No DOM queries, no layout conflict with progress bar |
+
+---
+
+## 3. Two-Layer Agent Rail Architecture
+
+ProtoKit has two distinct layers of agent guidance serving different purposes, written at different times.
+
+### 3.1 Meta Rails — Building ProtoKit Itself
+
+Located in `.cursor/rules/`. Active when the developer is building or extending ProtoKit.
+
+Purpose: ensure ProtoKit is built consistently — correct file locations, naming conventions, Tailwind restrictions, registry pattern, no hardcoded data.
+
+Files:
+- `global.mdc` — always-on: palette restriction, no inline styles, no hardcoded data, no off-registry components
+- `registry.mdc` — auto-attached to `variants/**/*.tsx`: must export `meta` object, naming convention, category rules
+- `structure.mdc` — auto-attached to `config/**/*.ts`: schema shape, required fields
+
+Written in Tier 0, before any code.
+
+### 3.2 Internal Rails — Using ProtoKit to Build Prototypes
+
+Located at the repo root. Active when an agent scaffolds screens, flows, and components within a cloned client prototype.
+
+Purpose: guide the agent to reuse before generating, maintain flow integrity, keep `DECISIONS.md` current, enforce lo-fi constraints.
+
+Files:
+- `AGENTS.md` — behavioural rules for the scaffolding agent
+- `DESIGN.md` — visual rules, locked palette, forbidden styles
+- `SKILL-new-prototype.md` — scaffold a full prototype from scratch
+- `SKILL-new-screen.md` — add a screen to an existing prototype
+- `SKILL-new-flow.md` — add a user flow
+- `SKILL-new-component.md` — create a new variant (only triggered from SKILL-new-screen)
+
+Written in Tier 2, once the codebase structure is stable enough to reference accurately.
+
+### 3.3 Claude Code Skills — Building ProtoKit
+
+Located at `protokit/.claude/skills/`. Active when developing ProtoKit itself — adding variants, tracking tier progress, auditing style compliance.
+
+| Skill | Purpose | Priority |
+|---|---|---|
+| `/add-variant` | Prompts for category, label, and props — creates the variant file with correct naming, `meta` export, and file location | High |
+| `/tier-check` | Scans the codebase against the PRD tier feature list and reports what is built vs pending | High |
+| `/palette-audit` | Greps component files for off-palette classes, inline styles, shadows, and gradients — reports violations | Situational |
+| `/pre-client` | Runs the WARNINGS.md checklist: unattached screens, uncleared warnings, picsum dependency reminder | Situational |
+
+Note: the four prototype-scaffolding skills (`/new-prototype`, `/new-screen`, `/new-flow`, `/new-component`) also live in `.claude/skills/` and are detailed in section 3.2 and section 10.
+
+---
+
+## 4. Design Principles
+
+### 4.1 Wireframe-First Aesthetic
+
+**Locked palette:**
+- Background: `white`
+- Surfaces: `gray-100`, `gray-200`, `gray-300`
+- Text: `gray-800`
+- Borders: `gray-400`
+- Primary actions only: `gray-900`
+- No other colours permitted
+
+**Typography:** System font stack. No Google Fonts.
+
+**Forbidden (enforced via meta rails and DESIGN.md):**
+- Box shadows
+- Gradients
+- Colour outside locked palette
+- Inline styles
+- Animations or transitions (except functional state changes)
+- Rounded corners except where semantically required (avatar, pill badge)
+
+**Images:** Grayscale via Tailwind `grayscale`. All via `<ProtoImage>`.
+
+### 4.2 Minimal Code Surface
+
+- Tailwind utility classes only — no CSS modules, no styled-components
+- No abstraction until third reuse
+- Components receive all data as props — no internal fetching
+- One file per variant
+
+### 4.3 Reuse Over Generate
+
+Agent always lists existing variants before creating. New components require explicit user confirmation.
+
+---
+
+## 5. Registry System
+
+### 5.1 Auto-Generation
+
+No manually maintained registry file. Each variant exports a `meta` object. A Vite-time script using `import.meta.glob` assembles the registry at dev startup.
+
+```ts
+// src/components/variants/nav/NavA.tsx
+export const meta = {
+  category: 'nav',
+  label: 'Top nav, logo left',
+}
+const NavA = ({ links }: NavAProps) => { ... }
+export default NavA
+```
+
+```ts
+// src/config/registry.ts — assembled at dev time, do not edit manually
+// Shape: { nav: { NavA: { label, file }, ... }, layout: { ... }, ... }
+```
+
+Adding a variant file automatically registers it on next dev server start.
+
+### 5.2 Active Prototype Config
+
+```ts
+// src/config/prototype.ts
+export const prototype = {
+  name: 'Checkout Flow v2',
+  nav: 'NavA',
+  layout: 'LayoutFull',
+  data: 'checkout',
+  analytics: false,
+  flows: ['checkout-guest', 'checkout-returning'],
+} as const
+```
+
+Edit this file to change active variants. Hot-reload handles the rest.
+
+The `flows` array acts as a filter — the flow selector homepage renders only the flows listed here, not all flow JSONs present in `/src/flows/`. This allows a single repo to contain archived or in-progress flows without exposing them. If `flows` is empty, the flow selector renders nothing.
+
+---
+
+## 6. Folder Structure
+
+```
+/protokit
+  /src
+    /components
+      /ui                     # Atoms — see docs/COMPONENTS.md for full inventory
+        types.ts              # Shared base types imported by all atoms and variants
+        # Foundation: Button, TextLink, Label, Divider, IconPlaceholder
+        # Form controls: Input, Textarea, Select, Checkbox, Radio, Toggle, NumberInput, FileUpload
+        # Display: Badge, Tag, Avatar, Alert, ProgressBar, Skeleton, Tooltip, EmptyState, Spinner, ProtoImage
+        # Navigation & structure: Tabs, Breadcrumb, Dropdown, PageHeader
+      /variants
+        /nav                  # NavA, NavB, NavC
+        /layout               # LayoutFull, LayoutSidebar, LayoutDashboard, LayoutCentered
+        /hero                 # HeroA, HeroB, HeroC
+        /card                 # CardA, CardB, CardC
+        /form                 # FormA, FormB, FormC
+        /table                # TableA, TableB, TableC
+        /sidebar              # SidebarA, SidebarB, SidebarC
+        /section              # SectionList, SectionGrid, SectionBanner, SectionStats
+        /modal                # ModalA, ModalB
+        /pagination           # Pagination
+    /config
+      registry.ts             # Auto-assembled from variant meta exports
+      prototype.ts            # Active prototype configuration
+    /pages                    # One file per screen
+    /flows                    # Flow definition JSONs
+    /data                     # Dummy data JSONs, one per domain
+    /panels
+      DevPanel.tsx            # Active config display, read-only
+      HotkeyPanel.tsx
+      FlowViewer.tsx
+      NotesPanel.tsx          # Floating button + modal, page-level notes
+    /context
+      PrototypeContext.tsx
+    /hooks
+      useHotkeys.ts
+      useAnalytics.ts         # No-op when analytics disabled
+      usePageTracking.ts
+  /docs
+    DESIGN.md
+    DECISIONS.md
+    USERS.md
+    WARNINGS.md               # Pre-presentation checklist
+  /.cursor
+    /rules
+      global.mdc              # Meta rails: always-on
+      registry.mdc            # Meta rails: variant files
+      structure.mdc           # Meta rails: config files
+  AGENTS.md                   # Internal rails: scaffolding behaviour
+  SKILL-new-prototype.md
+  SKILL-new-screen.md
+  SKILL-new-flow.md
+  SKILL-new-component.md
+  tailwind.config.ts
+  vite.config.ts
+```
+
+---
+
+## 7. Features by Tier
+
+### Tier 0 — POC (Prove the Concept)
+
+**Goal:** Can an agent scaffold a screen from a registry? Does the lo-fi aesthetic hold? Is the workflow fast?
+
+- Vite + React + Router + Tailwind (locked palette)
+- 2-3 hardcoded variant components (NavA, LayoutFull, HeroA)
+- One static flow with 3 screens
+- JSON dummy data, passed as props
+- Dev panel (read-only, shows active config)
+- Meta rails in `.cursor/rules/` (global.mdc + registry.mdc stubs)
+- DESIGN.md stub
+
+Not in Tier 0: context system, hotkeys, overlay, flow viewer, skills, image component.
+
+### Tier 1 — Core System
+
+**Goal:** Full registry, real flow navigation, all base variants, agent can scaffold new screens.
+
+- Auto-generated registry from `meta` exports
+- Full variant library across all categories (nav, layout, hero, card, form, table, sidebar)
+- `PrototypeContext` — active flow state, step tracking
+- Flow selector homepage with flow cards
+- Flow progress indicator (step display at bottom of screen)
+- Hotkey system (`useHotkeys`)
+- Hotkey panel (`?`)
+- Dev panel updated to read from live registry
+- `AGENTS.md` complete
+- `SKILL-new-screen.md` complete and tested
+- `SKILL-new-prototype.md` complete and tested
+- `WARNINGS.md` pattern established
+
+### Tier 2 — Presentation Layer
+
+**Goal:** Ready to show to clients. Notes, flows, images, full internal rails.
+
+- Notes panel (floating button bottom-left, modal on click, toggled by `N`)
+- `docs/notes.json` schema — route-keyed, plain text array per route
+- User flow viewer (Mermaid modal, `F` hotkey)
+- Mermaid render pattern implemented correctly
+- `<ProtoImage>` component (string seeds, grayscale)
+- `SKILL-new-flow.md` complete and tested
+- `SKILL-new-component.md` complete and tested
+- `DECISIONS.md` and `USERS.md` templates
+- `DESIGN.md` complete
+- `.cursor/rules/structure.mdc` complete
+
+### Tier 3 — Instrumentation and Polish
+
+**Goal:** Optional enhancements for user testing and demo polish.
+
+- PostHog integration (env-var gated, `useAnalytics`, `usePageTracking`, session replay)
+- Splash screen (prototype name, 1.5s CSS opacity fade to flow selector — permitted animation exception, noted in DESIGN.md)
+- Keyboard flow navigation (arrow keys step through active flow)
+- Hosting workflow documented (Vercel preview or ngrok)
+
+---
+
+## 8. Hotkey Reference
+
+All hotkeys are registered in `useHotkeys` and listed in the hotkey panel (`?`).
+
+| Key | Action | Guard condition |
+|---|---|---|
+| `?` | Open hotkey panel | None |
+| `D` | Toggle dev panel | None |
+| `N` | Toggle notes modal | No-op if no notes exist for current route |
+| `F` | Open flow viewer | No-op if no active flow |
+| `Esc` | Close any open panel/modal | None |
+| `←` / `→` | Step through active flow | Tier 3 — no-op if no active flow |
+
+---
+
+## 9. Feature Specifications
+
+### 9.1 Flow Selector Homepage
+
+Root route (`/`). Renders flow cards from `/src/flows/*.json`. Each card: title, persona, description, step count. Clicking sets active flow in context and navigates to the first step route.
+
+Flow definition schema:
+```json
+{
+  "id": "checkout-guest",
+  "title": "Guest Checkout",
+  "description": "First-time buyer, no account",
+  "persona": "Sarah",
+  "diagram": "graph LR\n  A[Product] --> B[Cart] --> C[Checkout] --> D[Confirmation]",
+  "steps": [
+    { "label": "Product Page", "route": "/product" },
+    { "label": "Cart", "route": "/cart" },
+    { "label": "Checkout", "route": "/checkout" },
+    { "label": "Confirmation", "route": "/confirmation" }
+  ]
+}
+```
+
+### 9.2 Notes Panel
+
+Page-level annotations for client presentations. Notes are not attached to specific components or DOM elements — they describe the screen as a whole.
+
+**Trigger:** Floating button fixed at bottom-left (away from dev panel at bottom-right). Also toggled by `N` hotkey. Opens a modal overlay with the current page's notes as a simple ordered list.
+
+**Why floating button over bottom drawer:** The flow progress indicator already occupies the bottom of the screen. A floating button avoids layout conflict and is less intrusive — clients choose when to read notes rather than having them always visible.
+
+`docs/notes.json` keyed by route:
+```json
+{
+  "/product": [
+    "Primary CTA label is intentionally vague — testing 'Add to cart' vs 'Buy now'",
+    "Image carousel is placeholder — client to supply 3-5 product shots",
+    "Price display assumes single currency — no internationalisation in scope"
+  ],
+  "/cart": [
+    "Upsell row below cart items is a hypothesis — validate click rate"
+  ]
+}
+```
+
+Modal renders the notes list for the current route. If no notes exist for the current route, the floating button is hidden. Closed by `Esc` or clicking outside. No persistence, no drag-and-drop. No DOM queries or position calculations required.
+
+**Hotkey guard:** The `N` hotkey must check whether notes exist for the current route before opening the modal. If no notes exist, `N` is a no-op. The hotkey handler reads from the same notes lookup used by the floating button — both suppress themselves on routes with no notes.
+
+### 9.3 Mermaid Flow Viewer
+
+Full-screen modal. Triggered by `F`. Diagram string from active flow JSON.
+
+Correct render pattern:
+```tsx
+useEffect(() => {
+  if (!containerRef.current || !diagramString) return
+  const id = `flow-${Date.now()}`
+  mermaid.render(id, diagramString).then(({ svg }) => {
+    if (containerRef.current) containerRef.current.innerHTML = svg
+  })
+}, [diagramString])
+```
+
+### 9.4 ProtoImage
+
+```tsx
+<ProtoImage seed="user-profile-avatar" width={400} height={300} />
+```
+
+URL: `https://picsum.photos/seed/{seed}/{width}/{height}`. String seed = readable, consistent. Applies `grayscale` class. Accepts `className` prop.
+
+**Offline / network dependency:** Picsum is an external service. If the demo environment has no internet access, images will fail silently. `<ProtoImage>` must render a gray `<div>` fallback (matching `width` × `height`, `bg-gray-200`) when the image fails to load. Use the `onError` handler on the `<img>` element to toggle to the fallback. Document picsum as a known external dependency in `WARNINGS.md`.
+
+### 9.5 Screen/Flow Integrity
+
+Screens do not need to be attached to a flow before creation — hard enforcement blocks mid-session work. Instead, the agent appends to `WARNINGS.md`:
+
+```md
+## Unattached Screens
+- [ ] /settings — created 2026-04-10, not assigned to any flow
+```
+
+`WARNINGS.md` is the pre-presentation checklist. All warnings cleared before client session.
+
+---
+
+## 10. Internal Agent Rails Detail
+
+### 10.1 AGENTS.md Rules
+
+**Reuse-first:** List all existing variants in the relevant category before generating anything. Only proceed to new if explicitly confirmed.
+
+**Registry rule:** No component without a `meta` export. Created in the same step as the component file.
+
+**Data rule:** No hardcoded data in component files. Import from `/src/data/`, pass as props.
+
+**Style rule:** No inline styles. No off-palette colours. No shadows. System font only.
+
+**Screen composition checklist:**
+- Layout selected from registry
+- Nav variant confirmed
+- Each section mapped to existing or new component (new requires explicit confirmation)
+- Data source identified
+- Screen added to flow OR `WARNINGS.md` entry added
+- `DECISIONS.md` updated if non-default choice made
+
+### 10.2 SKILL-new-prototype Questions
+
+1. Prototype name
+2. What is it testing or exploring
+3. Primary persona (name, goal, context)
+4. Flows needed (plain English description of each)
+5. Data domain (describe — agent generates JSON schema)
+6. Nav variant (list from registry)
+7. Layout variant (list from registry)
+8. Known screens at this stage
+
+### 10.3 SKILL-new-screen Questions
+
+1. Screen purpose
+2. Layout (list from registry with labels)
+3. Nav variant (list from registry)
+4. Sections needed (hero, cards, form, table, list...)
+5. Per section: existing component or new (lists registry options per category)
+6. If new: minimum viable description (triggers SKILL-new-component)
+7. Data needed (existing JSON fields or new fields)
+8. Flow assignment (list existing flows, or `WARNINGS.md` entry)
+9. Any notes for annotation overlay
+
+---
+
+## 11. Constraints and Non-Goals
+
+Not in scope: backend, real auth, data persistence, image generation, drag-and-drop annotations, collaborative editing, Figma export, production deployment pipeline.
+
+Hard constraints: all data is JSON, all components are Tailwind-only, no component exists without a `meta` export, wireframe palette is never overridden by default.
+
+---
+
+## 12. Open Decisions
+
+| Decision | Status |
+|---|---|
+| Hosting for client review | Open — document after first client use |
+| Flow progress indicator style (bar, dots, breadcrumb) | Decide in Tier 1 |

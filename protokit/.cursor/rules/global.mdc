@@ -1,0 +1,30 @@
+---
+description: ProtoKit global rules — always active
+alwaysApply: true
+---
+
+# ProtoKit Global Rules
+
+These rules apply to every file in this project.
+
+## Styling
+
+- Tailwind utility classes only. No inline styles. No CSS modules. No styled-components.
+- Permitted colors: `white`, `black`, `gray-*` only. No other color values.
+- No box shadows (`shadow-*`).
+- No gradients (`bg-gradient-*`, `from-*`, `to-*`, `via-*`).
+- No Google Fonts. System font stack only.
+- No animations or transitions except functional state changes (e.g. open/closed toggle).
+- No rounded corners except where semantically required: avatar images, pill badges.
+
+## Components
+
+- All components receive data via props. No internal data fetching.
+- No hardcoded strings, numbers, or content in component files. Import from `/src/data/`.
+- One file per variant. No barrel re-exports in `/src/components/variants/`.
+
+## TypeScript
+
+- No `any`. No untyped casts unless unavoidable — comment why if used.
+- `type` for object shapes. `interface` only for declaration merging.
+- Named exports only. No default exports except page files in `/src/pages/`.
