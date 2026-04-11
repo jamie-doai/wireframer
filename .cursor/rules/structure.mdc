@@ -1,34 +1,40 @@
 ---
-description: ProtoKit config file rules — active for config files (stub, completed in T2)
+description: ProtoKit config file rules — auto-attached to all config files
 globs: src/config/**/*.ts
-alwaysApply: false
+alwaysApply: true
 ---
 
 # Config File Rules
 
 ## prototype.ts
 
-Required fields:
+**Required fields:**
 
 ```ts
 export const prototype = {
-  name: string,          // Display name shown in splash screen and dev panel
-  nav: string,           // Key from registry.nav
-  layout: string,        // Key from registry.layout
-  data: string,          // Key matching a file in /src/data/
-  analytics: boolean,    // Must be false unless PostHog is configured
-  flows: string[],       // Array of flow IDs from /src/flows/*.json — acts as a filter
+  name: string,          // Display name shown in dev panel
+  nav: string,           // Key from registry.nav (e.g., 'NavA')
+  layout: string,        // Key from registry.layout (e.g., 'LayoutFull')
+  data: string,          // Key matching a file in /src/data/ (e.g., 'example')
+  analytics: boolean,    // false unless PostHog is configured
+  flows: string[],       // Array of flow IDs from /src/flows/*.json
 } as const
 ```
 
-- `flows` is a filter, not a label. Only flows listed here appear on the flow selector.
-- Do not add fields not in this schema without updating this rule file.
+**Rules:**
+- `flows` array is a **filter**: only flows listed here appear in the flow selector homepage
+- Required fields only — no extras
+- All fields are strings or boolean (type `as const`)
+- `nav` and `layout` keys must exist in the registry
+- `data` file must exist at `src/data/{data}.json`
 
-## registry.ts (Tier 0 only)
+## registry.ts
 
-In Tier 0, manually maintained. In Tier 1+, auto-assembled — do not edit by hand.
+**Auto-assembled in Tier 1+.** Do not edit by hand after T1.
 
-Shape:
+In Tier 0 (POC), manually maintained. Assembled via `import.meta.glob` in `src/config/registry.ts` by scanning all `src/components/variants/**/*.tsx` files and extracting `meta` exports.
+
+**Shape:**
 
 ```ts
 {
@@ -37,3 +43,84 @@ Shape:
   }
 }
 ```
+
+**Example:**
+
+```ts
+{
+  nav: {
+    NavA: { label: 'Top nav, logo left, links right' },
+    NavB: { label: 'Top nav, logo left, links centered, user avatar right' },
+  },
+  card: {
+    CardA: { label: 'Image top, title, description, optional CTA' },
+    CardB: { label: 'Horizontal, image left, content right' },
+  },
+}
+```
+
+When a new variant is created with a `meta` export, it automatically appears in the registry on the next app reload. No manual step.
+
+## Flow JSON Schema
+
+**File location:** `src/flows/{flow-id}.json`
+
+**Required fields:**
+
+```ts
+{
+  "id": string,          // Unique identifier (slug format, matches filename)
+  "title": string,       // Display name on flow selector
+  "description": string, // One-sentence explanation of the flow
+  "persona": string,     // Primary user archetype (e.g., "Alex, the busy founder")
+  "diagram": string,     // Mermaid graph syntax for flow visualization
+  "steps": [
+    { "label": string, "route": string },
+    // ...
+  ]
+}
+```
+
+**Example:**
+
+```json
+{
+  "id": "example-flow",
+  "title": "Example Flow",
+  "description": "A three-screen demo of the ProtoKit navigation pattern.",
+  "persona": "Alex",
+  "diagram": "graph LR\n  A[Product] --> B[Cart] --> C[Confirmation]",
+  "steps": [
+    { "label": "Product", "route": "/product" },
+    { "label": "Cart", "route": "/cart" },
+    { "label": "Confirmation", "route": "/confirmation" }
+  ]
+}
+```
+
+**Rules:**
+- `id` must be unique and match the filename (e.g., `example-flow.json` → `id: "example-flow"`)
+- `diagram` is plain Mermaid syntax (use `\n` for newlines in JSON)
+- `steps` array order determines navigation sequence
+- All routes in `steps` must be defined in `src/router.tsx`
+- Every screen added to a flow must have an entry in `steps`
+
+## Data JSON Schema
+
+**File location:** `src/data/{key}.json`
+
+**Shape:** Free-form, but typically:
+
+```ts
+{
+  [entityType: string]: Array<{
+    [field: string]: any
+  }>
+}
+```
+
+**Rules:**
+- One file per prototype (key from `prototype.ts`)
+- No hardcoded data in component files — all props come from data JSON
+- Safe to restructure or add fields anytime (components receive data as props)
+- Use plural keys for arrays (e.g., `users`, `products`, not `user`, `product`)
