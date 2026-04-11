@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { createPortal } from 'react-dom'
 import { prototype } from '../config/prototype'
 import { registry } from '../config/registry'
+import { useAnalyticsContext } from '../context/AnalyticsContext'
 
 type DevPanelProps = {
   onToggleHotkeys?: () => void
@@ -11,6 +12,7 @@ type DevPanelProps = {
 
 export function DevPanel({ onToggleHotkeys, onToggleNotes, onToggleFlowViewer }: DevPanelProps) {
   const [open, setOpen] = useState(false)
+  const { enabled: analyticsEnabled, setEnabled: setAnalyticsEnabled } = useAnalyticsContext()
 
   const entries: { label: string; value: string }[] = [
     { label: 'name', value: prototype.name },
@@ -80,6 +82,19 @@ export function DevPanel({ onToggleHotkeys, onToggleNotes, onToggleFlowViewer }:
                 </button>
               )}
             </div>
+          </div>
+          <div className="border-t border-gray-400 p-3">
+            <p className="mb-2 text-xs font-medium text-gray-800">Analytics</p>
+            <button
+              onClick={() => setAnalyticsEnabled(!analyticsEnabled)}
+              className={`border px-2 py-1 text-xs ${
+                analyticsEnabled
+                  ? 'border-gray-400 bg-white text-gray-800 hover:bg-gray-100'
+                  : 'border-gray-300 bg-gray-100 text-gray-600'
+              }`}
+            >
+              {analyticsEnabled ? 'Enabled' : 'Disabled'}
+            </button>
           </div>
           <div className="border-t border-gray-400 p-3 text-center">
             <button

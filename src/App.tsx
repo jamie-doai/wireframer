@@ -6,11 +6,14 @@ import { FlowViewer } from './panels/FlowViewer'
 import { DevPanel } from './panels/DevPanel'
 import { FlowProgress } from './components/FlowProgress'
 import { useHotkeys } from './hooks/useHotkeys'
+import { usePageTracking } from './hooks/usePageTracking'
 
 export function App() {
   const [hotkeyPanelOpen, setHotkeyPanelOpen] = useState(false)
   const [notesPanelOpen, setNotesPanelOpen] = useState(false)
   const [flowViewerOpen, setFlowViewerOpen] = useState(false)
+
+  usePageTracking()
 
   useHotkeys({
     toggleHotkeyPanel: () => setHotkeyPanelOpen((prev) => !prev),
