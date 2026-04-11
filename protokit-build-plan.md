@@ -358,26 +358,26 @@ Add all base variants and atoms. Full inventory in `docs/COMPONENTS.md`. Each va
 
 ### T3.1 — PostHog Integration
 
-- [ ] `npm install posthog-js`
-- [ ] Create `src/hooks/useAnalytics.ts` — initialise if env var set, expose `track()`, no-op if disabled
-- [ ] Create `src/hooks/usePageTracking.ts` — fires page view on route change, no-op if disabled
-- [ ] Mount `usePageTracking` in `App.tsx`
-- [ ] Add PostHog project key to `.env.example`
-- [ ] Add PostHog toggle to dev panel (enable/disable within session)
-- [ ] Verify zero PostHog calls when `VITE_ANALYTICS_ENABLED=false`
+- [x] `npm install posthog-js`
+- [x] Create `src/hooks/useAnalytics.ts` — initialise if env var set, expose `track()`, no-op if disabled
+- [x] Create `src/hooks/usePageTracking.ts` — fires page view on route change, no-op if disabled
+- [x] Mount `usePageTracking` in `App.tsx`
+- [x] Add PostHog project key to `.env.example`
+- [x] Add PostHog toggle to dev panel (enable/disable within session)
+- [x] Verify zero PostHog calls when `VITE_ANALYTICS_ENABLED=false`
 
 ### T3.2 — Splash Screen
 
-- [ ] Add splash state to `HomePage.tsx`
-- [ ] Show prototype name full-screen for 1.5s on load
-- [ ] CSS opacity transition to flow selector (no library)
-- [ ] Reads name from `prototype.ts`
+- [x] Add splash state to `HomePage.tsx`
+- [x] Show prototype name full-screen for 1.5s on load
+- [x] CSS opacity transition to flow selector (no library)
+- [x] Reads name from `prototype.ts`
 
 ### T3.3 — Polish
 
-- [ ] Keyboard flow navigation (left/right arrows step through active flow)
-- [ ] Document preferred hosting workflow (Vercel preview deploy or ngrok)
-- [ ] Resolve both open decisions from PRD section 11
+- [x] Keyboard flow navigation (left/right arrows step through active flow)
+- [x] Document preferred hosting workflow (Vercel preview deploy or ngrok)
+- [x] Resolve both open decisions from PRD section 11
 
 ---
 
