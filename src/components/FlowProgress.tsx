@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { usePrototype } from '../context/PrototypeContext'
 
@@ -7,6 +7,16 @@ export function FlowProgress() {
   const navigate = useNavigate()
   const location = useLocation()
   const [expanded, setExpanded] = useState(false)
+
+  // Sync step index with current route
+  useEffect(() => {
+    if (activeSteps.length > 0) {
+      const currentStepIndex = activeSteps.findIndex((step) => step.route === location.pathname)
+      if (currentStepIndex !== -1 && currentStepIndex !== activeStepIndex) {
+        goToStep(currentStepIndex)
+      }
+    }
+  }, [location.pathname, activeSteps, activeStepIndex, goToStep])
 
   const isHidden = !activeFlowId || location.pathname === '/'
 
