@@ -43,7 +43,7 @@ export function FlowViewer({ open, onClose }: FlowViewerProps) {
   if (!open || !diagram) return null
 
   return createPortal(
-    <div className="fixed inset-0 flex items-center justify-center bg-gray-800 bg-opacity-50" onClick={onClose}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-gray-800 bg-opacity-50" onClick={onClose}>
       <div
         className="max-h-96 max-w-2xl border border-gray-400 bg-white p-6"
         onClick={(e) => e.stopPropagation()}

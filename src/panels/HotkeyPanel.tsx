@@ -17,7 +17,7 @@ export function HotkeyPanel({ open, onClose }: HotkeyPanelProps) {
   if (!open) return null
 
   return createPortal(
-    <div className="fixed inset-0 flex items-center justify-center bg-gray-800 bg-opacity-50" onClick={onClose}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-gray-800 bg-opacity-50" onClick={onClose}>
       <div className="w-96 border border-gray-400 bg-white p-6" onClick={(e) => e.stopPropagation()}>
         <div className="mb-4 flex items-center justify-between">
           <h2 className="text-lg font-medium text-gray-800">Keyboard Shortcuts</h2>
