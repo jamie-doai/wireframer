@@ -8,6 +8,16 @@ alwaysApply: false
 
 Every file in `src/components/variants/` must follow these rules.
 
+## Auto-assembly
+
+The registry is built automatically from `import.meta.glob` in `src/config/registry.ts`:
+
+```ts
+const modules = import.meta.glob('../components/variants/**/*.tsx', { eager: true })
+```
+
+Adding a new `.tsx` file to `src/components/variants/` is sufficient — no manual registration step. The file must export a valid `meta` object or it will be silently skipped.
+
 ## Required meta export
 
 Every variant file must export a `meta` object as a named export:

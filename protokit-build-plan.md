@@ -92,16 +92,16 @@ These exist to validate the registry pattern and lo-fi aesthetic. Not a full lib
 - [x] Fixed bottom-right, collapsed by default, expands on click
 - [x] Reads `prototype.ts` and displays active config as labelled pills
 - [x] No interactivity — display only
-- [ ] Confirm it renders without interfering with page content
+- [x] Confirm it renders without interfering with page content
 
 ### T0 Checkpoint
 
-- [ ] Dev server runs clean with no console errors
-- [ ] Three pages are navigable via links
-- [ ] All three starter variants render correctly in wireframe palette
-- [ ] Dev panel shows correct active config
-- [ ] No hardcoded data in any component file
-- [ ] Meta rails files exist and are syntactically correct
+- [x] Dev server runs clean with no console errors
+- [x] Three pages are navigable via links
+- [x] All three starter variants render correctly in wireframe palette
+- [x] Dev panel shows correct active config
+- [x] No hardcoded data in any component file
+- [x] Meta rails files exist and are syntactically correct
 
 ---
 
@@ -113,41 +113,41 @@ These exist to validate the registry pattern and lo-fi aesthetic. Not a full lib
 
 ### T1.1 — Auto-Generated Registry
 
-- [ ] Replace manual `registry.ts` with `import.meta.glob` assembly
+- [x] Replace manual `registry.ts` with `import.meta.glob` assembly
   ```ts
   const modules = import.meta.glob('../components/variants/**/*.tsx', { eager: true })
-  // assemble into { [category]: { [name]: { label, file } } }
+  // assemble into { [category]: { [name]: { label } } }
   ```
-- [ ] Confirm existing three variants are still registered correctly
-- [ ] Add a new variant and verify it appears in registry without manual change
-- [ ] Update `.cursor/rules/registry.mdc` to reference this pattern
+- [x] Confirm existing three variants are still registered correctly
+- [x] Add a new variant and verify it appears in registry without manual change
+- [x] Update `.cursor/rules/registry.mdc` to reference this pattern
 
 ### T1.2 — Prototype Context
 
-- [ ] Create `src/context/PrototypeContext.tsx`
-  - [ ] State: active flow ID, active step index
-  - [ ] Actions: `setFlow(id)`, `nextStep()`, `prevStep()`, `goToStep(index)`
-  - [ ] Load flow definitions from `/src/flows/` via `import.meta.glob`
-  - [ ] Expose active flow steps for progress indicator
-- [ ] Wrap app root with provider in `main.tsx`
+- [x] Create `src/context/PrototypeContext.tsx`
+  - [x] State: active flow ID, active step index
+  - [x] Actions: `setFlow(id)`, `nextStep()`, `prevStep()`, `goToStep(index)`
+  - [x] Load flow definitions from `/src/flows/` via `import.meta.glob`
+  - [x] Expose active flow steps for progress indicator
+- [x] Wrap app root with provider in `main.tsx`
 
 ### T1.3 — Flow Selector Homepage
 
-- [ ] Update `src/pages/HomePage.tsx`
-- [ ] Load all flow JSONs via `import.meta.glob`
-- [ ] Render grid of flow cards (title, persona, description, step count)
-- [ ] Clicking a card: sets active flow in context, navigates to first step route
-- [ ] Handle empty state gracefully
+- [x] Update `src/pages/HomePage.tsx`
+- [x] Load all flow JSONs via `import.meta.glob`
+- [x] Render grid of flow cards (title, persona, description, step count)
+- [x] Clicking a card: sets active flow in context, navigates to first step route
+- [x] Handle empty state gracefully
 
 ### T1.4 — Flow Progress Indicator
 
 Decide style before building: progress bar, step dots, or breadcrumb. Document choice in `DECISIONS.md`.
 
-- [ ] Create `FlowProgress` component
-- [ ] Renders at screen bottom when a flow is active
-- [ ] Shows step labels, current step highlighted
-- [ ] Steps are clickable (navigate + update context step index)
-- [ ] Hidden on homepage (`/`)
+- [x] Create `FlowProgress` component
+- [x] Renders at screen bottom when a flow is active
+- [x] Shows step labels, current step highlighted
+- [x] Steps are clickable (navigate + update context step index)
+- [x] Hidden on homepage (`/`)
 
 ### T1.5 — Full Variant Library
 
@@ -429,7 +429,7 @@ Complete this before using ProtoKit with a real client. Run it against a fresh c
 
 | Tier | Status | Blocker |
 |---|---|---|
-| T0 — POC | Not Started | |
+| T0 — POC | Complete | |
 | T1 — Core System | Not Started | T0 |
 | T2 — Presentation Layer | Not Started | T1 |
 | T3 — Instrumentation | Not Started | T2 |

@@ -80,7 +80,7 @@ Written in Tier 2, once the codebase structure is stable enough to reference acc
 
 ### 3.3 Claude Code Skills — Building ProtoKit
 
-Located at `protokit/.claude/skills/`. Active when developing ProtoKit itself — adding variants, tracking tier progress, auditing style compliance.
+Located at `.claude/skills/`. Active when developing ProtoKit itself — adding variants, tracking tier progress, auditing style compliance.
 
 | Skill | Purpose | Priority |
 |---|---|---|
