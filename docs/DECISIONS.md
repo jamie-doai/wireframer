@@ -109,11 +109,11 @@ src/projects/
 - Option A (flat namespace by flow ID): works today, zero cost, sufficient for 1–3 flows on one project
 - Separate git branches per client: clean isolation but no shared registry, diverging framework versions
 
-## 2026-04-12 — Runtime Variant Swapping: Hover Slot UI
+## 2026-04-12 — Runtime Variant Swapping: Click Menu + Edit Mode Toggle
 
-**Choice:** Allow nav and section-level variant swapping (NavA ↔ NavB ↔ NavC) via a hover overlay on the component itself. `VariantSlot` wrapper renders the active variant for a category. Clicking the overlay button swaps variants. Changes tracked in `VariantContext`, exportable as JSON.
+**Choice:** Allow nav and section-level variant swapping (NavA ↔ NavB ↔ NavC) via a click-to-open menu. Editable components are hidden by default; enabled via "Edit mode" toggle in DevPanel. When edit mode is ON, editable components show a subtle background (bg-gray-100) + border (border-gray-400) + pen icon (✎). Hovering darkens the border/background (bg-gray-200, border-gray-800). Clicking opens a dropdown menu with variant options. Changes tracked in `VariantContext`, exportable as JSON.
 
-**Why:** Prototyping requires fast A/B decisions. Rebuilding on each choice breaks flow. Runtime swapping keeps the session continuity while letting presenters test alternatives. Hover UI keeps it discoverable but non-intrusive.
+**Why:** Prototyping requires fast A/B decisions. Rebuilding on each choice breaks flow. Runtime swapping keeps the session continuity while letting presenters test alternatives. Click-to-open menu avoids accidental swaps from hover. Visual indicators (background + border + icon) make editable components obvious without text labels. Edit mode toggle lets users flip between "watch" (present) and "experiment" (design) modes. Menu appears on demand, not permanently overlaid.
 
 **Constraints:**
 - Layout swapping NOT supported — layouts wrap children and would require full page restructure. Design/prototyping decisions stay within nav/section variants.

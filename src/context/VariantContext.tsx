@@ -13,6 +13,8 @@ type VariantContextValue = {
   setVariant: (category: string, name: string) => void
   changes: VariantChange[]
   exportChanges: () => void
+  editMode: boolean
+  setEditMode: (enabled: boolean) => void
 }
 
 const VariantContext = createContext<VariantContextValue | null>(null)
@@ -26,6 +28,7 @@ export function VariantProvider({ children }: { children: ReactNode }) {
 
   const [activeVariants, setActiveVariants] = useState<Record<string, string>>(defaultVariants)
   const [changes, setChanges] = useState<VariantChange[]>([])
+  const [editMode, setEditMode] = useState(false)
 
   const setVariant = (category: string, name: string) => {
     const currentValue = activeVariants[category]
@@ -72,7 +75,7 @@ export function VariantProvider({ children }: { children: ReactNode }) {
   }
 
   return (
-    <VariantContext.Provider value={{ activeVariants, setVariant, changes, exportChanges }}>
+    <VariantContext.Provider value={{ activeVariants, setVariant, changes, exportChanges, editMode, setEditMode }}>
       {children}
     </VariantContext.Provider>
   )
