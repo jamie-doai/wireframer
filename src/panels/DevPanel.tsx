@@ -30,14 +30,8 @@ export function DevPanel({ onToggleHotkeys, onToggleNotes, onToggleFlowViewer }:
     <div className="fixed bottom-4 right-4 z-50">
       {open ? (
         <div className="border border-gray-400 bg-white">
-          <div className="flex items-center justify-between border-b border-gray-400 px-3 py-2">
+          <div className="border-b border-gray-400 px-3 py-2">
             <span className="text-xs font-medium text-gray-800">Active config</span>
-            <button
-              onClick={() => setOpen(false)}
-              className="text-xs text-gray-800 hover:underline"
-            >
-              close
-            </button>
           </div>
           <ul className="space-y-1 p-3">
             {entries.map(({ label, value }) => (
@@ -86,6 +80,14 @@ export function DevPanel({ onToggleHotkeys, onToggleNotes, onToggleFlowViewer }:
                 </button>
               )}
             </div>
+          </div>
+          <div className="border-t border-gray-400 p-3 text-center">
+            <button
+              onClick={() => setOpen(false)}
+              className="text-xs text-gray-800 hover:underline"
+            >
+              close
+            </button>
           </div>
         </div>
       ) : (
