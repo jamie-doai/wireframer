@@ -420,7 +420,65 @@ Complete this before using ProtoKit with a real client. Run it against a fresh c
 |---|---|---|
 | T0 — POC | Complete | |
 | T1 — Core System | Complete | |
-| T2 — Presentation Layer | Not Started | T1 |
-| T3 — Instrumentation | Not Started | T2 |
-| Integration Test | Not Started | T2 |
+| T2 — Presentation Layer | Complete | |
+| T3 — Instrumentation | Complete | |
+| Component Library | Complete | 28 variants + 7-step demo flow |
+| Integration Test | Not Started | Ready |
 | First Client Use | Not Started | Integration Test |
+
+---
+
+## Future Features & Backlog
+
+### Platform Integration (MCP)
+
+- **Figma Sync** — Import Figma designs, extract component props, auto-scaffold wireframe screens
+- **Notion Integration** — Pull design notes, copy, specs into prototype annotations; sync back user research
+- **Google Drive** — Import research documents, competitor analysis, user journey diagrams to inform prototype structure
+
+**Why:** Closes the gap between design, research, and prototyping. Allows seamless flow from Figma → ProtoKit → Notion docs.
+
+### In-App Wireframe Creator
+
+- Visual wireframe editor inside ProtoKit (drag-drop component blocks, configure props)
+- Secondary to Cursor-driven scaffolding, but useful for quick iterations
+- Generates component file + route + flow entry automatically
+- Live preview alongside editor
+
+**Why:** Faster iteration for solo prototypers; removes CLI/code barrier for non-devs.
+
+### Page Comments & Collaboration
+
+- Floating comment threads anchored to specific screen regions (not full-page)
+- Per-comment reply chains, author, timestamp
+- Exported to Notion or PDF for handoff
+- Real-time presence (who's viewing now)
+
+**Why:** Enables async client feedback loops without leaving the prototype. Reduces back-and-forth emails.
+
+### Custom Analytics Dashboard
+
+- Self-contained completion metrics (% users reach step N, time-on-page, repeat visits)
+- Funnel visualization (drop-off rates between steps)
+- No external service dependency (could be embedded PostHog or self-hosted)
+- Exportable as CSV for presentations
+
+**Why:** Testing tool built-in. Clients see engagement data without third-party signup. Differentiator vs. static prototypes.
+
+### User Journey Planner → Auto-Scaffold
+
+- Visual journey mapping tool (Miro/FigJam-style canvas)
+- Draw actors, touchpoints, flows, pain points
+- AI analyzes diagram → suggests screen structure → generates wireframe stub
+- Replaces blank-page problem with guided scaffolding
+
+**Why:** Bridges research & prototyping. Removes guessing on information architecture.
+
+### Projects Dashboard
+
+- Multi-prototype workspace (add/archive/manage prototype projects)
+- Project-level settings (default nav, layout, palette tweaks)
+- Clone/duplicate prototype as starting template
+- Shared project links for team collaboration (read-only or edit)
+
+**Why:** Scales from single-user to agency use case. Encourages template reuse across clients.
