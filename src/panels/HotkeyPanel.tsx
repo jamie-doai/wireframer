@@ -10,6 +10,7 @@ const hotkeys = [
   { key: 'N', action: 'Toggle notes' },
   { key: 'F', action: 'Toggle flow viewer' },
   { key: 'D', action: 'Toggle dev panel' },
+  { key: '← →', action: 'Navigate flow steps' },
   { key: 'Esc', action: 'Close all panels' },
 ]
 

@@ -5,6 +5,8 @@ type HotkeyHandlers = {
   toggleNotesPanel: () => void
   toggleFlowViewer: () => void
   toggleDevPanel: () => void
+  nextStep?: () => void
+  prevStep?: () => void
 }
 
 export function useHotkeys(handlers: Partial<HotkeyHandlers>) {
@@ -25,6 +27,12 @@ export function useHotkeys(handlers: Partial<HotkeyHandlers>) {
       } else if (e.key.toLowerCase() === 'd') {
         e.preventDefault()
         handlers.toggleDevPanel?.()
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault()
+        handlers.nextStep?.()
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault()
+        handlers.prevStep?.()
       } else if (e.key === 'Escape') {
         // Escape handled by panel state
       }
