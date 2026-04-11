@@ -2,14 +2,18 @@
   "/": [
     "This is the flow selector. Click any flow to begin."
   ],
-  "/example/step-1": [
-    "This is the first step of the example flow.",
+  "/product": [
+    "This is the product browsing screen.",
+    "Users can view product details and add items to the cart.",
     "Use the progress indicator at the bottom to navigate between steps."
   ],
-  "/example/step-2": [
-    "This is the second step."
+  "/cart": [
+    "This is the shopping cart screen.",
+    "Users can review their items and proceed to checkout.",
+    "Press F to view the flow diagram."
   ],
-  "/example/step-3": [
+  "/confirmation": [
+    "This is the confirmation screen.",
     "This is the final step of the flow.",
     "Click the back button to return to the home screen."
   ]
