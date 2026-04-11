@@ -1,8 +1,17 @@
 # ProtoKit — Product Requirements Document
 
 **Version:** 2.0  
-**Status:** Planning  
-**Last Updated:** April 2026
+**Status:** Complete (Tier 0–3 Built)  
+**Last Updated:** April 11, 2026
+
+### Completion Notes
+
+- **Tier 0 (POC):** ✅ Complete — Vite + React + Router, locked palette, hardcoded variants, static flow, dev panel, meta rails established
+- **Tier 1 (Core System):** ✅ Complete — Auto-generated registry, 13-variant library (nav, layout, hero, card, form, table, section), PrototypeContext, flow selector, hotkey system, all rails complete
+- **Tier 2 (Presentation Layer):** ✅ Complete — Notes panel with JSON, Mermaid flow viewer, ProtoImage with Picsum, all skills tested, full documentation
+- **Tier 3 (Polish):** ✅ Complete — PostHog integration, splash screen, arrow-key navigation, hosting docs, collapsible progress indicator
+
+**Component Library Status:** 13 built + 6 new section variants (Testimonial, Pricing, FAQ, Blog, Quote, Team) = 19-variant core library. All follow locked palette, reuse pattern, and registry convention.
 
 ---
 
@@ -187,13 +196,16 @@ The `flows` array acts as a filter — the flow selector homepage renders only t
         # Navigation & structure: Tabs, Breadcrumb, Dropdown, PageHeader
       /variants
         /nav                  # NavA, NavB, NavC
-        /layout               # LayoutFull, LayoutSidebar, LayoutDashboard, LayoutCentered
+        /layout               # LayoutFull, LayoutSidebar, LayoutDashboard, LayoutCentered, LayoutTwoColumn
         /hero                 # HeroA, HeroB, HeroC
         /card                 # CardA, CardB, CardC
-        /form                 # FormA, FormB, FormC
+        /form                 # FormA, FormB, FormC, FormD (stepper)
         /table                # TableA, TableB, TableC
         /sidebar              # SidebarA, SidebarB, SidebarC
-        /section              # SectionList, SectionGrid, SectionBanner, SectionStats
+        /header               # HeaderA (logo + nav + CTA)
+        /footer               # FooterA (link columns + copyright)
+        /section              # SectionStats, SectionFeatures, SectionTimeline, SectionTestimonial, 
+                              # SectionPricing, SectionFaq, SectionBlog, SectionQuote, SectionTeam
         /modal                # ModalA, ModalB
         /pagination           # Pagination
     /config
@@ -448,9 +460,33 @@ Hard constraints: all data is JSON, all components are Tailwind-only, no compone
 
 ---
 
-## 12. Open Decisions
+## 12. Component Library Expansion (Post-Tier 3)
+
+The core 13-variant library has been expanded with 6 additional section variants to support common page layouts:
+
+**New Section Variants:**
+- `SectionTestimonial` — 2-column customer testimonial grid with quotes and attribution
+- `SectionPricing` — 3-column pricing plans with features, prices, and CTA buttons (reuses Button)
+- `SectionFaq` — Collapsible FAQ section with state management
+- `SectionBlog` — Blog post preview cards with images, dates, and excerpts (reuses ProtoImage)
+- `SectionQuote` — Highlighted quote section with optional attribution
+- `SectionTeam` — Team member grid with avatar images and roles (reuses ProtoImage)
+
+**Layout & Structure:**
+- `LayoutTwoColumn` — Two-column layout (text left, content right) with border separator
+- `HeaderA` — Logo + navigation links + CTA button
+- `FooterA` — Multi-column footer with links and copyright
+- `FormD` — Multi-step form stepper with progress indicators and Previous/Next navigation
+
+All new components follow the locked palette, use nested component reuse, and maintain registry pattern. Total library: **19 variants across 10 categories**.
+
+---
+
+## 13. Open Decisions
 
 | Decision | Status |
 |---|---|
 | Hosting for client review | Open — document after first client use |
-| Flow progress indicator style (bar, dots, breadcrumb) | Decide in Tier 1 |
+| Flow progress indicator style (bar, dots, breadcrumb) | ✅ Resolved — collapsible stage indicator with "Stage X/Y" compact view |
+| Additional form control variants | Open — TextInput, Checkbox, Radio, Select, Toggle already available as atoms |
+| Modal component variants | Open — skeleton available; modal layout patterns can be built from existing atoms |

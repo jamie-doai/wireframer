@@ -76,3 +76,35 @@ Non-default architectural and design choices made during development.
 - WASD keys: less familiar for presentations
 - Page Up/Down: conflicts with browser scroll, less intuitive
 - No keyboard navigation: forces mouse use, slower demos
+
+## 2026-04-11 — Future: Project Subfolder Structure (Option B)
+
+**Choice:** Not yet implemented. Noted here for reference.
+
+**Proposed structure:**
+```
+src/projects/
+  {client-slug}/
+    prototype.ts
+    flows/
+      {flow-id}.json
+    data/
+      {slug}.json
+    pages/
+      {Name}Page.tsx
+```
+
+**Why this would be needed:** When running 3+ flows for the same client, or multiple concurrent client projects, the flat `src/flows/`, `src/data/`, `src/pages/` structure has no grouping or isolation. Subfolders would give each prototype its own namespace.
+
+**What needs to change to implement it:**
+- `prototype.ts` gains an `activeProject` pointer
+- `PrototypeContext` globs from `src/projects/{activeProject}/flows/` instead of `src/flows/`
+- `registry.ts` stays unchanged (variants are shared across all projects)
+- `router.tsx` continues to be the single route table — page imports change path only
+- The skill files (SKILL-new-prototype.md etc.) need updated file location instructions
+
+**When to implement:** When a second concurrent client project is added, or when flow count per project exceeds ~4 and flat naming becomes confusing.
+
+**Alternatives considered:**
+- Option A (flat namespace by flow ID): works today, zero cost, sufficient for 1–3 flows on one project
+- Separate git branches per client: clean isolation but no shared registry, diverging framework versions
