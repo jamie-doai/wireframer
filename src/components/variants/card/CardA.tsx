@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { IconPlaceholder } from '../../ui/IconPlaceholder'
+import { ProtoImage } from '../../ui/ProtoImage'
 
 export const meta = {
   category: 'card',
@@ -16,7 +16,7 @@ type CardAProps = {
 export function CardA({ title, description, image, cta }: CardAProps) {
   return (
     <div className="border border-gray-400 bg-white">
-      {image && <IconPlaceholder width={image.width} height={image.height} className="w-full" />}
+      {image && <ProtoImage seed={image.seed} width={image.width} height={image.height} className="w-full" />}
       <div className="p-6">
         <h3 className="font-medium text-gray-800">{title}</h3>
         <p className="mt-2 text-sm text-gray-800">{description}</p>
