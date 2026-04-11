@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { createPortal } from 'react-dom'
 import { prototype } from '../config/prototype'
+import { registry } from '../config/registry'
 
 export function DevPanel() {
   const [open, setOpen] = useState(false)
@@ -13,6 +14,11 @@ export function DevPanel() {
     { label: 'analytics', value: String(prototype.analytics) },
     { label: 'flows', value: prototype.flows.join(', ') },
   ]
+
+  const variantCounts = Object.entries(registry).map(([category, variants]) => ({
+    label: category,
+    value: String(Object.keys(variants).length),
+  }))
 
   return createPortal(
     <div className="fixed bottom-4 right-4 z-50">
@@ -35,6 +41,17 @@ export function DevPanel() {
               </li>
             ))}
           </ul>
+          <div className="border-t border-gray-400 p-3">
+            <p className="mb-2 text-xs font-medium text-gray-800">Variants</p>
+            <ul className="space-y-1">
+              {variantCounts.map(({ label, value }) => (
+                <li key={label} className="flex items-baseline gap-2 text-xs">
+                  <span className="w-16 shrink-0 text-gray-800">{label}</span>
+                  <span className="bg-gray-100 px-2 py-0.5 text-gray-800">{value}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       ) : (
         <button

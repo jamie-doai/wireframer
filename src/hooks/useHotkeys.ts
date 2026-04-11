@@ -1,0 +1,36 @@
+import { useEffect } from 'react'
+
+type HotkeyHandlers = {
+  toggleHotkeyPanel: () => void
+  toggleNotesPanel: () => void
+  toggleFlowViewer: () => void
+  toggleDevPanel: () => void
+}
+
+export function useHotkeys(handlers: Partial<HotkeyHandlers>) {
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      const isInput = ['INPUT', 'TEXTAREA', 'SELECT'].includes((e.target as HTMLElement)?.tagName)
+      if (isInput) return
+
+      if (e.key === '?') {
+        e.preventDefault()
+        handlers.toggleHotkeyPanel?.()
+      } else if (e.key.toLowerCase() === 'n') {
+        e.preventDefault()
+        handlers.toggleNotesPanel?.()
+      } else if (e.key.toLowerCase() === 'f') {
+        e.preventDefault()
+        handlers.toggleFlowViewer?.()
+      } else if (e.key.toLowerCase() === 'd') {
+        e.preventDefault()
+        handlers.toggleDevPanel?.()
+      } else if (e.key === 'Escape') {
+        // Escape handled by panel state
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [handlers])
+}

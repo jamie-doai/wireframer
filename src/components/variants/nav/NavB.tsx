@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+
 export const meta = {
   category: 'nav',
   label: 'Top nav, logo left, links centered, user avatar right',
@@ -16,13 +18,13 @@ export function NavB({ logo, links, username }: NavBProps) {
       <ul className="flex gap-6">
         {links.map((link) => (
           <li key={link.href}>
-            <a href={link.href} className="text-gray-800 underline-offset-2 hover:underline">
+            <Link to={link.href} className="text-gray-800 underline-offset-2 hover:underline">
               {link.label}
-            </a>
+            </Link>
           </li>
         ))}
       </ul>
-      <div className="flex h-8 w-8 items-center justify-center bg-gray-300 text-sm font-medium text-gray-800">
+      <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gray-300 text-xs font-medium text-gray-800">
         {username.slice(0, 2).toUpperCase()}
       </div>
     </nav>

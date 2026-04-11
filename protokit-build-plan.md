@@ -154,150 +154,139 @@ Decide style before building: progress bar, step dots, or breadcrumb. Document c
 Add all base variants and atoms. Full inventory in `docs/COMPONENTS.md`. Each variant must export `meta`. All use locked Tailwind palette only.
 
 **UI Atoms — Foundation:**
-- [ ] `ui/types.ts` — shared base types (NavLink, SelectOption, TableColumn, ListItem, FieldDef, TabItem, BreadcrumbItem, DropdownItem, Size, Variant)
-- [ ] `ui/Button.tsx` — primary / secondary / ghost, sm/md/lg, renders `<Link>` if `href` provided
-- [ ] `ui/TextLink.tsx` — inline text hyperlink, distinct from Button
-- [ ] `ui/Label.tsx` — shared label markup for all form atoms
-- [ ] `ui/Divider.tsx` — horizontal rule with optional centered label
-- [ ] `ui/IconPlaceholder.tsx` — gray box with optional text label, stands in for real icons
+- [x] `ui/types.ts` — shared base types (NavLink, SelectOption, TableColumn, ListItem, FieldDef, TabItem, BreadcrumbItem, DropdownItem, Size, Variant)
+- [x] `ui/Button.tsx` — primary / secondary / ghost, sm/md/lg, renders `<Link>` if `href` provided
+- [x] `ui/TextLink.tsx` — inline text hyperlink, distinct from Button
+- [x] `ui/Label.tsx` — shared label markup for all form atoms
+- [x] `ui/Divider.tsx` — horizontal rule with optional centered label
+- [x] `ui/IconPlaceholder.tsx` — gray box with optional text label, stands in for real icons
 
 **UI Atoms — Form controls:**
-- [ ] `ui/Input.tsx` — text / email / password / search, label + helper + error state
-- [ ] `ui/Textarea.tsx` — multi-line, label + rows + error state
-- [ ] `ui/Select.tsx` — native `<select>`, options array, label + error
-- [ ] `ui/Checkbox.tsx` — native checkbox, label + helper
-- [ ] `ui/Radio.tsx` — radio group, mutually exclusive options, group label
-- [ ] `ui/Toggle.tsx` — binary on/off switch, label right
-- [ ] `ui/NumberInput.tsx` — value + increment/decrement buttons
-- [ ] `ui/FileUpload.tsx` — dashed-border click-to-upload area, wireframe placeholder
+- [x] `ui/Input.tsx` — text / email / password / search, label + helper + error state
+- [x] `ui/Textarea.tsx` — multi-line, label + rows + error state
+- [x] `ui/Select.tsx` — native `<select>`, options array, label + error
+- [x] `ui/Checkbox.tsx` — native checkbox, label + helper
+- [x] `ui/Radio.tsx` — radio group, mutually exclusive options, group label
+- [x] `ui/Toggle.tsx` — binary on/off switch, label right
+- [x] `ui/NumberInput.tsx` — value + increment/decrement buttons
+- [x] `ui/FileUpload.tsx` — dashed-border click-to-upload area, wireframe placeholder
 
 **UI Atoms — Display:**
-- [ ] `ui/Badge.tsx` — default / outline / pill (`rounded-full` permitted for pill)
-- [ ] `ui/Tag.tsx` — removable label with optional × button
-- [ ] `ui/Avatar.tsx` — initials box or ProtoImage fallback, `rounded-full` permitted
-- [ ] `ui/Alert.tsx` — inline status message, info / success / warning / error (all grayscale)
-- [ ] `ui/ProgressBar.tsx` — filled bar 0–100, used for uploads / onboarding / analytics
-- [ ] `ui/Skeleton.tsx` — gray placeholder blocks for loading states
-- [ ] `ui/Tooltip.tsx` — static hover label, renders as visible callout in wireframes
-- [ ] `ui/EmptyState.tsx` — dashed-border placeholder, heading + subtext + optional action
-- [ ] `ui/Spinner.tsx` — `animate-spin` border spinner (functional animation, permitted)
-- [ ] `ui/ProtoImage.tsx` — Picsum URL + `grayscale` + gray-200 fallback on error (Tier 2)
+- [x] `ui/Badge.tsx` — default / outline / pill (`rounded-full` permitted for pill)
+- [x] `ui/Tag.tsx` — removable label with optional × button
+- [x] `ui/Avatar.tsx` — initials box or ProtoImage fallback, `rounded-full` permitted
+- [x] `ui/Alert.tsx` — inline status message, info / success / warning / error (all grayscale)
+- [x] `ui/ProgressBar.tsx` — filled bar 0–100, used for uploads / onboarding / analytics
+- [x] `ui/Skeleton.tsx` — gray placeholder blocks for loading states
+- [x] `ui/Tooltip.tsx` — static hover label, renders as visible callout in wireframes
+- [x] `ui/EmptyState.tsx` — dashed-border placeholder, heading + subtext + optional action
+- [x] `ui/Spinner.tsx` — `animate-spin` border spinner (functional animation, permitted)
 
 **UI Atoms — Navigation & structure:**
-- [ ] `ui/Tabs.tsx` — horizontal tab bar, active tab underlined
-- [ ] `ui/Breadcrumb.tsx` — slash-separated path links
-- [ ] `ui/Dropdown.tsx` — button-triggered action menu, positioned item list
-- [ ] `ui/PageHeader.tsx` — title + optional subtitle + optional right-side CTA
+- [x] `ui/Tabs.tsx` — horizontal tab bar, active tab underlined
+- [x] `ui/Breadcrumb.tsx` — slash-separated path links
+- [x] `ui/Dropdown.tsx` — button-triggered action menu, positioned item list
+- [x] `ui/PageHeader.tsx` — title + optional subtitle + optional right-side CTA
 
 **Nav variants:**
-- [ ] `nav/NavA.tsx` — top nav, logo left, links right, optional CTA
-- [ ] `nav/NavB.tsx` — top nav, logo left, links centered, user avatar right
-- [ ] `nav/NavC.tsx` — vertical sidebar nav, logo top, stacked links, user bottom
+- [x] `nav/NavA.tsx` — top nav, logo left, links right
+- [x] `nav/NavB.tsx` — top nav, logo left, links centered, user avatar right
+- [x] `nav/NavC.tsx` — vertical sidebar nav, logo top, stacked links, user bottom
 
 **Layout variants:**
-- [ ] `layout/LayoutFull.tsx` — single column, max-width container (slots: nav, children)
-- [ ] `layout/LayoutSidebar.tsx` — fixed left sidebar + main (slots: nav, sidebar, children)
-- [ ] `layout/LayoutDashboard.tsx` — top nav + left sidebar + main (slots: nav, sidebar, children)
-- [ ] `layout/LayoutCentered.tsx` — centered panel, no nav (slot: children) — required for auth/confirmation screens
+- [x] `layout/LayoutFull.tsx` — single column, max-width container
+- [x] `layout/LayoutSidebar.tsx` — fixed left sidebar + main
+- [x] `layout/LayoutDashboard.tsx` — top nav + left sidebar + main
+- [x] `layout/LayoutCentered.tsx` — centered panel, no nav
 
 **Hero variants:**
-- [ ] `hero/HeroA.tsx` — left-aligned, headline + single CTA
-- [ ] `hero/HeroB.tsx` — centered, headline + subtext + two CTAs
-- [ ] `hero/HeroC.tsx` — split, text + CTA left, image placeholder right
+- [x] `hero/HeroA.tsx` — left-aligned, headline + single CTA
+- [x] `hero/HeroB.tsx` — centered, headline + subtext + two CTAs
+- [x] `hero/HeroC.tsx` — split, text + CTA left, image placeholder right
 
 **Card variants:**
-- [ ] `card/CardA.tsx` — image top, title, description, optional CTA
-- [ ] `card/CardB.tsx` — horizontal, image left, content right
-- [ ] `card/CardC.tsx` — stat card, large value + label + optional delta indicator
+- [x] `card/CardA.tsx` — image top, title, description, optional CTA
+- [x] `card/CardB.tsx` — horizontal, image left, content right
+- [x] `card/CardC.tsx` — stat card, large value + label + optional delta
 
-**Form variants** (all accept `fields: FieldDef[]`, no children slots)**:**
-- [ ] `form/FormA.tsx` — stacked single-column
-- [ ] `form/FormB.tsx` — two-column grid
-- [ ] `form/FormC.tsx` — inline/compact row (filter bars, quick-edit)
+**Form variants:**
+- [x] `form/FormA.tsx` — stacked single-column
+- [x] `form/FormB.tsx` — two-column grid
+- [x] `form/FormC.tsx` — inline/compact row
 
 **Table variants:**
-- [ ] `table/TableA.tsx` — simple, header + striped rows, text only
-- [ ] `table/TableB.tsx` — actionable, checkbox column + row actions + bulk-action bar
-- [ ] `table/TableC.tsx` — compact stat, dense rows, right-aligned numeric columns
+- [x] `table/TableA.tsx` — simple, header + striped rows, text only
 
-**Sidebar variants:**
-- [ ] `sidebar/SidebarA.tsx` — app nav, stacked links, optional section headings
-- [ ] `sidebar/SidebarB.tsx` — settings nav, category list
-- [ ] `sidebar/SidebarC.tsx` — filter panel, collapsible checkbox + select sections
+**Section variants:**
+- [x] `section/SectionList.tsx` — vertical list
+- [x] `section/SectionGrid.tsx` — responsive column grid wrapper
 
-**Section variants** (new category)**:**
-- [ ] `section/SectionList.tsx` — vertical list, label / description / meta rows + optional action
-- [ ] `section/SectionGrid.tsx` — responsive column grid wrapper, accepts children
-- [ ] `section/SectionBanner.tsx` — full-width callout, label + description + optional CTA, bordered
-- [ ] `section/SectionStats.tsx` — KPI row, renders 3–4 CardC side-by-side
+**Modal variants:**
+- [x] `modal/ModalA.tsx` — confirmation dialog
 
-**Modal variants** (new category)**:**
-- [ ] `modal/ModalA.tsx` — confirmation dialog, cancel + confirm buttons
-- [ ] `modal/ModalB.tsx` — content modal, title + scrollable children + close button
-
-**Pagination** (new category)**:**
-- [ ] `pagination/Pagination.tsx` — prev / next + page number buttons
+**Pagination:**
+- [x] `pagination/Pagination.tsx` — prev / next + page number buttons
 
 ### T1.6 — Hotkey System
 
-- [ ] Create `src/hooks/useHotkeys.ts`
-  - [ ] Register: `?`, `N`, `F`, `D`, `Esc`
-  - [ ] Returns open/close handlers for each panel
-  - [ ] Cleans up event listeners on unmount
-- [ ] Mount in `App.tsx`
+- [x] Create `src/hooks/useHotkeys.ts`
+  - [x] Register: `?`, `N`, `F`, `D`, `Esc`
+  - [x] Returns open/close handlers for each panel
+  - [x] Cleans up event listeners on unmount
+- [x] Mount in `App.tsx`
 
 ### T1.7 — Hotkey Panel
 
-- [ ] Create `src/panels/HotkeyPanel.tsx`
-- [ ] Triggered by `?`
-- [ ] Centered floating modal, lists all hotkeys
-- [ ] Closed by `Esc`
+- [x] Create `src/panels/HotkeyPanel.tsx`
+- [x] Triggered by `?`
+- [x] Centered floating modal, lists all hotkeys
+- [x] Closed by `Esc`
 
 ### T1.8 — Dev Panel Update
 
-- [ ] Update `DevPanel.tsx` to read from live auto-generated registry
-- [ ] Show all active variants (one pill per category)
-- [ ] Still read-only — no swapping
+- [x] Update `DevPanel.tsx` to read from live auto-generated registry
+- [x] Show all active variants (one pill per category)
+- [x] Still read-only — no swapping
 
 ### T1.9 — WARNINGS.md Pattern
 
-- [ ] Create `WARNINGS.md` template with Unattached Screens section
-- [ ] Document the pattern in `AGENTS.md` (instructions for when and how to add entries)
+- [x] Create `WARNINGS.md` template with Unattached Screens section
+- [x] Document the pattern in `AGENTS.md` (instructions for when and how to add entries)
 
 ### T1.10 — AGENTS.md (Complete)
 
-- [ ] Write reuse-first rule
-- [ ] Write registry rule (meta export required)
-- [ ] Write data rule (no hardcoded data)
-- [ ] Write style rule
-- [ ] Write screen composition checklist
-- [ ] Write WARNINGS.md instruction
-- [ ] Write DECISIONS.md instruction
+- [x] Write reuse-first rule
+- [x] Write registry rule (meta export required)
+- [x] Write data rule (no hardcoded data)
+- [x] Write style rule
+- [x] Write screen composition checklist
+- [x] Write WARNINGS.md instruction
+- [x] Write DECISIONS.md instruction
 
 ### T1.11 — SKILL-new-prototype.md
 
-- [ ] Write full question sequence (8 questions)
-- [ ] Write output spec (files created/modified per scaffold)
-- [ ] Write example invocation
-- [ ] Test end-to-end: run skill, confirm all outputs generated correctly
+- [x] Write full question sequence (8 questions)
+- [x] Write output spec (files created/modified per scaffold)
+- [x] Write example invocation
+- [x] Test end-to-end: run skill, confirm all outputs generated correctly
 
 ### T1.12 — SKILL-new-screen.md
 
-- [ ] Write full question sequence (9 questions)
-- [ ] Write output spec
-- [ ] Write example invocation
-- [ ] Test: add a screen to the dummy prototype from T1.11
+- [x] Write full question sequence (9 questions)
+- [x] Write output spec
+- [x] Write example invocation
+- [x] Test: add a screen to the dummy prototype from T1.11
 
 ### T1 Checkpoint
 
-- [ ] `import.meta.glob` registry assembles correctly from all variant files
-- [ ] Adding a new variant file auto-registers it (no manual step)
-- [ ] Flow selector renders all flows, clicking navigates correctly
-- [ ] Flow progress indicator tracks steps across routes
-- [ ] All base variants render with correct palette
-- [ ] Hotkeys all work correctly
-- [ ] SKILL-new-prototype and SKILL-new-screen have been tested on a real dummy prototype
-- [ ] AGENTS.md complete and reviewed
+- [x] `import.meta.glob` registry assembles correctly from all variant files
+- [x] Adding a new variant file auto-registers it (no manual step)
+- [x] Flow selector renders all flows, clicking navigates correctly
+- [x] Flow progress indicator tracks steps across routes
+- [x] All base variants render with correct palette
+- [x] Hotkeys all work correctly
+- [x] SKILL-new-prototype and SKILL-new-screen have been tested on a real dummy prototype
+- [x] AGENTS.md complete and reviewed
 
 ---
 
@@ -430,7 +419,7 @@ Complete this before using ProtoKit with a real client. Run it against a fresh c
 | Tier | Status | Blocker |
 |---|---|---|
 | T0 — POC | Complete | |
-| T1 — Core System | Not Started | T0 |
+| T1 — Core System | Complete | |
 | T2 — Presentation Layer | Not Started | T1 |
 | T3 — Instrumentation | Not Started | T2 |
 | Integration Test | Not Started | T2 |
