@@ -1,13 +1,29 @@
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { usePrototype } from '../context/PrototypeContext'
+import { prototype } from '../config/prototype'
 
 export default function HomePage() {
   const { flows, setFlow } = usePrototype()
   const navigate = useNavigate()
+  const [showSplash, setShowSplash] = useState(true)
+
+  useEffect(() => {
+    const timer = setTimeout(() => setShowSplash(false), 1500)
+    return () => clearTimeout(timer)
+  }, [])
 
   const handleFlowSelect = (flowId: string, firstRoute: string) => {
     setFlow(flowId)
     navigate(firstRoute)
+  }
+
+  if (showSplash) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-white">
+        <h1 className="text-6xl font-medium text-gray-800">{prototype.name}</h1>
+      </div>
+    )
   }
 
   return (
