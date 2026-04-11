@@ -31,7 +31,7 @@ export function DevPanel({ onToggleHotkeys, onToggleNotes, onToggleFlowViewer }:
   return createPortal(
     <div className="fixed bottom-4 right-4 z-50">
       {open ? (
-        <div className="border border-gray-400 bg-white">
+        <div className="max-h-screen border border-gray-400 bg-white overflow-y-auto flex flex-col">
           <div className="border-b border-gray-400 px-3 py-2">
             <span className="text-xs font-medium text-gray-800">Active config</span>
           </div>
