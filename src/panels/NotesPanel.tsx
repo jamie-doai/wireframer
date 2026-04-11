@@ -1,0 +1,37 @@
+import { createPortal } from 'react-dom'
+import { useLocation } from 'react-router-dom'
+import notesData from '../../docs/notes.json'
+
+type NotesPanelProps = {
+  open: boolean
+  onClose: () => void
+}
+
+export function NotesPanel({ open, onClose }: NotesPanelProps) {
+  const location = useLocation()
+  const routeNotes = notesData[location.pathname as keyof typeof notesData]
+
+  if (!open || !routeNotes || routeNotes.length === 0) return null
+
+  return createPortal(
+    <div className="fixed inset-0 flex items-center justify-center bg-gray-800 bg-opacity-50" onClick={onClose}>
+      <div className="w-96 border border-gray-400 bg-white p-6" onClick={(e) => e.stopPropagation()}>
+        <div className="mb-4 flex items-center justify-between">
+          <h2 className="text-lg font-medium text-gray-800">Notes</h2>
+          <button onClick={onClose} className="text-xs text-gray-800 hover:underline">
+            close
+          </button>
+        </div>
+        <ul className="space-y-3">
+          {routeNotes.map((note, idx) => (
+            <li key={idx} className="text-sm text-gray-800">
+              <span className="mr-2 font-medium text-gray-600">{idx + 1}.</span>
+              {note}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>,
+    document.getElementById('overlay')!,
+  )
+}

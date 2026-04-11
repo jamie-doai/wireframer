@@ -1,0 +1,16 @@
+{
+  "/": [
+    "This is the flow selector. Click any flow to begin."
+  ],
+  "/example/step-1": [
+    "This is the first step of the example flow.",
+    "Use the progress indicator at the bottom to navigate between steps."
+  ],
+  "/example/step-2": [
+    "This is the second step."
+  ],
+  "/example/step-3": [
+    "This is the final step of the flow.",
+    "Click the back button to return to the home screen."
+  ]
+}
