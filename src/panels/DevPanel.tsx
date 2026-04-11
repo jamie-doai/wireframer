@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { createPortal } from 'react-dom'
 import { prototype } from '../config/prototype'
-import { registry } from '../config/registry'
 import { useAnalyticsContext } from '../context/AnalyticsContext'
+import { useVariantContext } from '../context/VariantContext'
 
 type DevPanelProps = {
   onToggleHotkeys?: () => void
@@ -13,6 +13,7 @@ type DevPanelProps = {
 export function DevPanel({ onToggleHotkeys, onToggleNotes, onToggleFlowViewer }: DevPanelProps) {
   const [open, setOpen] = useState(false)
   const { enabled: analyticsEnabled, setEnabled: setAnalyticsEnabled } = useAnalyticsContext()
+  const { activeVariants, changes, exportChanges } = useVariantContext()
 
   const entries: { label: string; value: string }[] = [
     { label: 'name', value: prototype.name },
@@ -22,11 +23,6 @@ export function DevPanel({ onToggleHotkeys, onToggleNotes, onToggleFlowViewer }:
     { label: 'analytics', value: String(prototype.analytics) },
     { label: 'flows', value: prototype.flows.join(', ') },
   ]
-
-  const variantCounts = Object.entries(registry).map(([category, variants]) => ({
-    label: category,
-    value: String(Object.keys(variants).length),
-  }))
 
   return createPortal(
     <div className="fixed bottom-4 right-4 z-50">
@@ -44,15 +40,23 @@ export function DevPanel({ onToggleHotkeys, onToggleNotes, onToggleFlowViewer }:
             ))}
           </ul>
           <div className="border-t border-gray-400 p-3">
-            <p className="mb-2 text-xs font-medium text-gray-800">Variants</p>
-            <ul className="space-y-1">
-              {variantCounts.map(({ label, value }) => (
-                <li key={label} className="flex items-baseline gap-2 text-xs">
-                  <span className="w-16 shrink-0 text-gray-800">{label}</span>
-                  <span className="bg-gray-100 px-2 py-0.5 text-gray-800">{value}</span>
+            <p className="mb-2 text-xs font-medium text-gray-800">Active variants</p>
+            <ul className="space-y-1 mb-3">
+              {Object.entries(activeVariants).map(([category, variant]) => (
+                <li key={category} className="flex items-baseline gap-2 text-xs">
+                  <span className="w-16 shrink-0 text-gray-800">{category}</span>
+                  <span className="bg-gray-100 px-2 py-0.5 text-gray-800">{variant}</span>
                 </li>
               ))}
             </ul>
+            {changes.length > 0 && (
+              <button
+                onClick={exportChanges}
+                className="w-full border border-gray-400 bg-white px-2 py-1 text-xs text-gray-800 hover:bg-gray-100"
+              >
+                Export changes
+              </button>
+            )}
           </div>
           <div className="border-t border-gray-400 p-3">
             <p className="mb-2 text-xs font-medium text-gray-800">Panels</p>

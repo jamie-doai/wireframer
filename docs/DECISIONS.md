@@ -108,3 +108,19 @@ src/projects/
 **Alternatives considered:**
 - Option A (flat namespace by flow ID): works today, zero cost, sufficient for 1–3 flows on one project
 - Separate git branches per client: clean isolation but no shared registry, diverging framework versions
+
+## 2026-04-12 — Runtime Variant Swapping: Hover Slot UI
+
+**Choice:** Allow nav and section-level variant swapping (NavA ↔ NavB ↔ NavC) via a hover overlay on the component itself. `VariantSlot` wrapper renders the active variant for a category. Clicking the overlay button swaps variants. Changes tracked in `VariantContext`, exportable as JSON.
+
+**Why:** Prototyping requires fast A/B decisions. Rebuilding on each choice breaks flow. Runtime swapping keeps the session continuity while letting presenters test alternatives. Hover UI keeps it discoverable but non-intrusive.
+
+**Constraints:**
+- Layout swapping NOT supported — layouts wrap children and would require full page restructure. Design/prototyping decisions stay within nav/section variants.
+- Variant component prop compatibility: all variants in a category must accept the same prop union (or have defaults). NavB/C require `username`; it's added to data and always passed.
+- Session-only state: variants reset on page reload (no localStorage persistence). This is intentional — discourages "tweaking" without committing to a flow state.
+
+**Alternatives considered:**
+- DevPanel dropdown to swap: decouples UI from the thing being changed, less intuitive
+- URL search params: no persistence, difficult to explain to non-technical stakeholders
+- Layout swapping support: would require replacing `<LayoutFull>` itself with `<VariantSlot>`, breaking the page composition model and introducing state complexity around which layout wraps what

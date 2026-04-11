@@ -1,12 +1,12 @@
 import { Link } from 'react-router-dom'
-import { NavA } from '../components/variants/nav/NavA'
 import { LayoutFull } from '../components/variants/layout/LayoutFull'
+import { VariantSlot } from '../components/VariantSlot'
 import data from '../data/example.json'
 
 export default function CartPage() {
   const { cart, nav } = data
   return (
-    <LayoutFull nav={<NavA logo={nav.logo} links={nav.links} />}>
+    <LayoutFull nav={<VariantSlot category="nav" props={nav} />}>
       <div className="py-12">
         <h1 className="text-3xl font-medium text-gray-800">Your cart</h1>
         <div className="mt-6 border border-gray-400">

@@ -1,0 +1,170 @@
+{
+  "company": "ProtoKit",
+  "tagline": "Build lo-fi wireframe prototypes fast",
+  "hero": {
+    "title": "Interactive Wireframe Prototypes in Minutes",
+    "subtitle": "Clone, scaffold, build. No design system overhead."
+  },
+  "features": [
+    {
+      "title": "Component Registry",
+      "description": "Auto-generated from meta exports. Add a variant file, it's instantly available."
+    },
+    {
+      "title": "Fast Iteration",
+      "description": "Hot reload on file save. Edit your prototype.ts, watch it change in real-time."
+    },
+    {
+      "title": "Locked Palette",
+      "description": "Grayscale only. Unambiguously wireframe-grade. No color debates."
+    },
+    {
+      "title": "Flow Navigation",
+      "description": "React Router-based. Real URLs, back/forward, hotkey shortcuts."
+    },
+    {
+      "title": "Notes & Annotations",
+      "description": "Add route-level notes for client presentations. No DOM queries needed."
+    },
+    {
+      "title": "Zero Backend",
+      "description": "All data is JSON. No API setup, no database. Total control."
+    }
+  ],
+  "plans": [
+    {
+      "name": "Starter",
+      "price": 0,
+      "unit": "Free",
+      "description": "For DIY prototypers",
+      "features": [
+        "13-variant component library",
+        "Single prototype per repo",
+        "Flow navigation",
+        "Hotkey shortcuts"
+      ],
+      "buttonText": "Get Started"
+    },
+    {
+      "name": "Team",
+      "price": 99,
+      "unit": "/month",
+      "description": "For agencies",
+      "features": [
+        "28-variant library + custom",
+        "Unlimited prototypes",
+        "PostHog analytics",
+        "Team dashboard",
+        "Priority support"
+      ],
+      "buttonText": "Start Free Trial"
+    },
+    {
+      "name": "Enterprise",
+      "price": 499,
+      "unit": "/month",
+      "description": "Custom solutions",
+      "features": [
+        "Full customization",
+        "Self-hosted option",
+        "Dedicated support",
+        "SLA guarantee",
+        "Custom integrations"
+      ],
+      "buttonText": "Contact Sales"
+    }
+  ],
+  "testimonials": [
+    {
+      "quote": "ProtoKit cut our prototype build time by 60%. We're testing 3x faster.",
+      "author": "Sarah Chen",
+      "role": "Product Lead at TechCorp"
+    },
+    {
+      "quote": "Finally, a wireframing tool that doesn't fight you. Just code and go.",
+      "author": "Marcus Williams",
+      "role": "Design Director at Studio Labs"
+    },
+    {
+      "quote": "Clients love that they can click through flows. Feels real, but clearly wireframe.",
+      "author": "Priya Patel",
+      "role": "Freelance Product Designer"
+    },
+    {
+      "quote": "The locked palette keeps debates about colors out of testing. Smart constraint.",
+      "author": "James Rodriguez",
+      "role": "UX Researcher at Insights Inc"
+    }
+  ],
+  "stats": [
+    {
+      "title": "Projects Built",
+      "value": 500
+    },
+    {
+      "title": "Test Participants",
+      "value": 12000
+    },
+    {
+      "title": "Insights Gathered",
+      "value": 2300
+    }
+  ],
+  "partners": [
+    { "name": "Figma", "logo": "■" },
+    { "name": "Cursor", "logo": "◆" },
+    { "name": "Vercel", "logo": "▲" },
+    { "name": "Supabase", "logo": "●" },
+    { "name": "PostHog", "logo": "◀" },
+    { "name": "Mermaid", "logo": "◻" },
+    { "name": "React Router", "logo": "❯" },
+    { "name": "Tailwind CSS", "logo": "✦" }
+  ],
+  "faqItems": [
+    {
+      "question": "Can I use my own components?",
+      "answer": "Yes. Follow the registry pattern (meta export + naming convention) and your component auto-registers. Works with any React component."
+    },
+    {
+      "question": "What about design systems or brand colors?",
+      "answer": "ProtoKit enforces a grayscale wireframe palette. If you need colors, this isn't the tool. But if you want to avoid color debates during testing, it's perfect."
+    },
+    {
+      "question": "Can I deploy this to production?",
+      "answer": "Not recommended. ProtoKit is for prototyping only. Once you're done testing, migrate your designs to a production-ready stack."
+    },
+    {
+      "question": "How do I add analytics?",
+      "answer": "PostHog is baked in. Set VITE_ANALYTICS_ENABLED=true in your .env. Toggle at runtime via the dev panel."
+    },
+    {
+      "question": "What about mobile?",
+      "answer": "ProtoKit prototypes work on mobile, but layouts aren't optimized. Use for desktop testing; build a real mobile prototype if needed."
+    }
+  ],
+  "signupFields": [
+    { "name": "email", "label": "Email", "type": "email" },
+    { "name": "name", "label": "Full Name", "type": "text" },
+    { "name": "company", "label": "Company", "type": "text" },
+    { "name": "role", "label": "Role", "type": "text" }
+  ],
+  "dashboardStats": [
+    {
+      "title": "Active Prototypes",
+      "value": 12
+    },
+    {
+      "title": "This Month's Tests",
+      "value": 47
+    },
+    {
+      "title": "Avg Session Time",
+      "value": 8
+    }
+  ],
+  "dashboardUsers": [
+    { "name": "Alice Johnson", "email": "alice@example.com", "role": "Admin", "status": "Active" },
+    { "name": "Bob Smith", "email": "bob@example.com", "role": "Editor", "status": "Active" },
+    { "name": "Carol Davis", "email": "carol@example.com", "role": "Viewer", "status": "Inactive" }
+  ]
+}

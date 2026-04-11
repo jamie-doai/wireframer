@@ -4,13 +4,16 @@ import { RouterProvider } from 'react-router-dom'
 import { router } from './router'
 import { PrototypeProvider } from './context/PrototypeContext'
 import { AnalyticsProvider } from './context/AnalyticsContext'
+import { VariantProvider } from './context/VariantContext'
 import './index.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <AnalyticsProvider>
       <PrototypeProvider>
-        <RouterProvider router={router} />
+        <VariantProvider>
+          <RouterProvider router={router} />
+        </VariantProvider>
       </PrototypeProvider>
     </AnalyticsProvider>
   </StrictMode>,

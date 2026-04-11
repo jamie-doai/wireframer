@@ -16,5 +16,40 @@
     "This is the confirmation screen.",
     "This is the final step of the flow.",
     "Click the back button to return to the home screen."
+  ],
+  "/demo/landing": [
+    "Landing page with hero section and feature overview.",
+    "Demonstrates NavA, HeroA, SectionFeatures, and SectionCta components.",
+    "Use arrow keys to navigate through the flow steps."
+  ],
+  "/demo/features": [
+    "Features detail page with full component listing.",
+    "Shows SectionFeatures and SectionQuote sections.",
+    "This layout demonstrates how to combine multiple sections effectively."
+  ],
+  "/demo/pricing": [
+    "Pricing page showcasing the SectionPricing component.",
+    "Three-column pricing grid with CTA buttons.",
+    "Demonstrates reuse of Button component within sections."
+  ],
+  "/demo/testimonials": [
+    "Customer stories page with multiple component types.",
+    "Combines SectionTestimonial, SectionStats, and SectionPartners.",
+    "Shows how to layer different content types on a single page."
+  ],
+  "/demo/signup": [
+    "Multi-step signup form using FormD component.",
+    "Three steps: Account info, Profile, and Review.",
+    "FormD provides step navigation and progress indication."
+  ],
+  "/demo/dashboard": [
+    "Dashboard layout with SidebarA navigation.",
+    "Shows SectionStats for KPI display and TableB for data listing.",
+    "Sidebar provides primary navigation; content area is flexible."
+  ],
+  "/demo/help": [
+    "Help/FAQ page using the SectionFaq component.",
+    "Collapsible questions with click-to-expand functionality.",
+    "This is the final step of the demo flow."
   ]
 }

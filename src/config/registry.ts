@@ -1,6 +1,8 @@
 // Auto-assembled via import.meta.glob. No manual registration needed.
 // Every file in src/components/variants/**/*.tsx must export a `meta` object.
 
+import type { ComponentType } from 'react'
+
 const modules = import.meta.glob('../components/variants/**/*.tsx', { eager: true })
 
 type VariantMeta = {
@@ -10,6 +12,7 @@ type VariantMeta = {
 
 type VariantModule = {
   meta: VariantMeta
+  default: ComponentType<Record<string, unknown>>
 }
 
 type Registry = {
@@ -17,6 +20,12 @@ type Registry = {
     [name: string]: {
       label: string
     }
+  }
+}
+
+type ComponentRegistry = {
+  [category: string]: {
+    [name: string]: ComponentType<Record<string, unknown>>
   }
 }
 
@@ -30,6 +39,20 @@ export const registry = Object.entries(modules).reduce<Registry>((acc, [path, mo
 
   if (!acc[category]) acc[category] = {}
   acc[category][name] = { label: mod.meta.label }
+
+  return acc
+}, {})
+
+export const componentRegistry = Object.entries(modules).reduce<ComponentRegistry>((acc, [path, module]) => {
+  const mod = module as VariantModule
+  if (!mod.meta?.category || !mod.meta?.label || !mod.default) return acc
+
+  const fileName = path.split('/').at(-1)!
+  const name = fileName.replace(/\.tsx$/, '')
+  const category = mod.meta.category
+
+  if (!acc[category]) acc[category] = {}
+  acc[category][name] = mod.default
 
   return acc
 }, {})

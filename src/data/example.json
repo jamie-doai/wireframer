@@ -1,6 +1,7 @@
 {
   "nav": {
     "logo": "Acme Co",
+    "username": "Alex M",
     "links": [
       { "label": "Home", "href": "/" },
       { "label": "Product", "href": "/product" }

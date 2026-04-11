@@ -4,5 +4,5 @@ export const prototype = {
   layout: 'LayoutFull',
   data: 'example',
   analytics: false,
-  flows: ['example-flow'],
+  flows: ['example-flow', 'demo-saas'],
 } as const
