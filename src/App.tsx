@@ -25,7 +25,11 @@ export function App() {
       <HotkeyPanel open={hotkeyPanelOpen} onClose={() => setHotkeyPanelOpen(false)} />
       <NotesPanel open={notesPanelOpen} onClose={() => setNotesPanelOpen(false)} />
       <FlowViewer open={flowViewerOpen} onClose={() => setFlowViewerOpen(false)} />
-      <DevPanel />
+      <DevPanel
+        onToggleHotkeys={() => setHotkeyPanelOpen((prev) => !prev)}
+        onToggleNotes={() => setNotesPanelOpen((prev) => !prev)}
+        onToggleFlowViewer={() => setFlowViewerOpen((prev) => !prev)}
+      />
     </>
   )
 }

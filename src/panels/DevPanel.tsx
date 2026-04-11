@@ -3,7 +3,13 @@ import { createPortal } from 'react-dom'
 import { prototype } from '../config/prototype'
 import { registry } from '../config/registry'
 
-export function DevPanel() {
+type DevPanelProps = {
+  onToggleHotkeys?: () => void
+  onToggleNotes?: () => void
+  onToggleFlowViewer?: () => void
+}
+
+export function DevPanel({ onToggleHotkeys, onToggleNotes, onToggleFlowViewer }: DevPanelProps) {
   const [open, setOpen] = useState(false)
 
   const entries: { label: string; value: string }[] = [
@@ -51,6 +57,35 @@ export function DevPanel() {
                 </li>
               ))}
             </ul>
+          </div>
+          <div className="border-t border-gray-400 p-3">
+            <p className="mb-2 text-xs font-medium text-gray-800">Panels</p>
+            <div className="flex flex-wrap gap-2">
+              {onToggleHotkeys && (
+                <button
+                  onClick={onToggleHotkeys}
+                  className="border border-gray-400 bg-white px-2 py-1 text-xs text-gray-800 hover:bg-gray-100"
+                >
+                  Hotkeys (?)
+                </button>
+              )}
+              {onToggleNotes && (
+                <button
+                  onClick={onToggleNotes}
+                  className="border border-gray-400 bg-white px-2 py-1 text-xs text-gray-800 hover:bg-gray-100"
+                >
+                  Notes (N)
+                </button>
+              )}
+              {onToggleFlowViewer && (
+                <button
+                  onClick={onToggleFlowViewer}
+                  className="border border-gray-400 bg-white px-2 py-1 text-xs text-gray-800 hover:bg-gray-100"
+                >
+                  Flow (F)
+                </button>
+              )}
+            </div>
           </div>
         </div>
       ) : (
