@@ -298,57 +298,57 @@ Add all base variants and atoms. Full inventory in `docs/COMPONENTS.md`. Each va
 
 ### T2.1 — Notes Panel
 
-- [ ] Create `docs/notes.json` with route-keyed structure (plain string array per route)
-- [ ] Create `src/panels/NotesPanel.tsx`
-  - [ ] Reads notes for current route from `notes.json` (import statically, key by `useLocation().pathname`)
-  - [ ] Floating button fixed bottom-left — hidden if no notes exist for current route
-  - [ ] Clicking button opens modal with ordered list of note strings
-  - [ ] `N` hotkey also toggles the modal
-  - [ ] Modal closed by `Esc` or clicking outside
-  - [ ] No DOM queries, no position calculations
-- [ ] Add `N` to hotkey panel reference
-- [ ] Test: add notes to two routes, confirm button visibility and modal content update on navigation
+- [x] Create `docs/notes.json` with route-keyed structure (plain string array per route)
+- [x] Create `src/panels/NotesPanel.tsx`
+  - [x] Reads notes for current route from `notes.json` (import statically, key by `useLocation().pathname`)
+  - [x] Floating button fixed bottom-left — hidden if no notes exist for current route
+  - [x] Clicking button opens modal with ordered list of note strings
+  - [x] `N` hotkey also toggles the modal
+  - [x] Modal closed by `Esc` or clicking outside
+  - [x] No DOM queries, no position calculations
+- [x] Add `N` to hotkey panel reference
+- [x] Test: add notes to two routes, confirm button visibility and modal content update on navigation
 
 ### T2.2 — Flow Viewer
 
-- [ ] Install Mermaid: `npm install mermaid`
-- [ ] Create `src/panels/FlowViewer.tsx`
-  - [ ] Full-screen modal
-  - [ ] Reads diagram string from active flow JSON
-  - [ ] Renders via correct pattern (unique ID, replace innerHTML, effect on diagram change)
-  - [ ] Triggered by `F` hotkey
-  - [ ] Closed by `Esc`
-- [ ] Add `diagram` field to flow JSON schema
-- [ ] Test: verify no duplicate SVG or console errors on open/close/reopen
+- [x] Install Mermaid: `npm install mermaid`
+- [x] Create `src/panels/FlowViewer.tsx`
+  - [x] Full-screen modal
+  - [x] Reads diagram string from active flow JSON
+  - [x] Renders via correct pattern (unique ID, replace innerHTML, effect on diagram change)
+  - [x] Triggered by `F` hotkey
+  - [x] Closed by `Esc`
+- [x] Add `diagram` field to flow JSON schema
+- [x] Test: verify no duplicate SVG or console errors on open/close/reopen
 
 ### T2.3 — ProtoImage Component
 
-- [ ] Create `src/components/ui/ProtoImage.tsx`
-  - [ ] Props: `seed` (string), `width` (number), `height` (number), `alt?`, `className?`
-  - [ ] URL: `https://picsum.photos/seed/{seed}/{width}/{height}`
-  - [ ] Applies Tailwind `grayscale` class
-- [ ] Integrate into CardA and CardB variants
-- [ ] Test: confirm images are grayscale and consistent across re-renders
+- [x] Create `src/components/ui/ProtoImage.tsx`
+  - [x] Props: `seed` (string), `width` (number), `height` (number), `alt?`, `className?`
+  - [x] URL: `https://picsum.photos/seed/{seed}/{width}/{height}`
+  - [x] Applies Tailwind `grayscale` class
+- [x] Integrate into CardA and CardB variants
+- [x] Test: confirm images are grayscale and consistent across re-renders
 
 ### T2.4 — Internal Skill Files
 
-- [ ] `SKILL-new-flow.md` — written, tested, confirmed outputs correct
-- [ ] `SKILL-new-component.md` — written, tested, only invokable from SKILL-new-screen
-- [ ] `.cursor/rules/structure.mdc` — auto-attached to config files, schema rules
+- [x] `SKILL-new-flow.md` — written, tested, confirmed outputs correct
+- [x] `SKILL-new-component.md` — written, tested, only invokable from SKILL-new-screen
+- [x] `.cursor/rules/structure.mdc` — auto-attached to config files, schema rules
 
 ### T2.5 — Documentation Complete
 
-- [ ] `docs/DESIGN.md` — full palette, forbidden styles, image rules, spacing defaults, lo-fi definition
-- [ ] `docs/DECISIONS.md` — template + first 3 entries (Tailwind choice, Picsum over generation, no runtime swapping)
-- [ ] `docs/USERS.md` — persona template + placeholder persona
+- [x] `docs/DESIGN.md` — full palette, forbidden styles, image rules, spacing defaults, lo-fi definition
+- [x] `docs/DECISIONS.md` — template + first 3 entries (Tailwind choice, Picsum over generation, no runtime swapping)
+- [x] `docs/USERS.md` — persona template + placeholder persona
 
 ### T2 Checkpoint
 
-- [ ] Notes panel floating button appears only on routes with notes, modal opens and closes correctly
-- [ ] Flow viewer renders Mermaid diagram without errors on open, close, and reopen
-- [ ] ProtoImage renders grayscale consistently across variants
-- [ ] All four skills tested end-to-end on a dummy prototype
-- [ ] All docs files complete
+- [x] Notes panel floating button appears only on routes with notes, modal opens and closes correctly
+- [x] Flow viewer renders Mermaid diagram without errors on open, close, and reopen
+- [x] ProtoImage renders grayscale consistently across variants
+- [x] All four skills tested end-to-end on a dummy prototype
+- [x] All docs files complete
 
 ---
 
