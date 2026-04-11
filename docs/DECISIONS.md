@@ -54,3 +54,25 @@ Non-default architectural and design choices made during development.
 **Alternatives considered:**
 - No backdrop: reduces contrast, harder to dismiss
 - Solid color: reduces readability of content behind modal
+
+## 2026-04-11 — Splash Screen: 1.5-second fade to flow selector
+
+**Choice:** Full-screen prototype name display for 1.5s on homepage load, then fade to flow selector
+
+**Why:** Frames the presentation: clients see the prototype identity before navigating flows. 1.5s is long enough to register, short enough to not feel slow. No fade animation needed — simple timeout swap is clean and matches lo-fi aesthetic.
+
+**Alternatives considered:**
+- Skip splash entirely: loses framing moment
+- Longer splash (3s+): feels slow, client impatience
+- CSS fade animation: adds complexity, transition classes conflict with wireframe minimalism
+
+## 2026-04-11 — Arrow Keys: Flow Navigation
+
+**Choice:** Left/right arrow keys step through active flow (same as clicking progress dots)
+
+**Why:** Presenter control. Arrows are familiar presentation mode navigation (PowerPoint, Keynote). Keeps hands on keyboard, faster than clicking. No modifier keys needed — simple, discoverable in hotkey panel.
+
+**Alternatives considered:**
+- WASD keys: less familiar for presentations
+- Page Up/Down: conflicts with browser scroll, less intuitive
+- No keyboard navigation: forces mouse use, slower demos
