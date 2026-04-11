@@ -204,9 +204,12 @@ The `flows` array acts as a filter — the flow selector homepage renders only t
         /sidebar              # SidebarA, SidebarB, SidebarC
         /header               # HeaderA (logo + nav + CTA)
         /footer               # FooterA (link columns + copyright)
+        /sidebar              # SidebarA, SidebarB, SidebarC
         /section              # SectionStats, SectionFeatures, SectionTimeline, SectionTestimonial, 
-                              # SectionPricing, SectionFaq, SectionBlog, SectionQuote, SectionTeam
-        /modal                # ModalA, ModalB
+                              # SectionPricing, SectionFaq, SectionBlog, SectionQuote, SectionTeam,
+                              # SectionCta, SectionNewsletter, SectionPartners
+        /modal                # ModalA, ModalB, ModalC
+        /table                # TableA, TableB, TableC
         /pagination           # Pagination
     /config
       registry.ts             # Auto-assembled from variant meta exports
@@ -462,23 +465,44 @@ Hard constraints: all data is JSON, all components are Tailwind-only, no compone
 
 ## 12. Component Library Expansion (Post-Tier 3)
 
-The core 13-variant library has been expanded with 6 additional section variants to support common page layouts:
+The core 13-variant library has been significantly expanded with 15 additional variants across multiple categories:
 
-**New Section Variants:**
+**Section Variants (12 total):**
+- `SectionStats` — Stats grid with CardC reuse
+- `SectionFeatures` — Feature grid with icons (reuses IconPlaceholder)
+- `SectionTimeline` — Vertical timeline with numbered events
 - `SectionTestimonial` — 2-column customer testimonial grid with quotes and attribution
 - `SectionPricing` — 3-column pricing plans with features, prices, and CTA buttons (reuses Button)
 - `SectionFaq` — Collapsible FAQ section with state management
 - `SectionBlog` — Blog post preview cards with images, dates, and excerpts (reuses ProtoImage)
 - `SectionQuote` — Highlighted quote section with optional attribution
 - `SectionTeam` — Team member grid with avatar images and roles (reuses ProtoImage)
+- `SectionCta` — Call-to-action banner with configurable background (reuses Button)
+- `SectionNewsletter` — Email signup form section with input and submit button
+- `SectionPartners` — Partner/client logo grid (4-column layout)
 
 **Layout & Structure:**
 - `LayoutTwoColumn` — Two-column layout (text left, content right) with border separator
 - `HeaderA` — Logo + navigation links + CTA button
 - `FooterA` — Multi-column footer with links and copyright
-- `FormD` — Multi-step form stepper with progress indicators and Previous/Next navigation
+- `FormD` — Multi-step form stepper with progress indicators
 
-All new components follow the locked palette, use nested component reuse, and maintain registry pattern. Total library: **19 variants across 10 categories**.
+**Navigation & Sidebar:**
+- `SidebarA` — Vertical nav with full labels, active state styling
+- `SidebarB` — Collapsible sections with grouped nav items
+- `SidebarC` — Compact icon-only sidebar (minimal width)
+
+**Tables:**
+- `TableA` — Striped rows table with full borders
+- `TableB` — Minimal table with bottom borders only
+- `TableC` — Card grid layout for table data (2-column responsive grid)
+
+**Modals:**
+- `ModalA` — Confirmation dialog with Confirm/Cancel buttons
+- `ModalB` — Informational modal with close button and flexible content
+- `ModalC` — Form modal with submit and cancel actions
+
+**Summary:** Total library is now **28 variants across 13 categories**, all following locked palette, registry pattern, and nested component reuse. Coverage includes complete page structure (header, nav, layout, sidebar), content sections, data display (tables, cards), forms, and overlays.
 
 ---
 
