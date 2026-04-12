@@ -7,7 +7,7 @@ type HotkeyPanelProps = {
 
 const hotkeys = [
   { key: '?', action: 'Toggle this panel' },
-  { key: 'N', action: 'Toggle notes' },
+  { key: 'N', action: 'Open notes panel for this screen' },
   { key: 'F', action: 'Toggle flow viewer' },
   { key: 'D', action: 'Toggle dev panel' },
   { key: '← →', action: 'Navigate flow steps' },

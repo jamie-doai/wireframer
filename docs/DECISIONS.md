@@ -59,6 +59,8 @@ Non-default architectural and design choices made during development.
 
 ## 2026-04-11 — Splash Screen: 1.5-second fade to flow selector
 
+**Status: Superseded** by [2026-04-12 — Homepage Entry: Direct to Flow List](#2026-04-12--homepage-entry-direct-to-flow-list). Kept for reasoning context.
+
 **Choice:** Full-screen prototype name display for 1.5s on homepage load, then fade to flow selector
 
 **Why:** Frames the presentation: clients see the prototype identity before navigating flows. 1.5s is long enough to register, short enough to not feel slow. No fade animation needed — simple timeout swap is clean and matches lo-fi aesthetic.
@@ -140,12 +142,13 @@ src/projects/
 
 ## 2026-04-12 — Runtime Variant Swapping: Click Menu + Edit Mode Toggle
 
-**Choice:** Allow nav and section-level variant swapping (NavA ↔ NavB ↔ NavC) via a click-to-open menu. Editable components are hidden by default; enabled via "Edit mode" toggle in DevPanel. When edit mode is ON, editable components show a subtle background (bg-gray-100) + border (border-gray-400) + pen icon (✎). Hovering darkens the border/background (bg-gray-200, border-gray-800). Clicking opens a dropdown menu with variant options. Changes tracked in `VariantContext`, exportable as JSON.
+**Choice:** Allow runtime swapping for currently wired variant slots via a click-to-open menu. Editable components are hidden by default; enabled via "Edit mode" toggle in DevPanel. When edit mode is ON, editable components show a subtle background (bg-gray-100) + border (border-gray-400) + pen icon (✎). Hovering darkens the border/background (bg-gray-200, border-gray-800). Clicking opens a dropdown menu with variant options. Changes tracked in `VariantContext`, exportable as JSON.
 
 **Why:** Prototyping requires fast A/B decisions. Rebuilding on each choice breaks flow. Runtime swapping keeps the session continuity while letting presenters test alternatives. Click-to-open menu avoids accidental swaps from hover. Visual indicators (background + border + icon) make editable components obvious without text labels. Edit mode toggle lets users flip between "watch" (present) and "experiment" (design) modes. Menu appears on demand, not permanently overlaid.
 
 **Constraints:**
-- Layout swapping NOT supported — layouts wrap children and would require full page restructure. Design/prototyping decisions stay within nav/section variants.
+- Layout swapping NOT supported — layouts wrap children and would require full page restructure.
+- Section-level swapping is deferred until the system supports per-slot identity instead of one active variant per category.
 - Variant component prop compatibility: all variants in a category must accept the same prop union (or have defaults). NavB/C require `username`; it's added to data and always passed.
 - Session-only state: variants reset on page reload (no localStorage persistence). This is intentional — discourages "tweaking" without committing to a flow state.
 
@@ -153,3 +156,13 @@ src/projects/
 - DevPanel dropdown to swap: decouples UI from the thing being changed, less intuitive
 - URL search params: no persistence, difficult to explain to non-technical stakeholders
 - Layout swapping support: would require replacing `<LayoutFull>` itself with `<VariantSlot>`, breaking the page composition model and introducing state complexity around which layout wraps what
+
+## 2026-04-12 — Homepage Entry: Direct to Flow List
+
+**Choice:** Remove the splash requirement and load directly into the homepage flow list.
+
+**Why:** Faster entry is more useful than framing. The homepage already acts as the selection surface, so an intro screen slows the common path without adding enough value.
+
+**Alternatives considered:**
+- Keep the 1.5-second splash: adds friction before every review session
+- Make splash optional via config: extra branching for little payoff

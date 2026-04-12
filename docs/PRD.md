@@ -1,7 +1,7 @@
 # ProtoKit — Product Requirements Document
 
 **Version:** 2.0  
-**Status:** Complete (Tier 0–3 Built)  
+**Status:** Active — core framework built, richer overlay UX still evolving  
 **Last Updated:** April 11, 2026
 
 ### Completion Notes
@@ -9,7 +9,7 @@
 - **Tier 0 (POC):** ✅ Complete — Vite + React + Router, locked palette, hardcoded variants, static flow, dev panel, meta rails established
 - **Tier 1 (Core System):** ✅ Complete — Auto-generated registry, 13-variant library (nav, layout, hero, card, form, table, section), PrototypeContext, flow selector, hotkey system, all rails complete
 - **Tier 2 (Presentation Layer):** ✅ Complete — Notes panel with JSON, Mermaid flow viewer, ProtoImage with Picsum, all skills tested, full documentation
-- **Tier 3 (Polish):** ✅ Complete — PostHog integration, splash screen, arrow-key navigation, hosting docs, collapsible progress indicator
+- **Tier 3 (Polish):** ✅ Mostly complete — PostHog integration, direct entry to flow list, arrow-key navigation, hosting docs, compact progress indicator
 
 **Component Library Status:** 13 built + 6 new section variants (Testimonial, Pricing, FAQ, Blog, Quote, Team) = 19-variant core library. All follow locked palette, reuse pattern, and registry convention.
 
@@ -46,11 +46,11 @@ Existing prototyping tools are either too high-fidelity, too slow to iterate, or
 | Config location | `/src/config/` | Inside Vite module graph — statically importable, TS-typed, hot-reloadable |
 | Registry | Auto-generated from variant `meta` exports | No manual JSON — variant files self-register |
 | Data | Static JSON in `/src/data/` | No backend, no API, fully controllable |
-| Variant switching | Set in `prototype.ts`, not at runtime | Removes dynamic import complexity; hot-reloads on file save |
-| Dev panel | Read-only active config display | Reference only — no live swapping |
+| Variant switching | Runtime swapping via `VariantContext` for wired slots | Faster review loops without editing files mid-session |
+| Dev panel | Active config + session controls | Central place for hotkeys, notes, flow viewer, analytics, and edit mode |
 | Analytics | PostHog, env-var gated, added post-testing | Off by default, existing stack |
 | Diagrams | Mermaid | Flow visualisation, no extra dep |
-| Notes | Floating button + modal, page-level JSON | No DOM queries, no layout conflict with progress bar |
+| Notes | Route-keyed modal backed by JSON | Lightweight today; richer notes UI can be layered on later |
 
 ---
 
@@ -176,9 +176,9 @@ export const prototype = {
 } as const
 ```
 
-Edit this file to change active variants. Hot-reload handles the rest.
+Edit this file to change default prototype metadata and top-level variant defaults. Hot-reload handles the rest.
 
-The `flows` array acts as a filter — the flow selector homepage renders only the flows listed here, not all flow JSONs present in `/src/flows/`. This allows a single repo to contain archived or in-progress flows without exposing them. If `flows` is empty, the flow selector renders nothing.
+The `flows` array is currently descriptive metadata for the active prototype and is shown in the dev panel. The homepage currently lists all flow JSONs found in `/src/flows/`.
 
 ---
 
@@ -286,8 +286,8 @@ Not in Tier 0: context system, hotkeys, overlay, flow viewer, skills, image comp
 
 **Goal:** Ready to show to clients. Notes, flows, images, full internal rails.
 
-- Notes panel (floating button bottom-left, modal on click, toggled by `N`)
-- `docs/notes.json` schema — route-keyed, plain text array per route
+- Notes panel (modal, toggled by `N` or dev panel)
+- `src/data/notes.json` schema — route-keyed, plain text array per route
 - User flow viewer (Mermaid modal, `F` hotkey)
 - Mermaid render pattern implemented correctly
 - `<ProtoImage>` component (string seeds, grayscale)
@@ -302,7 +302,7 @@ Not in Tier 0: context system, hotkeys, overlay, flow viewer, skills, image comp
 **Goal:** Optional enhancements for user testing and demo polish.
 
 - PostHog integration (env-var gated, `useAnalytics`, `usePageTracking`, session replay)
-- Splash screen (prototype name, 1.5s CSS opacity fade to flow selector — permitted animation exception, noted in DESIGN.md)
+- Homepage loads directly to the flow list
 - Keyboard flow navigation (arrow keys step through active flow)
 - Hosting workflow documented (Vercel preview or ngrok)
 
@@ -316,7 +316,7 @@ All hotkeys are registered in `useHotkeys` and listed in the hotkey panel (`?`).
 |---|---|---|
 | `?` | Open hotkey panel | None |
 | `D` | Toggle dev panel | None |
-| `N` | Toggle notes modal | No-op if no notes exist for current route |
+| `N` | Open notes modal | Routes without notes show an empty-state warning |
 | `F` | Open flow viewer | No-op if no active flow |
 | `Esc` | Close any open panel/modal | None |
 | `←` / `→` | Step through active flow | Tier 3 — no-op if no active flow |
@@ -350,11 +350,9 @@ Flow definition schema:
 
 Page-level annotations for client presentations. Notes are not attached to specific components or DOM elements — they describe the screen as a whole.
 
-**Trigger:** Floating button fixed at bottom-left (away from dev panel at bottom-right). Also toggled by `N` hotkey. Opens a modal overlay with the current page's notes as a simple ordered list.
+**Trigger:** Toggled by `N` and available from the dev panel. Opens a modal overlay with the current page's notes as a simple ordered list.
 
-**Why floating button over bottom drawer:** The flow progress indicator already occupies the bottom of the screen. A floating button avoids layout conflict and is less intrusive — clients choose when to read notes rather than having them always visible.
-
-`docs/notes.json` keyed by route:
+`src/data/notes.json` keyed by route:
 ```json
 {
   "/product": [
@@ -368,9 +366,9 @@ Page-level annotations for client presentations. Notes are not attached to speci
 }
 ```
 
-Modal renders the notes list for the current route. If no notes exist for the current route, the floating button is hidden. Closed by `Esc` or clicking outside. No persistence, no drag-and-drop. No DOM queries or position calculations required.
+Modal renders the notes list for the current route. If no notes exist for the current route, the panel still opens and shows an explicit warning message. Closed by `Esc` or clicking outside. No persistence, no drag-and-drop. No DOM queries or position calculations required.
 
-**Hotkey guard:** The `N` hotkey must check whether notes exist for the current route before opening the modal. If no notes exist, `N` is a no-op. The hotkey handler reads from the same notes lookup used by the floating button — both suppress themselves on routes with no notes.
+**Hotkey behavior:** `N` always opens the notes panel. Routes without notes show an empty-state warning instead of silently doing nothing.
 
 ### 9.3 Mermaid Flow Viewer
 

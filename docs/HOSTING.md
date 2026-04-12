@@ -69,7 +69,7 @@ Leave `.env.local` out of version control (`.gitignore` includes it).
 Before sharing a prototype:
 
 - [ ] All screens are assigned to flows (check `WARNINGS.md` is empty)
-- [ ] Notes are complete for key screens (`docs/notes.json`)
+- [ ] Notes are complete for key screens (`src/data/notes.json`)
 - [ ] Flow diagrams render correctly (press `F` on any flow screen)
 - [ ] Images load (ProtoImage uses picsum.photos, confirm it's accessible)
 - [ ] Analytics is disabled for client demo (or PostHog key is set if you want tracking)

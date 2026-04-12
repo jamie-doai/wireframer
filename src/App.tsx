@@ -39,10 +39,19 @@ export function App() {
     setDevPanelOpen((prev) => !prev)
   }
 
+  const closeAllPanels = () => {
+    setHotkeyPanelOpen(false)
+    setNotesPanelOpen(false)
+    setFlowViewerOpen(false)
+    setDevPanelOpen(false)
+  }
+
   useHotkeys({
     toggleHotkeyPanel: () => setHotkeyPanelOpen((prev) => !prev),
     toggleNotesPanel: () => setNotesPanelOpen((prev) => !prev),
     toggleFlowViewer: () => setFlowViewerOpen((prev) => !prev),
+    toggleDevPanel,
+    closeAllPanels,
     nextStep: handleNextStep,
     prevStep: handlePrevStep,
   })

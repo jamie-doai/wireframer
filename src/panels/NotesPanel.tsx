@@ -33,7 +33,12 @@ export function NotesPanel({ open, onClose }: NotesPanelProps) {
             ))}
           </ul>
         ) : (
-          <p className="text-sm text-gray-800">No notes for this screen.</p>
+          <div className="space-y-3">
+            <p className="text-sm font-medium text-gray-800">No notes for this screen.</p>
+            <p className="text-sm text-gray-800">
+              Warning: this route does not have any presentation notes yet.
+            </p>
+          </div>
         )}
       </div>
     </div>,

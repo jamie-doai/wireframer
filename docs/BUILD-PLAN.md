@@ -1,7 +1,7 @@
 # ProtoKit — Build Plan and Progress Tracker
 
 **Version:** 2.0  
-**Status:** Not Started  
+**Status:** Core build complete; validation and richer overlay UX deferred  
 **Last Updated:** April 2026
 
 Mark steps `[x]` when complete. Add notes inline. Each tier should be fully working before starting the next.
@@ -86,12 +86,12 @@ These exist to validate the registry pattern and lo-fi aesthetic. Not a full lib
 - [x] Confirm navigation between pages via `<Link>` works
 - [x] Create `src/data/example.json` with dummy data, pass to page as import
 
-### T0.9 — Dev Panel (Read-Only)
+### T0.9 — Dev Panel
 
 - [x] Create `src/panels/DevPanel.tsx`
 - [x] Fixed bottom-right, collapsed by default, expands on click
 - [x] Reads `prototype.ts` and displays active config as labelled pills
-- [x] No interactivity — display only
+- [x] Serves as a lightweight control surface without dominating the presentation
 - [x] Confirm it renders without interfering with page content
 
 ### T0 Checkpoint
@@ -246,7 +246,7 @@ Add all base variants and atoms. Full inventory in `docs/COMPONENTS.md`. Each va
 
 - [x] Update `DevPanel.tsx` to read from live auto-generated registry
 - [x] Show all active variants (one pill per category)
-- [x] Still read-only — no swapping
+- [x] Exposes active config and session controls without becoming the primary editing surface
 
 ### T1.9 — WARNINGS.md Pattern
 
@@ -298,16 +298,15 @@ Add all base variants and atoms. Full inventory in `docs/COMPONENTS.md`. Each va
 
 ### T2.1 — Notes Panel
 
-- [x] Create `docs/notes.json` with route-keyed structure (plain string array per route)
+- [x] Create `src/data/notes.json` with route-keyed structure (plain string array per route)
 - [x] Create `src/panels/NotesPanel.tsx`
   - [x] Reads notes for current route from `notes.json` (import statically, key by `useLocation().pathname`)
-  - [x] Floating button fixed bottom-left — hidden if no notes exist for current route
-  - [x] Clicking button opens modal with ordered list of note strings
-  - [x] `N` hotkey also toggles the modal
+  - [x] `N` hotkey opens modal with ordered list of note strings
+  - [x] Routes without notes show an empty-state warning
   - [x] Modal closed by `Esc` or clicking outside
   - [x] No DOM queries, no position calculations
 - [x] Add `N` to hotkey panel reference
-- [x] Test: add notes to two routes, confirm button visibility and modal content update on navigation
+- [x] Test: add notes to two routes, confirm modal content updates on navigation and empty-state warning works
 
 ### T2.2 — Flow Viewer
 
@@ -344,7 +343,7 @@ Add all base variants and atoms. Full inventory in `docs/COMPONENTS.md`. Each va
 
 ### T2 Checkpoint
 
-- [x] Notes panel floating button appears only on routes with notes, modal opens and closes correctly
+- [x] Notes panel opens from hotkey/dev panel and shows either route notes or an empty-state warning
 - [x] Flow viewer renders Mermaid diagram without errors on open, close, and reopen
 - [x] ProtoImage renders grayscale consistently across variants
 - [x] All four skills tested end-to-end on a dummy prototype
@@ -366,12 +365,11 @@ Add all base variants and atoms. Full inventory in `docs/COMPONENTS.md`. Each va
 - [x] Add PostHog toggle to dev panel (enable/disable within session)
 - [x] Verify zero PostHog calls when `VITE_ANALYTICS_ENABLED=false`
 
-### T3.2 — Splash Screen
+### T3.2 — Homepage Entry
 
-- [x] Add splash state to `HomePage.tsx`
-- [x] Show prototype name full-screen for 1.5s on load
-- [x] CSS opacity transition to flow selector (no library)
-- [x] Reads name from `prototype.ts`
+- [x] Load directly to the flow list on `HomePage.tsx`
+- [x] No splash screen requirement
+- [x] Keep entry path simple for faster navigation
 
 ### T3.3 — Polish
 
@@ -381,7 +379,7 @@ Add all base variants and atoms. Full inventory in `docs/COMPONENTS.md`. Each va
 
 ---
 
-## Integration Test (Run Before First Client Use)
+## Integration Test (Deferred)
 
 Complete this before using ProtoKit with a real client. Run it against a fresh clone.
 
@@ -403,7 +401,7 @@ Complete this before using ProtoKit with a real client. Run it against a fresh c
 
 ---
 
-## First Client Use
+## First Client Use (Deferred)
 
 - [ ] Clone protokit for client project
 - [ ] Run SKILL-new-prototype
@@ -423,8 +421,8 @@ Complete this before using ProtoKit with a real client. Run it against a fresh c
 | T2 — Presentation Layer | Complete | |
 | T3 — Instrumentation | Complete | |
 | Component Library | Complete | 28 variants + 7-step demo flow |
-| Integration Test | Not Started | Ready |
-| First Client Use | Not Started | Integration Test |
+| Integration Test | Deferred | Ignored for now |
+| First Client Use | Deferred | Ignored for now |
 
 ---
 

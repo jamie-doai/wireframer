@@ -78,7 +78,7 @@ export function FlowViewer({ open, onClose }: FlowViewerProps) {
                     textEls.forEach((el) => {
                       (el as SVGElement).setAttribute('style', 'fill: #ffffff !important')
                     })
-                  } else {
+                  } else if (nodeEl instanceof SVGGElement) {
                     nodeEl.style.cursor = 'pointer'
                     nodeEl.addEventListener('click', () => {
                       if (stepIndex >= 0 && stepIndex < activeSteps.length) {

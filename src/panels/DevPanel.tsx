@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { createPortal } from 'react-dom'
 import { prototype } from '../config/prototype'
 import { useAnalyticsContext } from '../context/AnalyticsContext'
@@ -12,8 +11,7 @@ type DevPanelProps = {
   onToggleDevPanel?: () => void
 }
 
-export function DevPanel({ onToggleHotkeys, onToggleNotes, onToggleFlowViewer, onToggleDevPanel }: DevPanelProps) {
-  const [open, setOpen] = useState(false)
+export function DevPanel({ open, onToggleHotkeys, onToggleNotes, onToggleFlowViewer, onToggleDevPanel }: DevPanelProps) {
   const { enabled: analyticsEnabled, setEnabled: setAnalyticsEnabled } = useAnalyticsContext()
   const { activeVariants, changes, exportChanges, editMode, setEditMode } = useVariantContext()
 
@@ -117,7 +115,7 @@ export function DevPanel({ onToggleHotkeys, onToggleNotes, onToggleFlowViewer, o
           </div>
           <div className="border-t border-gray-400 p-3 text-center">
             <button
-              onClick={() => setOpen(false)}
+              onClick={onToggleDevPanel}
               className="text-xs text-gray-800 hover:underline"
             >
               close
@@ -126,7 +124,7 @@ export function DevPanel({ onToggleHotkeys, onToggleNotes, onToggleFlowViewer, o
         </div>
       ) : (
         <button
-          onClick={() => setOpen(true)}
+          onClick={onToggleDevPanel}
           className="border border-gray-400 bg-white px-3 py-1.5 text-xs text-gray-800 hover:bg-gray-100"
         >
           dev
