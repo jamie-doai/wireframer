@@ -1,18 +1,6 @@
 import { createContext, useContext, useEffect, useState } from 'react'
+import type { FlowDef, FlowStep } from './types'
 
-export type FlowStep = {
-  label: string
-  route: string
-}
-
-export type FlowDef = {
-  id: string
-  title: string
-  description: string
-  persona: string
-  diagram: string
-  steps: FlowStep[]
-}
 
 type PrototypeContextValue = {
   flows: FlowDef[]
@@ -29,17 +17,21 @@ type PrototypeContextValue = {
 const PrototypeContext = createContext<PrototypeContextValue | undefined>(undefined)
 
 export function PrototypeProvider({ children }: { children: React.ReactNode }) {
-  const [flows, setFlows] = useState<FlowDef[]>([])
+  const [flows] = useState<FlowDef[]>(() => {
+    const flowModules = import.meta.glob<{ default: FlowDef }>('../flows/*.json', { eager: true })
+    return Object.entries(flowModules)
+      .map(([, module]) => module.default)
+      .sort((a, b) => a.id.localeCompare(b.id))
+  })
   const [activeFlowId, setActiveFlowId] = useState<string | null>(null)
   const [activeStepIndex, setActiveStepIndex] = useState(0)
 
+  // Set default flow after flows are loaded
   useEffect(() => {
-    const flowModules = import.meta.glob<{ default: FlowDef }>('../flows/*.json', { eager: true })
-    const loadedFlows = Object.entries(flowModules)
-      .map(([, module]) => module.default)
-      .sort((a, b) => a.id.localeCompare(b.id))
-    setFlows(loadedFlows)
-  }, [])
+    if (flows.length > 0 && !activeFlowId) {
+      setActiveFlowId(flows[0].id)
+    }
+  }, [flows, activeFlowId])
 
   const activeFlow = flows.find((f) => f.id === activeFlowId) ?? null
   const activeSteps = activeFlow?.steps ?? []

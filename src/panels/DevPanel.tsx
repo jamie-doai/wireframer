@@ -5,12 +5,14 @@ import { useAnalyticsContext } from '../context/AnalyticsContext'
 import { useVariantContext } from '../context/VariantContext'
 
 type DevPanelProps = {
+  open: boolean
   onToggleHotkeys?: () => void
   onToggleNotes?: () => void
   onToggleFlowViewer?: () => void
+  onToggleDevPanel?: () => void
 }
 
-export function DevPanel({ onToggleHotkeys, onToggleNotes, onToggleFlowViewer }: DevPanelProps) {
+export function DevPanel({ onToggleHotkeys, onToggleNotes, onToggleFlowViewer, onToggleDevPanel }: DevPanelProps) {
   const [open, setOpen] = useState(false)
   const { enabled: analyticsEnabled, setEnabled: setAnalyticsEnabled } = useAnalyticsContext()
   const { activeVariants, changes, exportChanges, editMode, setEditMode } = useVariantContext()

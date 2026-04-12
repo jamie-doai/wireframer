@@ -13,6 +13,7 @@ export function App() {
   const [hotkeyPanelOpen, setHotkeyPanelOpen] = useState(false)
   const [notesPanelOpen, setNotesPanelOpen] = useState(false)
   const [flowViewerOpen, setFlowViewerOpen] = useState(false)
+  const [devPanelOpen, setDevPanelOpen] = useState(false)
   const { activeFlow, activeStepIndex, goToStep } = usePrototype()
   const navigate = useNavigate()
 
@@ -34,6 +35,10 @@ export function App() {
     }
   }
 
+  const toggleDevPanel = () => {
+    setDevPanelOpen((prev) => !prev)
+  }
+
   useHotkeys({
     toggleHotkeyPanel: () => setHotkeyPanelOpen((prev) => !prev),
     toggleNotesPanel: () => setNotesPanelOpen((prev) => !prev),
@@ -49,11 +54,13 @@ export function App() {
       <HotkeyPanel open={hotkeyPanelOpen} onClose={() => setHotkeyPanelOpen(false)} />
       <NotesPanel open={notesPanelOpen} onClose={() => setNotesPanelOpen(false)} />
       <FlowViewer open={flowViewerOpen} onClose={() => setFlowViewerOpen(false)} />
-      <DevPanel
-        onToggleHotkeys={() => setHotkeyPanelOpen((prev) => !prev)}
-        onToggleNotes={() => setNotesPanelOpen((prev) => !prev)}
-        onToggleFlowViewer={() => setFlowViewerOpen((prev) => !prev)}
-      />
+       <DevPanel
+         open={devPanelOpen}
+         onToggleHotkeys={() => setHotkeyPanelOpen((prev) => !prev)}
+         onToggleNotes={() => setNotesPanelOpen((prev) => !prev)}
+         onToggleFlowViewer={() => setFlowViewerOpen((prev) => !prev)}
+         onToggleDevPanel={toggleDevPanel}
+       />
     </>
   )
 }

@@ -6,6 +6,9 @@ import { PrototypeProvider } from './context/PrototypeContext'
 import { AnalyticsProvider } from './context/AnalyticsContext'
 import { VariantProvider } from './context/VariantContext'
 import './index.css'
+import mermaid from 'mermaid'
+
+mermaid.initialize({ startOnLoad: false })
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -16,5 +19,5 @@ createRoot(document.getElementById('root')!).render(
         </VariantProvider>
       </PrototypeProvider>
     </AnalyticsProvider>
-  </StrictMode>,
+  </StrictMode>
 )

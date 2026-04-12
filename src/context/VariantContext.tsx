@@ -24,6 +24,7 @@ export function VariantProvider({ children }: { children: ReactNode }) {
   const defaultVariants: Record<string, string> = {
     nav: prototype.nav,
     layout: prototype.layout,
+    sidebar: prototype.sidebar,
   }
 
   const [activeVariants, setActiveVariants] = useState<Record<string, string>>(defaultVariants)

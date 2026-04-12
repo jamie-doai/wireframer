@@ -2,6 +2,7 @@ import { createPortal } from 'react-dom'
 import { useEffect, useRef } from 'react'
 import mermaid from 'mermaid'
 import { usePrototype } from '../context/PrototypeContext'
+import { useNavigate } from 'react-router-dom'
 
 type FlowViewerProps = {
   open: boolean
@@ -9,37 +10,59 @@ type FlowViewerProps = {
 }
 
 export function FlowViewer({ open, onClose }: FlowViewerProps) {
-  const { activeFlow } = usePrototype()
+  const { activeFlow, activeSteps, activeStepIndex, goToStep } = usePrototype()
+  const navigate = useNavigate()
   const containerRef = useRef<HTMLDivElement>(null)
   const overlayEl = document.getElementById('overlay')
 
-  const diagram = activeFlow?.diagram
+    const diagram = activeFlow?.diagram
 
-  useEffect(() => {
-    if (!open || !diagram || !containerRef.current) return
+    useEffect(() => {
+      if (!open || !diagram || !containerRef.current) return
 
-    const renderDiagram = async () => {
-      const uniqueId = `mermaid-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`
+        const renderDiagram = async () => {
+          const uniqueId = `mermaid-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`
 
-      if (containerRef.current) {
-        containerRef.current.innerHTML = ''
-        const div = document.createElement('div')
-        div.id = uniqueId
-        div.className = 'mermaid'
-        div.textContent = diagram
-        containerRef.current.appendChild(div)
+          try {
+            const { svg } = await mermaid.render(uniqueId, diagram)
+            if (containerRef.current) {
+              containerRef.current.innerHTML = svg
+            }
+            // Add interactivity: highlight active step and enable navigation
+            if (containerRef.current) {
+              const svgEl = containerRef.current.querySelector('svg')
+              if (svgEl) {
+                const nodes = svgEl.querySelectorAll('g.node')
+                nodes.forEach((nodeEl) => {
+                  const labelText =
+                    nodeEl.querySelector('.nodeLabel')?.textContent?.trim() ||
+                    nodeEl.querySelector('text')?.textContent?.trim()
+                  const stepIndex = activeSteps.findIndex((s) => s.label === labelText)
+                  if (stepIndex === -1) return
+                  if (stepIndex === activeStepIndex) {
+                    const rect = nodeEl.querySelector('rect') as SVGElement | null
+                    if (rect) rect.style.fill = '#1f2937'
+                    const lbl = nodeEl.querySelector('.nodeLabel') as HTMLElement | null
+                    if (lbl) lbl.style.color = '#ffffff'
+                  } else {
+                    nodeEl.style.cursor = 'pointer'
+                    nodeEl.addEventListener('click', () => {
+                      if (stepIndex >= 0 && stepIndex < activeSteps.length) {
+                        goToStep(stepIndex)
+                        navigate(activeSteps[stepIndex].route)
+                      }
+                    })
+                  }
+                })
+              }
+            }
+          } catch (error) {
+            console.error('Failed to render Mermaid diagram:', error)
+          }
+     }
 
-        try {
-          await mermaid.contentLoaded()
-          mermaid.run()
-        } catch (error) {
-          console.error('Failed to render Mermaid diagram:', error)
-        }
-      }
-    }
-
-    renderDiagram()
-  }, [open, diagram])
+     renderDiagram()
+   }, [open, diagram])
 
   if (!open || !diagram || !overlayEl) return null
 
