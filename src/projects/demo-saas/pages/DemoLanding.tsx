@@ -1,9 +1,9 @@
-import { LayoutFull } from '../../components/variants/layout/LayoutFull'
-import { NavA } from '../../components/variants/nav/NavA'
-import { HeroA } from '../../components/variants/hero/HeroA'
-import { SectionFeatures } from '../../components/variants/section/SectionFeatures'
-import { SectionCta } from '../../components/variants/section/SectionCta'
-import demoData from '../../data/demo-saas.json'
+import { LayoutFull } from '../../../components/variants/layout/LayoutFull'
+import { NavA } from '../../../components/variants/nav/NavA'
+import { HeroA } from '../../../components/variants/hero/HeroA'
+import { SectionFeatures } from '../../../components/variants/section/SectionFeatures'
+import { SectionCta } from '../../../components/variants/section/SectionCta'
+import demoData from '../data/demo-saas.json'
 
 export default function DemoLanding() {
   const nav = (

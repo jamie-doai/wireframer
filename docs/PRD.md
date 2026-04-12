@@ -45,7 +45,7 @@ Existing prototyping tools are either too high-fidelity, too slow to iterate, or
 | Styling | Tailwind CSS (restricted palette) | Utility-first, minimal file count |
 | Config location | `/src/config/` | Inside Vite module graph — statically importable, TS-typed, hot-reloadable |
 | Registry | Auto-generated from variant `meta` exports | No manual JSON — variant files self-register |
-| Data | Static JSON in `/src/data/` | No backend, no API, fully controllable |
+| Data | Static JSON in `src/projects/{activeProject}/data/` plus shared framework data in `/src/data/` | No backend, no API, fully controllable |
 | Variant switching | Runtime swapping via `VariantContext` for wired slots | Faster review loops without editing files mid-session |
 | Dev panel | Active config + session controls | Central place for hotkeys, notes, flow viewer, analytics, and edit mode |
 | Analytics | PostHog, env-var gated, added post-testing | Off by default, existing stack |
@@ -167,6 +167,7 @@ Adding a variant file automatically registers it on next dev server start.
 ```ts
 // src/config/prototype.ts
 export const prototype = {
+  activeProject: 'checkout',
   name: 'Checkout Flow v2',
   nav: 'NavA',
   layout: 'LayoutFull',
@@ -176,9 +177,9 @@ export const prototype = {
 } as const
 ```
 
-Edit this file to change default prototype metadata and top-level variant defaults. Hot-reload handles the rest.
+Edit this file to change the active project, default prototype metadata, and top-level variant defaults. Hot-reload handles the rest.
 
-The `flows` array is currently descriptive metadata for the active prototype and is shown in the dev panel. The homepage currently lists all flow JSONs found in `/src/flows/`.
+The `flows` array is currently descriptive metadata for the active prototype and is shown in the dev panel. The homepage currently lists all flow JSONs found in `src/projects/*/flows/` (plus any legacy global flows still present in `src/flows/`).
 
 ---
 
@@ -214,9 +215,13 @@ The `flows` array is currently descriptive metadata for the active prototype and
     /config
       registry.ts             # Auto-assembled from variant meta exports
       prototype.ts            # Active prototype configuration
-    /pages                    # One file per screen
-    /flows                    # Flow definition JSONs
-    /data                     # Dummy data JSONs, one per domain
+    /pages                    # Framework-level pages (e.g. HomePage)
+    /data                     # Shared framework data (e.g. notes.json)
+    /projects
+      /{client-slug}
+        /pages                # Prototype screens
+        /flows                # Flow definition JSONs
+        /data                 # Dummy data JSONs, one per domain
     /panels
       DevPanel.tsx            # Active config display, read-only
       HotkeyPanel.tsx
@@ -327,7 +332,7 @@ All hotkeys are registered in `useHotkeys` and listed in the hotkey panel (`?`).
 
 ### 9.1 Flow Selector Homepage
 
-Root route (`/`). Renders flow cards from `/src/flows/*.json`. Each card: title, persona, description, step count. Clicking sets active flow in context and navigates to the first step route.
+Root route (`/`). Renders flow cards from `src/projects/*/flows/*.json` (plus any legacy global flow files). Each card: title, persona, description, step count. Clicking sets active flow in context and navigates to the first step route.
 
 Flow definition schema:
 ```json
@@ -416,7 +421,7 @@ Screens do not need to be attached to a flow before creation — hard enforcemen
 
 **Registry rule:** No component without a `meta` export. Created in the same step as the component file.
 
-**Data rule:** No hardcoded data in component files. Import from `/src/data/`, pass as props.
+**Data rule:** No hardcoded data in component files. Import prototype data from `src/projects/{activeProject}/data/` and pass as props. Shared framework data may remain in `src/data/`.
 
 **Style rule:** No inline styles. No off-palette colours. No shadows. System font only.
 
@@ -510,5 +515,5 @@ The core 13-variant library has been significantly expanded with 15 additional v
 |---|---|
 | Hosting for client review | Open — document after first client use |
 | Flow progress indicator style (bar, dots, breadcrumb) | ✅ Resolved — collapsible stage indicator with "Stage X/Y" compact view |
-| Additional form control variants | Open — TextInput, Checkbox, Radio, Select, Toggle already available as atoms |
-| Modal component variants | Open — skeleton available; modal layout patterns can be built from existing atoms |
+| Additional form control variants | Deferred — current atom set is sufficient until a real prototype exposes a missing control |
+| Modal component variants | Deferred — current ModalA/B/C coverage is sufficient until a prototype needs a new interaction pattern |

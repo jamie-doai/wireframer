@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { LayoutFull } from '../../components/variants/layout/LayoutFull'
-import { NavA } from '../../components/variants/nav/NavA'
-import { FormD } from '../../components/variants/form/FormD'
-import demoData from '../../data/demo-saas.json'
+import { LayoutFull } from '../../../components/variants/layout/LayoutFull'
+import { NavA } from '../../../components/variants/nav/NavA'
+import { FormD } from '../../../components/variants/form/FormD'
+import demoData from '../data/demo-saas.json'
 
 export default function DemoSignup() {
   const [currentStep, setCurrentStep] = useState(0)

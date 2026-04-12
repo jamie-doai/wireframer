@@ -42,7 +42,7 @@ Template for documenting the archetypes who will use each flow or prototype.
 
 ## Flow Personas
 
-Add one persona per flow in `src/flows/{flow-id}.json` under the `persona` field. Keep it to a single string for brevity (e.g., "Alex, the mobile buyer"). Link to the full template above if detail is needed.
+Add one persona per flow in `src/projects/{project-slug}/flows/{flow-id}.json` under the `persona` field. Keep it to a single string for brevity (e.g., "Alex, the mobile buyer"). Link to the full template above if detail is needed.
 
 ---
 

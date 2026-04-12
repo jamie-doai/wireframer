@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState } from 'react'
+import { prototype } from '../config/prototype'
 import type { FlowDef, FlowStep } from './types'
 
 
@@ -18,10 +19,25 @@ const PrototypeContext = createContext<PrototypeContextValue | undefined>(undefi
 
 export function PrototypeProvider({ children }: { children: React.ReactNode }) {
   const [flows] = useState<FlowDef[]>(() => {
-    const flowModules = import.meta.glob<{ default: FlowDef }>('../flows/*.json', { eager: true })
+    const globalFlowModules = import.meta.glob<{ default: FlowDef }>('../flows/*.json', { eager: true })
+    const projectFlowModules = import.meta.glob<{ default: FlowDef }>('../projects/*/flows/*.json', { eager: true })
+    const flowModules = { ...globalFlowModules, ...projectFlowModules }
+    const activeProjectSegment = `/projects/${prototype.activeProject}/`
+
     return Object.entries(flowModules)
-      .map(([, module]) => module.default)
-      .sort((a, b) => a.id.localeCompare(b.id))
+      .map(([path, module]) => ({ path, flow: module.default }))
+      .sort((a, b) => {
+        const aPath = a.path
+        const bPath = b.path
+        const aIsActive = aPath.includes(activeProjectSegment)
+        const bIsActive = bPath.includes(activeProjectSegment)
+
+        if (aIsActive && !bIsActive) return -1
+        if (!aIsActive && bIsActive) return 1
+        if (a.flow.id !== b.flow.id) return a.flow.id.localeCompare(b.flow.id)
+        return aPath.localeCompare(bPath)
+      })
+      .map(({ flow }) => flow)
   })
   const [activeFlowId, setActiveFlowId] = useState<string | null>(null)
   const [activeStepIndex, setActiveStepIndex] = useState(0)

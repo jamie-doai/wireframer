@@ -18,10 +18,10 @@ Add a new screen to an existing prototype.
 
 For each invocation, the skill:
 
-- **`src/pages/{ScreenName}Page.tsx`** — new page component using selected variants
+- **`src/projects/{activeProject}/pages/{ScreenName}Page.tsx`** — new page component using selected variants
 - **`src/router.tsx`** — route entry added
-- **`src/flows/{flow-id}.json`** — updated with new step (if flow assigned)
-- **`src/data/{project-slug}.json`** — updated with new fields (if needed)
+- **`src/projects/{activeProject}/flows/{flow-id}.json`** — updated with new step (if flow assigned)
+- **`src/projects/{activeProject}/data/{project-slug}.json`** — updated with new fields (if needed)
 - **`docs/WARNINGS.md`** — entry added if unattached (or cleared if all now assigned)
 - **`docs/DECISIONS.md`** — entry added for non-default choices
 

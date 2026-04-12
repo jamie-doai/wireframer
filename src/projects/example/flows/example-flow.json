@@ -1,10 +1,11 @@
 {
   "id": "example-flow",
   "title": "Example Flow",
-  "description": "A three-screen demo of the ProtoKit navigation pattern.",
+  "description": "A four-screen demo of the ProtoKit starter variants and navigation pattern.",
   "persona": "Alex",
-  "diagram": "graph LR\n  A[Product] --> B[Cart] --> C[Confirmation]",
+  "diagram": "graph LR\n  A[Example] --> B[Product] --> C[Cart] --> D[Confirmation]",
   "steps": [
+    { "label": "Example", "route": "/example" },
     { "label": "Product", "route": "/product" },
     { "label": "Cart", "route": "/cart" },
     { "label": "Confirmation", "route": "/confirmation" }

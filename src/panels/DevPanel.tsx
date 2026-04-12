@@ -16,6 +16,7 @@ export function DevPanel({ open, onToggleHotkeys, onToggleNotes, onToggleFlowVie
   const { activeVariants, changes, exportChanges, editMode, setEditMode } = useVariantContext()
 
   const entries: { label: string; value: string }[] = [
+    { label: 'project', value: prototype.activeProject },
     { label: 'name', value: prototype.name },
     { label: 'nav', value: prototype.nav },
     { label: 'layout', value: prototype.layout },

@@ -19,7 +19,7 @@ export default function HomePage() {
         {flows.length === 0 ? (
           <div className="mt-12 border-2 border-dashed border-gray-400 p-12 text-center">
             <p className="text-gray-800">No flows found</p>
-            <p className="mt-1 text-sm text-gray-800">Add a .json file to src/flows/</p>
+            <p className="mt-1 text-sm text-gray-800">Add a .json file to src/projects/{'{slug}'}/flows/</p>
           </div>
         ) : (
           <div className="mt-12 grid gap-6 sm:grid-cols-2">

@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
-import { LayoutFull } from '../components/variants/layout/LayoutFull'
-import { VariantSlot } from '../components/VariantSlot'
+import { LayoutFull } from '../../../components/variants/layout/LayoutFull'
+import { VariantSlot } from '../../../components/VariantSlot'
 import data from '../data/example.json'
 
 export default function ProductPage() {

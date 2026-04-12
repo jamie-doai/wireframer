@@ -46,7 +46,7 @@ Existing prototyping tools are either too high-fidelity, too slow to iterate, or
 | Styling | Tailwind CSS (restricted palette) | Utility-first, minimal file count |
 | Config location | `/src/config/` | Inside Vite module graph — statically importable, TS-typed, hot-reloadable |
 | Registry | Auto-generated from variant `meta` exports | No manual JSON — variant files self-register |
-| Data | Static JSON in `/src/data/` | No backend, no API, fully controllable |
+| Data | Static JSON in `src/projects/{activeProject}/data/` plus shared framework data in `/src/data/` | No backend, no API, fully controllable |
 | Variant switching | Set in `prototype.ts`, not at runtime | Removes dynamic import complexity; hot-reloads on file save |
 | Dev panel | Read-only active config display | Reference only — no live swapping |
 | Analytics | PostHog, env-var gated, added post-testing | Off by default, existing stack |
@@ -178,6 +178,7 @@ Adding a variant file automatically registers it on next dev server start.
 ```ts
 // src/config/prototype.ts
 export const prototype = {
+  activeProject: 'checkout',
   name: 'Checkout Flow v2',
   nav: 'NavA',
   layout: 'LayoutFull',
@@ -187,9 +188,9 @@ export const prototype = {
 } as const
 ```
 
-Edit this file to change active variants. Hot-reload handles the rest.
+Edit this file to change the active project, default prototype metadata, and top-level variant defaults. Hot-reload handles the rest.
 
-The `flows` array acts as a filter — the flow selector homepage renders only the flows listed here, not all flow JSONs present in `/src/flows/`. This allows a single repo to contain archived or in-progress flows without exposing them. If `flows` is empty, the flow selector renders nothing.
+The `flows` array is currently descriptive metadata for the active prototype and is shown in the dev panel. The homepage currently lists all flow JSONs found in `src/projects/*/flows/` (plus any legacy global flows still present in `src/flows/`).
 
 ---
 
@@ -344,7 +345,7 @@ All hotkeys are registered in `useHotkeys` and listed in the hotkey panel (`?`).
 
 ### 9.1 Flow Selector Homepage
 
-Root route (`/`). Renders flow cards from `/src/flows/*.json`. Each card: title, persona, description, step count. Clicking sets active flow in context and navigates to the first step route.
+Root route (`/`). Renders flow cards from `src/projects/*/flows/*.json` (plus any legacy global flow files). Each card: title, persona, description, step count. Clicking sets active flow in context and navigates to the first step route.
 
 Flow definition schema:
 ```json
@@ -435,7 +436,7 @@ Screens do not need to be attached to a flow before creation — hard enforcemen
 
 **Registry rule:** No component without a `meta` export. Created in the same step as the component file.
 
-**Data rule:** No hardcoded data in component files. Import from `/src/data/`, pass as props.
+**Data rule:** No hardcoded data in component files. Import prototype data from `src/projects/{activeProject}/data/` and pass as props. Shared framework data may remain in `src/data/`.
 
 **Style rule:** No inline styles. No off-palette colours. No shadows. System font only.
 
@@ -469,7 +470,7 @@ Entities derived from screen content; Claude proposes structure; user confirms.
 **Final review:** Full summary of flow, screens, components, nav/layout, data, and out-of-scope items — user approves before any files are created.
 
 **Output files created:**
-`src/config/prototype.ts`, `src/flows/{id}.json`, `src/data/{slug}.json`, `src/pages/{Name}Page.tsx`, `src/router.tsx`, `docs/{slug}-context.md`, `docs/{slug}-changelog.md`, `docs/DECISIONS.md` entry, `WARNINGS.md` cleared.
+`src/config/prototype.ts`, `src/projects/{project-slug}/flows/{id}.json`, `src/projects/{project-slug}/data/{slug}.json`, `src/projects/{project-slug}/pages/{Name}Page.tsx`, `src/router.tsx`, `docs/{slug}-context.md`, `docs/{slug}-changelog.md`, `docs/DECISIONS.md` entry, `WARNINGS.md` cleared.
 
 ### 10.3 SKILL-new-screen Questions
 

@@ -1,8 +1,8 @@
-import { SidebarA } from '../../components/variants/sidebar/SidebarA'
-import { SectionStats } from '../../components/variants/section/SectionStats'
-import { TableB } from '../../components/variants/table/TableB'
-import type { TableColumn } from '../../components/ui/types'
-import demoData from '../../data/demo-saas.json'
+import { SidebarA } from '../../../components/variants/sidebar/SidebarA'
+import { SectionStats } from '../../../components/variants/section/SectionStats'
+import { TableB } from '../../../components/variants/table/TableB'
+import type { TableColumn } from '../../../components/ui/types'
+import demoData from '../data/demo-saas.json'
 
 export default function DemoDashboard() {
   const sidebarItems = [

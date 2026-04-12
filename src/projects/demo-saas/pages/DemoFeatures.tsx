@@ -1,8 +1,8 @@
-import { LayoutFull } from '../../components/variants/layout/LayoutFull'
-import { NavA } from '../../components/variants/nav/NavA'
-import { SectionFeatures } from '../../components/variants/section/SectionFeatures'
-import { SectionQuote } from '../../components/variants/section/SectionQuote'
-import demoData from '../../data/demo-saas.json'
+import { LayoutFull } from '../../../components/variants/layout/LayoutFull'
+import { NavA } from '../../../components/variants/nav/NavA'
+import { SectionFeatures } from '../../../components/variants/section/SectionFeatures'
+import { SectionQuote } from '../../../components/variants/section/SectionQuote'
+import demoData from '../data/demo-saas.json'
 
 export default function DemoFeatures() {
   const nav = (

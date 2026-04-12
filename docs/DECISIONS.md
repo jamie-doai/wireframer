@@ -86,10 +86,10 @@ Non-default architectural and design choices made during development.
 **Per-project component variants: ✅ Implemented (2026-04-12)**
 Registry now scans `src/components/projects/{slug}/{category}/` alongside the global `src/components/variants/`. Any file with a valid `meta` export auto-registers. Named distinctly from global variants (e.g. `TaskTableA`) to avoid collision.
 
-**Full project subfolder structure (flows, data, pages): Open**
-Still flat — `src/flows/`, `src/data/`, `src/pages/`. Implement when a second concurrent client project is added, or when flow count exceeds ~4 and flat naming becomes confusing.
+**Full project subfolder structure (flows, data, pages): ✅ Implemented (2026-04-12)**
+Prototype content now lives in `src/projects/{slug}/flows/`, `src/projects/{slug}/data/`, and `src/projects/{slug}/pages/`. `prototype.ts` now includes `activeProject`, the router imports project pages directly, and `PrototypeContext` reads project-scoped flows. This keeps framework-level files separate from client/sample prototypes.
 
-**Proposed full structure (when needed):**
+**Implemented structure:**
 ```
 src/projects/
   {client-slug}/
@@ -102,11 +102,11 @@ src/projects/
       {Name}Page.tsx
 ```
 
-**What would still need to change for full implementation:**
-- `prototype.ts` gains an `activeProject` pointer
-- `PrototypeContext` globs from `src/projects/{activeProject}/flows/` instead of `src/flows/`
-- `router.tsx` continues as the single route table — page imports change path only
-- Skill files need updated file location instructions
+**What changed:**
+- `prototype.ts` gained an `activeProject` pointer
+- `PrototypeContext` now reads project-scoped flows
+- `router.tsx` imports project pages directly from `src/projects/{slug}/pages/`
+- Skill files and docs now reference the project-scoped file locations
 
 **Alternatives considered:**
 - Option A (flat namespace by flow ID): works today, sufficient for 1–3 flows on one project

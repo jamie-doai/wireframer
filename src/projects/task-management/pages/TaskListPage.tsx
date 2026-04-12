@@ -1,8 +1,8 @@
 import { useNavigate } from 'react-router-dom'
-import { LayoutDashboard } from '../../components/variants/layout/LayoutDashboard'
-import { VariantSlot } from '../../components/VariantSlot'
-import data from '../../data/task-management.json'
-import type { Task } from '../../types/data'
+import { LayoutDashboard } from '../../../components/variants/layout/LayoutDashboard'
+import { VariantSlot } from '../../../components/VariantSlot'
+import data from '../data/task-management.json'
+import type { Task } from '../../../types/data'
 
 const navProps = {
   logo: 'TaskFlow',

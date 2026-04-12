@@ -1,9 +1,9 @@
-import { LayoutFull } from '../../components/variants/layout/LayoutFull'
-import { NavA } from '../../components/variants/nav/NavA'
-import { SectionTestimonial } from '../../components/variants/section/SectionTestimonial'
-import { SectionStats } from '../../components/variants/section/SectionStats'
-import { SectionPartners } from '../../components/variants/section/SectionPartners'
-import demoData from '../../data/demo-saas.json'
+import { LayoutFull } from '../../../components/variants/layout/LayoutFull'
+import { NavA } from '../../../components/variants/nav/NavA'
+import { SectionTestimonial } from '../../../components/variants/section/SectionTestimonial'
+import { SectionStats } from '../../../components/variants/section/SectionStats'
+import { SectionPartners } from '../../../components/variants/section/SectionPartners'
+import demoData from '../data/demo-saas.json'
 
 export default function DemoTestimonials() {
   const nav = (

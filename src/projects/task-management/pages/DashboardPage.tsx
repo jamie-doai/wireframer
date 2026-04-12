@@ -1,10 +1,10 @@
-import { LayoutDashboard } from '../../components/variants/layout/LayoutDashboard'
-import { VariantSlot } from '../../components/VariantSlot'
-import { SectionStats } from '../../components/variants/section/SectionStats'
-import { SectionList } from '../../components/variants/section/SectionList'
-import data from '../../data/task-management.json'
-import type { ListItem } from '../../components/ui/types'
-import type { Task } from '../../types/data'
+import { LayoutDashboard } from '../../../components/variants/layout/LayoutDashboard'
+import { VariantSlot } from '../../../components/VariantSlot'
+import { SectionStats } from '../../../components/variants/section/SectionStats'
+import { SectionList } from '../../../components/variants/section/SectionList'
+import data from '../data/task-management.json'
+import type { ListItem } from '../../../components/ui/types'
+import type { Task } from '../../../types/data'
 
 const navProps = {
   logo: 'TaskFlow',

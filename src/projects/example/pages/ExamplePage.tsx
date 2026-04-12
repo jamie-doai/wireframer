@@ -1,6 +1,6 @@
-import { LayoutFull } from '../components/variants/layout/LayoutFull'
-import { HeroA } from '../components/variants/hero/HeroA'
-import { VariantSlot } from '../components/VariantSlot'
+import { LayoutFull } from '../../../components/variants/layout/LayoutFull'
+import { HeroA } from '../../../components/variants/hero/HeroA'
+import { VariantSlot } from '../../../components/VariantSlot'
 
 const navProps = {
   logo: 'Acme Co',
@@ -14,7 +14,7 @@ export default function ExamplePage() {
       <HeroA
         headline="Welcome to the example screen"
         subtext="This page verifies that the three starter variants render correctly in the wireframe palette."
-        cta={{ label: 'Get started', href: '/' }}
+        cta={{ label: 'Continue to product', href: '/product' }}
       />
     </LayoutFull>
   )

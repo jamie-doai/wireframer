@@ -428,6 +428,14 @@ Complete this before using ProtoKit with a real client. Run it against a fresh c
 
 ## Future Features & Backlog
 
+### Presentation Workspace
+
+- **Notes Workspace** — richer notes UI with route overview, draft/edit states, and structured note groups instead of a single plain modal list
+- **Flow Workspace** — richer flow UI with editable step lists, diagram/detail split view, and clearer presenter controls
+- **Per-slot Section Variant Swapping** — upgrade runtime swapping from category-wide state to slot-aware state so individual sections can be swapped independently
+
+**Why:** These are the next UX layers for presenting and iterating inside ProtoKit without overloading the current minimal modal-based overlays.
+
 ### Platform Integration (MCP)
 
 - **Figma Sync** — Import Figma designs, extract component props, auto-scaffold wireframe screens
@@ -480,3 +488,11 @@ Complete this before using ProtoKit with a real client. Run it against a fresh c
 - Shared project links for team collaboration (read-only or edit)
 
 **Why:** Scales from single-user to agency use case. Encourages template reuse across clients.
+
+### Delivery & Validation
+
+- Run the deferred fresh-clone integration checklist before first client use
+- Capture first real client-session friction in `DECISIONS.md`
+- Finalize hosting guidance after first real client review cycle
+
+**Why:** The framework is usable now, but these steps turn it from "working internally" into "trusted for repeatable client delivery."

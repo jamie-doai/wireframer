@@ -1,5 +1,5 @@
-import { LayoutDashboard } from '../../components/variants/layout/LayoutDashboard'
-import { VariantSlot } from '../../components/VariantSlot'
+import { LayoutDashboard } from '../../../components/variants/layout/LayoutDashboard'
+import { VariantSlot } from '../../../components/VariantSlot'
 
 const navProps = {
   logo: 'TaskFlow',

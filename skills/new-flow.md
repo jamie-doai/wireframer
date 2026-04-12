@@ -17,10 +17,10 @@ Add a new user flow (multi-screen narrative) to an existing prototype.
 
 For each invocation, the skill:
 
-- **`src/flows/{flow-id}.json`** — new flow definition with all steps, title, persona, and Mermaid diagram
-- **`src/pages/{ScreenName}Page.tsx`** — one page component per new screen (reusing or creating variants)
+- **`src/projects/{activeProject}/flows/{flow-id}.json`** — new flow definition with all steps, title, persona, and Mermaid diagram
+- **`src/projects/{activeProject}/pages/{ScreenName}Page.tsx`** — one page component per new screen (reusing or creating variants)
 - **`src/router.tsx`** — route entries added for all new screens
-- **`src/data/{project-slug}.json`** — updated with new data fields if needed (or created if missing)
+- **`src/projects/{activeProject}/data/{project-slug}.json`** — updated with new data fields if needed (or created if missing)
 - **`docs/DECISIONS.md`** — entry added if any non-default variant choices were made
 - **`docs/WARNINGS.md`** — cleared if all screens are now assigned to flows
 
@@ -44,10 +44,10 @@ New Screens: All 5 screens are new
 ```
 
 **Output:**
-- `src/flows/onboarding.json` created with all 5 steps and Mermaid diagram
-- `src/pages/{WelcomePage, SignupPage, ProfileSetupPage, VerifyEmailPage, CompletePage}.tsx` created
+- `src/projects/{activeProject}/flows/onboarding.json` created with all 5 steps and Mermaid diagram
+- `src/projects/{activeProject}/pages/{WelcomePage, SignupPage, ProfileSetupPage, VerifyEmailPage, CompletePage}.tsx` created
 - `src/router.tsx` updated with all 5 routes under `/onboarding/*`
-- `src/data/project.json` extended with user entity fields: email, password, name, avatar, verification_token
+- `src/projects/{activeProject}/data/project.json` extended with user entity fields: email, password, name, avatar, verification_token
 - `docs/DECISIONS.md` entry (if nav/layout choices differ from default)
 - `docs/WARNINGS.md` empty (all screens are assigned)
 

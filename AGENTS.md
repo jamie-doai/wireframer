@@ -27,9 +27,9 @@ Read the relevant skill file before starting that task.
 |---|---|
 | Variant components | `src/components/variants/{category}/` |
 | UI atoms | `src/components/ui/` |
-| Page files | `src/pages/` |
-| Flow definitions | `src/flows/*.json` |
-| Dummy data | `src/data/*.json` |
+| Page files | `src/projects/{activeProject}/pages/` |
+| Flow definitions | `src/projects/{activeProject}/flows/*.json` |
+| Dummy data | `src/projects/{activeProject}/data/*.json` |
 | Active config | `src/config/prototype.ts` |
 | Registry | `src/config/registry.ts` |
 | Panels | `src/panels/` |
@@ -95,7 +95,7 @@ No component exists without a `meta` export. Create `meta` in the same step as t
 ## 4. Data Rules
 
 - No hardcoded strings or content in component files
-- All data imported from `/src/data/` and passed as props
+- All prototype data imported from `src/projects/{activeProject}/data/` and passed as props
 - Components are pure — they render what they receive; they do not fetch or mutate
 
 ---
@@ -114,7 +114,7 @@ New variant creation is always a deliberate choice, never a default.
 
 ## 6. Flow Diagram Convention
 
-Every flow JSON file (`src/flows/*.json`) includes a Mermaid diagram. The diagram must follow this convention for the interactive flow viewer to work correctly:
+Every flow JSON file (`src/projects/{activeProject}/flows/*.json`) includes a Mermaid diagram. The diagram must follow this convention for the interactive flow viewer to work correctly:
 
 **The text labels of Mermaid nodes must exactly match the `label` field of corresponding flow steps.**
 

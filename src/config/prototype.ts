@@ -1,4 +1,5 @@
 export const prototype = {
+  activeProject: 'task-management',
   name: 'Task Management App',
   nav: 'NavB',
   layout: 'LayoutDashboard',

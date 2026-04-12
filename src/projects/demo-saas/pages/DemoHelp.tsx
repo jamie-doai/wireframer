@@ -1,7 +1,7 @@
-import { LayoutFull } from '../../components/variants/layout/LayoutFull'
-import { NavA } from '../../components/variants/nav/NavA'
-import { SectionFaq } from '../../components/variants/section/SectionFaq'
-import demoData from '../../data/demo-saas.json'
+import { LayoutFull } from '../../../components/variants/layout/LayoutFull'
+import { NavA } from '../../../components/variants/nav/NavA'
+import { SectionFaq } from '../../../components/variants/section/SectionFaq'
+import demoData from '../data/demo-saas.json'
 
 export default function DemoHelp() {
   const nav = (

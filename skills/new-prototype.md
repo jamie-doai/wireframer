@@ -141,10 +141,10 @@ Every run creates or updates:
 
 | File | Notes |
 |---|---|
-| `src/config/prototype.ts` | name, nav, layout, data slug, flows array |
-| `src/flows/{flow-id}.json` | id, title, description, persona, diagram (Mermaid), steps[] |
-| `src/data/{project-slug}.json` | all entities with 3–5 sample entries each |
-| `src/pages/{ScreenName}Page.tsx` | one per screen; use `OutOfScope` wrapper for out-of-scope items |
+| `src/config/prototype.ts` | activeProject, name, nav, layout, data slug, flows array |
+| `src/projects/{project-slug}/flows/{flow-id}.json` | id, title, description, persona, diagram (Mermaid), steps[] |
+| `src/projects/{project-slug}/data/{project-slug}.json` | all entities with 3–5 sample entries each |
+| `src/projects/{project-slug}/pages/{ScreenName}Page.tsx` | one per screen; use `OutOfScope` wrapper for out-of-scope items |
 | `src/router.tsx` | add routes for all new screens |
 | `docs/{project-slug}-context.md` | per-screen: user story, design rationale, content notes, open questions |
 | `docs/{project-slug}-changelog.md` | session-level entry: what was created, nav/layout chosen, entities |
