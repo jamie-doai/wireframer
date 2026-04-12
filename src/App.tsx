@@ -50,7 +50,7 @@ export function App() {
   return (
     <>
       <Outlet />
-      <FlowProgress />
+      <FlowProgress onOpenFlowViewer={() => setFlowViewerOpen(true)} />
       <HotkeyPanel open={hotkeyPanelOpen} onClose={() => setHotkeyPanelOpen(false)} />
       <NotesPanel open={notesPanelOpen} onClose={() => setNotesPanelOpen(false)} />
       <FlowViewer open={flowViewerOpen} onClose={() => setFlowViewerOpen(false)} />

@@ -3,7 +3,7 @@
   "title": "SaaS Product Demo",
   "description": "Complete showcase of ProtoKit components and layouts",
   "persona": "Product manager evaluating ProtoKit",
-  "diagram": "graph LR\n  A[Landing] --> B[Features]\n  B --> C[Pricing]\n  C --> D[Testimonials]\n  D --> E[Signup]\n  E --> F[Dashboard]\n  F --> G[FAQ]",
+  "diagram": "graph LR\n  A[Landing Page] --> B[Features Section]\n  B --> C[Pricing Plans]\n  C --> D[Customer Stories]\n  D --> E[Sign Up]\n  E --> F[Dashboard]\n  F --> G[Help Center]",
   "steps": [
     {
       "label": "Landing Page",

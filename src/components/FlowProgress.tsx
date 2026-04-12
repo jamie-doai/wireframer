@@ -3,7 +3,11 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import mermaid from 'mermaid'
 import { usePrototype } from '../context/PrototypeContext'
 
-export function FlowProgress() {
+type FlowProgressProps = {
+  onOpenFlowViewer?: () => void
+}
+
+export function FlowProgress({ onOpenFlowViewer }: FlowProgressProps) {
   const { activeFlowId, activeFlow, activeStepIndex, activeSteps, goToStep } = usePrototype()
   const containerRef = useRef<HTMLDivElement>(null)
   const navigate = useNavigate()
@@ -78,7 +82,7 @@ svgEl.querySelectorAll('g.node').forEach((nodeEl) => {
     <div className="fixed bottom-20 right-4 z-40">
       {!expanded ? (
         <button
-          onClick={() => setExpanded(true)}
+          onClick={() => onOpenFlowViewer?.()}
           className="border border-gray-400 bg-white px-4 py-1.5 text-xs text-gray-800 hover:bg-gray-100"
         >
           Stage {activeStepIndex + 1}/{activeSteps.length}

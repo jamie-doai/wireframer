@@ -112,7 +112,29 @@ New variant creation is always a deliberate choice, never a default.
 
 ---
 
-## 6. Screen Composition Checklist
+## 6. Flow Diagram Convention
+
+Every flow JSON file (`src/flows/*.json`) includes a Mermaid diagram. The diagram must follow this convention for the interactive flow viewer to work correctly:
+
+**The text labels of Mermaid nodes must exactly match the `label` field of corresponding flow steps.**
+
+Example — given this flow definition:
+```json
+{
+  "diagram": "graph LR\n  A[Landing Page] --> B[Features Section] --> C[Sign Up]",
+  "steps": [
+    { "label": "Landing Page", "route": "/landing" },
+    { "label": "Features Section", "route": "/features" },
+    { "label": "Sign Up", "route": "/signup" }
+  ]
+}
+```
+
+The diagram nodes must read exactly `[Landing Page]`, `[Features Section]`, `[Sign Up]`. If they read `[Landing]`, `[Features]`, `[Signup]` (abbreviated), the interactive flow viewer will fail to highlight the active step and will not make those nodes clickable.
+
+---
+
+## 8. Screen Composition Checklist
 
 When adding a screen, confirm each item before writing code:
 
@@ -125,7 +147,7 @@ When adding a screen, confirm each item before writing code:
 
 ---
 
-## 7. WARNINGS.md
+## 9. WARNINGS.md
 
 `docs/WARNINGS.md` — any screen created without a flow assignment gets an entry:
 
@@ -138,7 +160,7 @@ Clear all entries before any client session.
 
 ---
 
-## 8. DECISIONS.md
+## 10. DECISIONS.md
 
 `docs/DECISIONS.md` — any non-default architectural or design choice gets a logged entry:
 
@@ -151,7 +173,7 @@ Clear all entries before any client session.
 
 ---
 
-## 9. TypeScript
+## 11. TypeScript
 
 - No `any`. No untyped casts.
 - `type` for object shapes. `interface` only for declaration merging.
