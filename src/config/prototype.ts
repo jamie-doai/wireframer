@@ -1,8 +1,8 @@
 export const prototype = {
-  name: 'ProtoKit Example',
-  nav: 'NavA',
-  layout: 'LayoutFull',
-  data: 'example',
+  name: 'Task Management App',
+  nav: 'NavB',
+  layout: 'LayoutDashboard',
+  data: 'task-management',
   analytics: false,
-  flows: ['example-flow', 'demo-saas'],
+  flows: ['task-management-flow'],
 } as const

@@ -26,6 +26,8 @@ Non-default architectural and design choices made during development.
 
 ## 2026-04-11 — No Runtime Variant Swapping
 
+**Status: Superseded** by [2026-04-12 — Runtime Variant Swapping: Click Menu + Edit Mode Toggle](#2026-04-12--runtime-variant-swapping-click-menu--edit-mode-toggle). Kept for reasoning context.
+
 **Choice:** Variants are scaffolded at build time via skills. No UI toggle to swap navs, layouts, or cards in the running prototype.
 
 **Why:** Runtime swapping adds complexity (state, URL params, local storage) and client confusion (which variant is "active" or "saved"?). The flow and screens ARE the design; switching them re-designs the experience mid-presentation. Skills handle the scaffolding cleanly.
@@ -77,11 +79,15 @@ Non-default architectural and design choices made during development.
 - Page Up/Down: conflicts with browser scroll, less intuitive
 - No keyboard navigation: forces mouse use, slower demos
 
-## 2026-04-11 — Future: Project Subfolder Structure (Option B)
+## 2026-04-11 — Project Subfolder Structure (Option B)
 
-**Choice:** Not yet implemented. Noted here for reference.
+**Per-project component variants: ✅ Implemented (2026-04-12)**
+Registry now scans `src/components/projects/{slug}/{category}/` alongside the global `src/components/variants/`. Any file with a valid `meta` export auto-registers. Named distinctly from global variants (e.g. `TaskTableA`) to avoid collision.
 
-**Proposed structure:**
+**Full project subfolder structure (flows, data, pages): Open**
+Still flat — `src/flows/`, `src/data/`, `src/pages/`. Implement when a second concurrent client project is added, or when flow count exceeds ~4 and flat naming becomes confusing.
+
+**Proposed full structure (when needed):**
 ```
 src/projects/
   {client-slug}/
@@ -94,20 +100,43 @@ src/projects/
       {Name}Page.tsx
 ```
 
-**Why this would be needed:** When running 3+ flows for the same client, or multiple concurrent client projects, the flat `src/flows/`, `src/data/`, `src/pages/` structure has no grouping or isolation. Subfolders would give each prototype its own namespace.
-
-**What needs to change to implement it:**
+**What would still need to change for full implementation:**
 - `prototype.ts` gains an `activeProject` pointer
 - `PrototypeContext` globs from `src/projects/{activeProject}/flows/` instead of `src/flows/`
-- `registry.ts` stays unchanged (variants are shared across all projects)
-- `router.tsx` continues to be the single route table — page imports change path only
-- The skill files (SKILL-new-prototype.md etc.) need updated file location instructions
-
-**When to implement:** When a second concurrent client project is added, or when flow count per project exceeds ~4 and flat naming becomes confusing.
+- `router.tsx` continues as the single route table — page imports change path only
+- Skill files need updated file location instructions
 
 **Alternatives considered:**
-- Option A (flat namespace by flow ID): works today, zero cost, sufficient for 1–3 flows on one project
+- Option A (flat namespace by flow ID): works today, sufficient for 1–3 flows on one project
 - Separate git branches per client: clean isolation but no shared registry, diverging framework versions
+
+## 2026-04-12 — Mobile-First as Planning Default
+
+**Choice:** All new-prototype planning defaults to mobile-first unless the user explicitly states otherwise at the start of the session.
+
+**Why:** Most SaaS products are accessed on mobile first. Designing desktop-first produces layouts that degrade on smaller screens. Starting with mobile constraints (single column, bottom nav, compact components) and layering desktop enhancements is a more robust pattern.
+
+**How this applies:**
+- Nav suggestions lead with NavD (hamburger) or NavE (bottom tab) before offering top-bar desktop options
+- Layout suggestions lead with LayoutFull or LayoutMobile over LayoutDashboard or LayoutTwoColumn
+- Multi-column and sidebar layouts are flagged as "desktop-focused" when presented
+- The planning question "Mobile-first or desktop-first?" is asked in Phase 1 before any screen design begins
+
+**Alternatives considered:**
+- Desktop-first with mobile audit at end: produces component choices that don't translate cleanly to mobile
+- No default (ask each time): adds friction for the common case
+
+## 2026-04-12 — Task Management Prototype: NavB + LayoutDashboard
+
+**Choice:** First full end-to-end prototype test scaffolded Task Management App using NavB (top nav with centered links and user avatar) and LayoutDashboard (top nav + left sidebar + main).
+
+**Why:** Testing the complete new-prototype workflow (8-question input sequence → scaffold data, flows, pages, routes). Chose LayoutDashboard to verify sidebar integration; chose NavB to test multi-variant support. This validates the skill-driven scaffolding without needing a real client project.
+
+**Alternatives considered:**
+- Simple one-page test: wouldn't exercise full workflow or multi-flow setup
+- Existing example/demo flows: doesn't test new data/flow creation
+
+---
 
 ## 2026-04-12 — Runtime Variant Swapping: Click Menu + Edit Mode Toggle
 

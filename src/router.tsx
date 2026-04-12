@@ -12,6 +12,10 @@ import DemoTestimonials from './pages/demo/DemoTestimonials'
 import DemoSignup from './pages/demo/DemoSignup'
 import DemoDashboard from './pages/demo/DemoDashboard'
 import DemoHelp from './pages/demo/DemoHelp'
+import DashboardPage from './pages/tm/DashboardPage'
+import TaskListPage from './pages/tm/TaskListPage'
+import TaskDetailPage from './pages/tm/TaskDetailPage'
+import SettingsPage from './pages/tm/SettingsPage'
 
 export const router = createBrowserRouter([
   {
@@ -64,6 +68,22 @@ export const router = createBrowserRouter([
       {
         path: '/demo/help',
         element: <DemoHelp />,
+      },
+      {
+        path: '/tm/dashboard',
+        element: <DashboardPage />,
+      },
+      {
+        path: '/tm/tasks',
+        element: <TaskListPage />,
+      },
+      {
+        path: '/tm/task-detail',
+        element: <TaskDetailPage />,
+      },
+      {
+        path: '/tm/settings',
+        element: <SettingsPage />,
       },
     ],
   },

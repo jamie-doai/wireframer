@@ -1,9 +1,12 @@
 // Auto-assembled via import.meta.glob. No manual registration needed.
 // Every file in src/components/variants/**/*.tsx must export a `meta` object.
+// Per-project variants go in src/components/projects/{slug}/{category}/ — same rules apply.
 
 import type { ComponentType } from 'react'
 
-const modules = import.meta.glob('../components/variants/**/*.tsx', { eager: true })
+const globalModules = import.meta.glob('../components/variants/**/*.tsx', { eager: true })
+const projectModules = import.meta.glob('../components/projects/**/*.tsx', { eager: true })
+const modules = { ...globalModules, ...projectModules }
 
 type VariantMeta = {
   category: string

@@ -1,8 +1,8 @@
 # ProtoKit — Product Requirements Document
 
-**Version:** 2.0  
-**Status:** Complete (Tier 0–3 Built)  
-**Last Updated:** April 11, 2026
+**Version:** 2.1  
+**Status:** Active — Post-Tier 3 enhancements in progress  
+**Last Updated:** April 12, 2026
 
 ### Completion Notes
 
@@ -10,8 +10,9 @@
 - **Tier 1 (Core System):** ✅ Complete — Auto-generated registry, 13-variant library (nav, layout, hero, card, form, table, section), PrototypeContext, flow selector, hotkey system, all rails complete
 - **Tier 2 (Presentation Layer):** ✅ Complete — Notes panel with JSON, Mermaid flow viewer, ProtoImage with Picsum, all skills tested, full documentation
 - **Tier 3 (Polish):** ✅ Complete — PostHog integration, splash screen, arrow-key navigation, hosting docs, collapsible progress indicator
+- **Post-Tier 3:** ✅ In progress — Runtime variant swapping (edit mode), mobile-first planning, expanded variant library (35 variants), per-project component registry, OutOfScope wrapper, SKILL-new-prototype rewrite
 
-**Component Library Status:** 13 built + 6 new section variants (Testimonial, Pricing, FAQ, Blog, Quote, Team) = 19-variant core library. All follow locked palette, reuse pattern, and registry convention.
+**Component Library Status:** 35 variants across 13 categories + 1 UI atom (OutOfScope). Includes mobile-first nav (NavD hamburger, NavE bottom tab), LayoutMobile, inline-action table (TableD), SectionAlert, SectionFeed, DrawerA, and per-project variant support via `src/components/projects/{slug}/`.
 
 ---
 
@@ -137,6 +138,16 @@ Note: the four prototype-scaffolding skills (`/new-prototype`, `/new-screen`, `/
 
 Agent always lists existing variants before creating. New components require explicit user confirmation.
 
+### 4.4 Mobile-First Default
+
+All planning defaults to mobile-first unless the user explicitly states desktop-first at the start of a session.
+
+- Nav suggestions lead with NavD (hamburger drawer) or NavE (bottom tab bar) before top-bar desktop options
+- Layout suggestions lead with LayoutFull or LayoutMobile over LayoutDashboard or multi-column layouts
+- Desktop-oriented layouts (LayoutDashboard, LayoutTwoColumn, LayoutSidebar) are flagged as "desktop-focused" when presented
+- The mobile-first/desktop-first choice is confirmed in Phase 1 of SKILL-new-prototype before any screen design begins
+- Out-of-scope or secondary items are wrapped in `OutOfScope` to de-emphasise without removing them
+
 ---
 
 ## 5. Registry System
@@ -190,27 +201,31 @@ The `flows` array acts as a filter — the flow selector homepage renders only t
     /components
       /ui                     # Atoms — see docs/COMPONENTS.md for full inventory
         types.ts              # Shared base types imported by all atoms and variants
+        OutOfScope.tsx        # Wrapper for deferred/secondary items — dashed border + label badge
         # Foundation: Button, TextLink, Label, Divider, IconPlaceholder
         # Form controls: Input, Textarea, Select, Checkbox, Radio, Toggle, NumberInput, FileUpload
         # Display: Badge, Tag, Avatar, Alert, ProgressBar, Skeleton, Tooltip, EmptyState, Spinner, ProtoImage
         # Navigation & structure: Tabs, Breadcrumb, Dropdown, PageHeader
       /variants
-        /nav                  # NavA, NavB, NavC
-        /layout               # LayoutFull, LayoutSidebar, LayoutDashboard, LayoutCentered, LayoutTwoColumn
+        /nav                  # NavA, NavB, NavC, NavD (hamburger drawer), NavE (bottom tab bar)
+        /layout               # LayoutFull, LayoutSidebar, LayoutDashboard, LayoutCentered, LayoutTwoColumn, LayoutMobile
         /hero                 # HeroA, HeroB, HeroC
         /card                 # CardA, CardB, CardC
         /form                 # FormA, FormB, FormC, FormD (stepper)
-        /table                # TableA, TableB, TableC
+        /table                # TableA, TableB, TableC, TableD (inline row actions)
         /sidebar              # SidebarA, SidebarB, SidebarC
         /header               # HeaderA (logo + nav + CTA)
         /footer               # FooterA (link columns + copyright)
-        /sidebar              # SidebarA, SidebarB, SidebarC
-        /section              # SectionStats, SectionFeatures, SectionTimeline, SectionTestimonial, 
+        /section              # SectionStats, SectionFeatures, SectionTimeline, SectionTestimonial,
                               # SectionPricing, SectionFaq, SectionBlog, SectionQuote, SectionTeam,
-                              # SectionCta, SectionNewsletter, SectionPartners
-        /modal                # ModalA, ModalB, ModalC
-        /table                # TableA, TableB, TableC
+                              # SectionCta, SectionNewsletter, SectionPartners, SectionList, SectionGrid,
+                              # SectionAlert (dismissible banner), SectionFeed (activity feed)
+        /modal                # ModalA, ModalB, ModalC, DrawerA (side drawer panel)
         /pagination           # Pagination
+      /projects
+        /{project-slug}
+          /{category}         # Per-project variants — auto-registered alongside globals
+                              # Name must not collide with global variants (e.g. TaskTableA, not TableA)
     /config
       registry.ts             # Auto-assembled from variant meta exports
       prototype.ts            # Active prototype configuration
@@ -233,6 +248,8 @@ The `flows` array acts as a filter — the flow selector homepage renders only t
     DECISIONS.md
     USERS.md
     WARNINGS.md               # Pre-presentation checklist
+    {project-slug}-context.md # Per-screen: user story, design rationale, content notes, open questions
+    {project-slug}-changelog.md # Session-level change log (created by SKILL-new-prototype)
   /.cursor
     /rules
       global.mdc              # Meta rails: always-on
@@ -430,16 +447,29 @@ Screens do not need to be attached to a flow before creation — hard enforcemen
 - Screen added to flow OR `WARNINGS.md` entry added
 - `DECISIONS.md` updated if non-default choice made
 
-### 10.2 SKILL-new-prototype Questions
+### 10.2 SKILL-new-prototype — 4-Phase Conversational Flow
 
-1. Prototype name
-2. What is it testing or exploring
-3. Primary persona (name, goal, context)
-4. Flows needed (plain English description of each)
-5. Data domain (describe — agent generates JSON schema)
-6. Nav variant (list from registry)
-7. Layout variant (list from registry)
-8. Known screens at this stage
+The skill no longer asks all questions upfront. It uses a guided back-and-forth conversation across 4 phases before building anything.
+
+**Phase 0 — Input method**
+Ask how the user wants to start: freeform description, photo/sketch (Claude analyses and extracts screens), or guided questions.
+
+**Phase 1 — Flow & intent**
+Understand the product and user journey in plain English before naming any screens. Confirm mobile-first vs desktop-first (default: mobile-first). Claude proposes a flow and Mermaid diagram; user refines until confirmed.
+
+**Phase 2 — Per-screen deep dive (one screen at a time)**
+For each screen: user describes goal and content; Claude maps to component variants and labels each as [Confirmed] or [Suggested]. User explicitly accepts or rejects suggestions. Out-of-scope items flagged for `OutOfScope` wrapper. Screen confirmed before moving to next.
+
+**Phase 3 — Layout & nav**
+After all screens confirmed. Mobile-first options presented first (NavD/NavE, LayoutFull/LayoutMobile); desktop-focused layouts flagged.
+
+**Phase 4 — Data model**
+Entities derived from screen content; Claude proposes structure; user confirms.
+
+**Final review:** Full summary of flow, screens, components, nav/layout, data, and out-of-scope items — user approves before any files are created.
+
+**Output files created:**
+`src/config/prototype.ts`, `src/flows/{id}.json`, `src/data/{slug}.json`, `src/pages/{Name}Page.tsx`, `src/router.tsx`, `docs/{slug}-context.md`, `docs/{slug}-changelog.md`, `docs/DECISIONS.md` entry, `WARNINGS.md` cleared.
 
 ### 10.3 SKILL-new-screen Questions
 
@@ -465,44 +495,71 @@ Hard constraints: all data is JSON, all components are Tailwind-only, no compone
 
 ## 12. Component Library Expansion (Post-Tier 3)
 
-The core 13-variant library has been significantly expanded with 15 additional variants across multiple categories:
+**Current total: 35 variants across 13 categories + 1 UI atom (OutOfScope)**
 
-**Section Variants (12 total):**
-- `SectionStats` — Stats grid with CardC reuse
-- `SectionFeatures` — Feature grid with icons (reuses IconPlaceholder)
-- `SectionTimeline` — Vertical timeline with numbered events
-- `SectionTestimonial` — 2-column customer testimonial grid with quotes and attribution
-- `SectionPricing` — 3-column pricing plans with features, prices, and CTA buttons (reuses Button)
-- `SectionFaq` — Collapsible FAQ section with state management
-- `SectionBlog` — Blog post preview cards with images, dates, and excerpts (reuses ProtoImage)
-- `SectionQuote` — Highlighted quote section with optional attribution
-- `SectionTeam` — Team member grid with avatar images and roles (reuses ProtoImage)
-- `SectionCta` — Call-to-action banner with configurable background (reuses Button)
-- `SectionNewsletter` — Email signup form section with input and submit button
-- `SectionPartners` — Partner/client logo grid (4-column layout)
+**Nav (5):**
+- `NavA` — Top nav, logo left, links right
+- `NavB` — Top nav, logo left, links centered, user avatar right
+- `NavC` — Vertical sidebar nav, logo top, stacked links, user bottom
+- `NavD` — Top bar with hamburger drawer (mobile-first default)
+- `NavE` — Bottom tab bar (mobile app pattern)
 
-**Layout & Structure:**
-- `LayoutTwoColumn` — Two-column layout (text left, content right) with border separator
-- `HeaderA` — Logo + navigation links + CTA button
-- `FooterA` — Multi-column footer with links and copyright
-- `FormD` — Multi-step form stepper with progress indicators
+**Layout (6):**
+- `LayoutFull` — Single column, nav slot + main
+- `LayoutSidebar` — Fixed left sidebar + main
+- `LayoutDashboard` — Top nav + left sidebar + main (desktop-focused)
+- `LayoutCentered` — Centered panel, no nav (forms, login)
+- `LayoutTwoColumn` — Two-column, text left + content right (desktop-focused)
+- `LayoutMobile` — Single column, sticky nav, bottom nav slot
 
-**Navigation & Sidebar:**
-- `SidebarA` — Vertical nav with full labels, active state styling
-- `SidebarB` — Collapsible sections with grouped nav items
-- `SidebarC` — Compact icon-only sidebar (minimal width)
+**Hero (3):** HeroA, HeroB, HeroC
 
-**Tables:**
-- `TableA` — Striped rows table with full borders
-- `TableB` — Minimal table with bottom borders only
-- `TableC` — Card grid layout for table data (2-column responsive grid)
+**Card (3):** CardA (image + CTA), CardB (horizontal), CardC (stat card)
 
-**Modals:**
-- `ModalA` — Confirmation dialog with Confirm/Cancel buttons
-- `ModalB` — Informational modal with close button and flexible content
-- `ModalC` — Form modal with submit and cancel actions
+**Form (4):** FormA (stacked), FormB (two-column), FormC (inline), FormD (multi-step stepper)
 
-**Summary:** Total library is now **28 variants across 13 categories**, all following locked palette, registry pattern, and nested component reuse. Coverage includes complete page structure (header, nav, layout, sidebar), content sections, data display (tables, cards), forms, and overlays.
+**Table (4):**
+- `TableA` — Striped rows, full borders
+- `TableB` — Minimal, bottom borders only
+- `TableC` — Card grid layout
+- `TableD` — Inline row actions (edit/delete per row)
+
+**Sidebar (3):** SidebarA (full labels), SidebarB (collapsible groups), SidebarC (icon-only compact)
+
+**Header (1):** HeaderA (logo + nav links + CTA)
+
+**Footer (1):** FooterA (link columns + copyright)
+
+**Section (16):**
+- `SectionStats` — Stats grid (reuses CardC)
+- `SectionFeatures` — Feature grid with icons
+- `SectionTimeline` — Vertical timeline
+- `SectionTestimonial` — Customer testimonials grid
+- `SectionPricing` — 3-column pricing plans
+- `SectionFaq` — Collapsible FAQ
+- `SectionBlog` — Blog post preview cards
+- `SectionQuote` — Highlighted quote
+- `SectionTeam` — Team member grid
+- `SectionCta` — Call-to-action banner
+- `SectionNewsletter` — Email signup
+- `SectionPartners` — Logo grid
+- `SectionList` — Vertical item list
+- `SectionGrid` — Responsive column grid wrapper
+- `SectionAlert` — Dismissible alert banner (info / warning / success / error — all grayscale)
+- `SectionFeed` — Activity feed with avatar + action + timestamp
+
+**Modal (4):**
+- `ModalA` — Confirmation dialog
+- `ModalB` — Informational modal
+- `ModalC` — Form modal
+- `DrawerA` — Side drawer panel (slides from left or right)
+
+**Pagination (1):** Pagination
+
+**UI Atom (not a variant):**
+- `OutOfScope` — Dashed border wrapper with label badge for deferred or secondary content
+
+**Per-project variants:** `src/components/projects/{slug}/{category}/` — auto-registered alongside globals. Use distinct names (e.g. `TaskTableA`) to avoid collision.
 
 ---
 
@@ -513,4 +570,8 @@ The core 13-variant library has been significantly expanded with 15 additional v
 | Hosting for client review | Open — document after first client use |
 | Flow progress indicator style (bar, dots, breadcrumb) | ✅ Resolved — collapsible stage indicator with "Stage X/Y" compact view |
 | Additional form control variants | Open — TextInput, Checkbox, Radio, Select, Toggle already available as atoms |
-| Modal component variants | Open — skeleton available; modal layout patterns can be built from existing atoms |
+| Modal component variants | ✅ Resolved — ModalA/B/C + DrawerA cover confirmation, info, form, and side-panel patterns |
+| Runtime variant swapping | ✅ Resolved — click-to-swap menu in edit mode (nav + section variants only; layout swapping not supported) |
+| Per-project component variants | ✅ Resolved — `src/components/projects/{slug}/` auto-registers alongside globals |
+| Full project subfolder structure (flows/data/pages per project) | Open — implement when second concurrent client project is added |
+| Mobile-first planning default | ✅ Resolved — Phase 1 of SKILL-new-prototype confirms mobile vs desktop; mobile is the default |

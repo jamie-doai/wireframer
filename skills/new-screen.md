@@ -1,4 +1,4 @@
-# SKILL-new-screen
+# new-screen
 
 Add a new screen to an existing prototype.
 
@@ -22,8 +22,8 @@ For each invocation, the skill:
 - **`src/router.tsx`** — route entry added
 - **`src/flows/{flow-id}.json`** — updated with new step (if flow assigned)
 - **`src/data/{project-slug}.json`** — updated with new fields (if needed)
-- **`WARNINGS.md`** — entry added if unattached (or cleared if all now assigned)
-- **`DECISIONS.md`** — entry added for non-default choices
+- **`docs/WARNINGS.md`** — entry added if unattached (or cleared if all now assigned)
+- **`docs/DECISIONS.md`** — entry added for non-default choices
 
 ## Example
 
@@ -49,4 +49,4 @@ Decisions: Using PageHeader component for consistency
 - Route `/user/profile` added
 - `user-onboarding.json` updated with step 3
 - `project.json` user entity extended with bio, joinDate
-- `DECISIONS.md` entry: "Use PageHeader for screen titles across prototype"
+- `docs/DECISIONS.md` entry: "Use PageHeader for screen titles across prototype"

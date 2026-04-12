@@ -1,0 +1,25 @@
+{
+  "id": "task-management-flow",
+  "title": "Task Management Workflow",
+  "description": "Primary workflow for managing projects and tasks",
+  "persona": "Sarah, a busy project manager",
+  "diagram": "graph LR\n  A[Dashboard] --> B[Task List]\n  B --> C[Task Detail]\n  C --> B\n  B --> D[Settings]",
+  "steps": [
+    {
+      "label": "Dashboard",
+      "route": "/tm/dashboard"
+    },
+    {
+      "label": "Task List",
+      "route": "/tm/tasks"
+    },
+    {
+      "label": "Task Detail",
+      "route": "/tm/task-detail"
+    },
+    {
+      "label": "Settings",
+      "route": "/tm/settings"
+    }
+  ]
+}

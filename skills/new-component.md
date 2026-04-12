@@ -1,6 +1,6 @@
-# SKILL-new-component
+# new-component
 
-Create a new variant component within a category. **Internal skill only.** Called from `SKILL-new-screen` when user confirms a new variant is needed.
+Create a new variant component within a category. **Internal skill only.** Called from `skills/new-screen` when user confirms a new variant is needed.
 
 ## Question Sequence
 
@@ -87,6 +87,6 @@ Content:
 
 ---
 
-**Invocation:** Called automatically from `SKILL-new-screen` when user explicitly confirms a new variant is needed and existing variants don't fit.
+**Invocation:** Called automatically from `skills/new-screen` when user explicitly confirms a new variant is needed and existing variants don't fit.
 
-**Important:** Do not call this skill directly. It is only invoked from `SKILL-new-screen` as part of the screen scaffolding flow. Always use the reuse-first rule: list existing variants and ask user to choose before creating new.
+**Important:** Do not call this skill directly. It is only invoked from `skills/new-screen` as part of the screen scaffolding flow. Always use the reuse-first rule: list existing variants and ask user to choose before creating new.

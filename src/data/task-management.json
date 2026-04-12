@@ -1,0 +1,117 @@
+{
+  "projects": [
+    {
+      "id": "proj-001",
+      "name": "Website Redesign",
+      "description": "Complete redesign of company website",
+      "status": "in-progress",
+      "teamMembers": ["user-001", "user-002", "user-003"],
+      "createdAt": "2026-03-01"
+    },
+    {
+      "id": "proj-002",
+      "name": "Mobile App MVP",
+      "description": "Build minimum viable product for iOS",
+      "status": "planning",
+      "teamMembers": ["user-001", "user-004"],
+      "createdAt": "2026-03-15"
+    },
+    {
+      "id": "proj-003",
+      "name": "API Integration",
+      "description": "Integrate third-party payment provider",
+      "status": "in-progress",
+      "teamMembers": ["user-002", "user-005"],
+      "createdAt": "2026-02-20"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task-001",
+      "projectId": "proj-001",
+      "title": "Design homepage mockups",
+      "description": "Create 3 design variations for feedback",
+      "status": "completed",
+      "assignee": "user-002",
+      "dueDate": "2026-04-05",
+      "priority": "high"
+    },
+    {
+      "id": "task-002",
+      "projectId": "proj-001",
+      "title": "Implement responsive layout",
+      "description": "Ensure design works on mobile and desktop",
+      "status": "in-progress",
+      "assignee": "user-003",
+      "dueDate": "2026-04-20",
+      "priority": "high"
+    },
+    {
+      "id": "task-003",
+      "projectId": "proj-001",
+      "title": "User testing session",
+      "description": "Conduct usability testing with 5 users",
+      "status": "pending",
+      "assignee": "user-001",
+      "dueDate": "2026-04-25",
+      "priority": "medium"
+    },
+    {
+      "id": "task-004",
+      "projectId": "proj-002",
+      "title": "Define app requirements",
+      "description": "Document feature list and user flows",
+      "status": "in-progress",
+      "assignee": "user-001",
+      "dueDate": "2026-04-18",
+      "priority": "high"
+    },
+    {
+      "id": "task-005",
+      "projectId": "proj-003",
+      "title": "API documentation review",
+      "description": "Review payment provider API docs",
+      "status": "completed",
+      "assignee": "user-005",
+      "dueDate": "2026-04-01",
+      "priority": "medium"
+    }
+  ],
+  "team": [
+    {
+      "id": "user-001",
+      "name": "Sarah Chen",
+      "role": "Project Manager",
+      "email": "sarah@company.com",
+      "avatar": "SC"
+    },
+    {
+      "id": "user-002",
+      "name": "Alex Rivera",
+      "role": "Designer",
+      "email": "alex@company.com",
+      "avatar": "AR"
+    },
+    {
+      "id": "user-003",
+      "name": "Jordan Kim",
+      "role": "Developer",
+      "email": "jordan@company.com",
+      "avatar": "JK"
+    },
+    {
+      "id": "user-004",
+      "name": "Casey Martinez",
+      "role": "Developer",
+      "email": "casey@company.com",
+      "avatar": "CM"
+    },
+    {
+      "id": "user-005",
+      "name": "Morgan Lee",
+      "role": "Backend Engineer",
+      "email": "morgan@company.com",
+      "avatar": "ML"
+    }
+  ]
+}

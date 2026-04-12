@@ -1,4 +1,4 @@
-# SKILL-new-flow
+# new-flow
 
 Add a new user flow (multi-screen narrative) to an existing prototype.
 
@@ -21,8 +21,8 @@ For each invocation, the skill:
 - **`src/pages/{ScreenName}Page.tsx`** — one page component per new screen (reusing or creating variants)
 - **`src/router.tsx`** — route entries added for all new screens
 - **`src/data/{project-slug}.json`** — updated with new data fields if needed (or created if missing)
-- **`DECISIONS.md`** — entry added if any non-default variant choices were made
-- **`WARNINGS.md`** — cleared if all screens are now assigned to flows
+- **`docs/DECISIONS.md`** — entry added if any non-default variant choices were made
+- **`docs/WARNINGS.md`** — cleared if all screens are now assigned to flows
 
 ## Example
 
@@ -48,9 +48,9 @@ New Screens: All 5 screens are new
 - `src/pages/{WelcomePage, SignupPage, ProfileSetupPage, VerifyEmailPage, CompletePage}.tsx` created
 - `src/router.tsx` updated with all 5 routes under `/onboarding/*`
 - `src/data/project.json` extended with user entity fields: email, password, name, avatar, verification_token
-- `DECISIONS.md` entry (if nav/layout choices differ from default)
-- `WARNINGS.md` empty (all screens are assigned)
+- `docs/DECISIONS.md` entry (if nav/layout choices differ from default)
+- `docs/WARNINGS.md` empty (all screens are assigned)
 
 ---
 
-**Invocation:** Called from `SKILL-new-screen` when user wants to create a flow first, or standalone to add flows to an existing prototype.
+**Invocation:** Called from `skills/new-screen` when user wants to create a flow first, or standalone to add flows to an existing prototype.

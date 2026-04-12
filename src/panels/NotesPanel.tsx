@@ -1,6 +1,6 @@
 import { createPortal } from 'react-dom'
 import { useLocation } from 'react-router-dom'
-import notesData from '../../docs/notes.json'
+import notesData from '../data/notes.json'
 
 type NotesPanelProps = {
   open: boolean
