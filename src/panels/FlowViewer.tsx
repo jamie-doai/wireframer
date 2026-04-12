@@ -11,6 +11,7 @@ type FlowViewerProps = {
 export function FlowViewer({ open, onClose }: FlowViewerProps) {
   const { activeFlow } = usePrototype()
   const containerRef = useRef<HTMLDivElement>(null)
+  const overlayEl = document.getElementById('overlay')
 
   const diagram = activeFlow?.diagram
 
@@ -40,7 +41,7 @@ export function FlowViewer({ open, onClose }: FlowViewerProps) {
     renderDiagram()
   }, [open, diagram])
 
-  if (!open || !diagram) return null
+  if (!open || !diagram || !overlayEl) return null
 
   return createPortal(
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-gray-800 bg-opacity-50" onClick={onClose}>
@@ -57,6 +58,6 @@ export function FlowViewer({ open, onClose }: FlowViewerProps) {
         <div ref={containerRef} className="flex items-center justify-center overflow-auto" />
       </div>
     </div>,
-    document.getElementById('overlay')!,
+    overlayEl,
   )
 }

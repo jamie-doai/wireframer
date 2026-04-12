@@ -10,8 +10,9 @@ type NotesPanelProps = {
 export function NotesPanel({ open, onClose }: NotesPanelProps) {
   const location = useLocation()
   const routeNotes = notesData[location.pathname as keyof typeof notesData]
+  const overlayEl = document.getElementById('overlay')
 
-  if (!open || !routeNotes || routeNotes.length === 0) return null
+  if (!open || !overlayEl) return null
 
   return createPortal(
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-gray-800 bg-opacity-50" onClick={onClose}>
@@ -22,16 +23,20 @@ export function NotesPanel({ open, onClose }: NotesPanelProps) {
             close
           </button>
         </div>
-        <ul className="space-y-3">
-          {routeNotes.map((note, idx) => (
-            <li key={idx} className="text-sm text-gray-800">
-              <span className="mr-2 font-medium text-gray-600">{idx + 1}.</span>
-              {note}
-            </li>
-          ))}
-        </ul>
+        {routeNotes && routeNotes.length > 0 ? (
+          <ul className="space-y-3">
+            {routeNotes.map((note, idx) => (
+              <li key={idx} className="text-sm text-gray-800">
+                <span className="mr-2 font-medium text-gray-600">{idx + 1}.</span>
+                {note}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="text-sm text-gray-800">No notes for this screen.</p>
+        )}
       </div>
     </div>,
-    document.getElementById('overlay')!,
+    overlayEl,
   )
 }

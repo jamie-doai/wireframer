@@ -15,7 +15,9 @@ const hotkeys = [
 ]
 
 export function HotkeyPanel({ open, onClose }: HotkeyPanelProps) {
-  if (!open) return null
+  const overlayEl = document.getElementById('overlay')
+
+  if (!open || !overlayEl) return null
 
   return createPortal(
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-gray-800 bg-opacity-50" onClick={onClose}>
@@ -44,6 +46,6 @@ export function HotkeyPanel({ open, onClose }: HotkeyPanelProps) {
         </table>
       </div>
     </div>,
-    document.getElementById('overlay')!,
+    overlayEl,
   )
 }

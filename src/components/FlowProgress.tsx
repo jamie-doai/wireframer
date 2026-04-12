@@ -1,9 +1,11 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
+import mermaid from 'mermaid'
 import { usePrototype } from '../context/PrototypeContext'
 
 export function FlowProgress() {
-  const { activeFlowId, activeStepIndex, activeSteps, goToStep } = usePrototype()
+  const { activeFlowId, activeFlow, activeStepIndex, activeSteps, goToStep } = usePrototype()
+  const containerRef = useRef<HTMLDivElement>(null)
   const navigate = useNavigate()
   const location = useLocation()
   const [expanded, setExpanded] = useState(false)
@@ -17,6 +19,22 @@ export function FlowProgress() {
       }
     }
   }, [location.pathname, activeSteps, activeStepIndex, goToStep])
+
+  // Render Mermaid diagram when panel opens
+  useEffect(() => {
+    const diagram = activeFlow?.diagram
+    if (!expanded || !diagram || !containerRef.current) return
+
+    const uniqueId = `mermaid-fp-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`
+    containerRef.current.innerHTML = ''
+    const div = document.createElement('div')
+    div.id = uniqueId
+    div.className = 'mermaid'
+    div.textContent = diagram
+    containerRef.current.appendChild(div)
+
+    mermaid.run().catch((err) => console.error('Mermaid render error:', err))
+  }, [expanded, activeFlow?.diagram])
 
   const isHidden = !activeFlowId || location.pathname === '/'
 
@@ -39,13 +57,25 @@ export function FlowProgress() {
           Stage {activeStepIndex + 1}/{activeSteps.length}
         </button>
       ) : (
-        <div className="border border-gray-400 bg-white p-3">
-          <div className="mb-3 flex flex-col gap-2">
+        <div className="fixed bottom-14 right-4 z-50 w-80 border border-gray-400 bg-white">
+          <div className="flex items-center justify-between border-b border-gray-400 p-3">
+            <h3 className="text-sm font-medium text-gray-800">{activeFlow?.title}</h3>
+            <button
+              onClick={() => setExpanded(false)}
+              className="text-sm text-gray-800 hover:underline"
+            >
+              ×
+            </button>
+          </div>
+          <div className="border-b border-gray-400 p-3">
+            <div ref={containerRef} className="flex items-center justify-center" />
+          </div>
+          <div className="flex flex-col gap-1 p-3">
             {activeSteps.map((step, index) => (
               <button
                 key={step.route}
                 onClick={() => handleStepClick(index)}
-                className={`text-left text-xs px-2 py-1 ${
+                className={`text-left text-xs px-2 py-1.5 ${
                   index === activeStepIndex ? 'bg-gray-900 text-white' : 'bg-gray-100 text-gray-800'
                 } hover:bg-gray-200`}
               >
@@ -53,12 +83,6 @@ export function FlowProgress() {
               </button>
             ))}
           </div>
-          <button
-            onClick={() => setExpanded(false)}
-            className="text-xs text-gray-800 hover:underline"
-          >
-            collapse
-          </button>
         </div>
       )}
     </div>
