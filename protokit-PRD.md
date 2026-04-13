@@ -578,12 +578,91 @@ Hard constraints: all data is JSON, all components are Tailwind-only, no compone
 
 ## 14. Next Action Items
 
-- [ ] Runtime variant swapping (edit mode)
-- [ ] Mobile-first planning
-- [ ] Expanded variant library (35 variants)
-- [ ] Per-project component registry
-- [ ] OutOfScope wrapper
-- [ ] SKILL-new-prototype rewrite
-- [ ] Hosting for client review
-- [ ] Additional form control variants
-- [ ] Full project subfolder structure (flows/data/pages per project)
+### 14.1 Runtime Variant Swapping (Edit Mode)
+
+**Objective:** Enable runtime swapping of variants in edit mode.
+
+**Tasks:**
+- Implement a click-to-swap menu for nav and section variants.
+- Ensure layout swapping is not supported initially.
+- Update the PrototypeContext to handle variant changes dynamically.
+- Add unit tests for variant swapping functionality.
+
+### 14.2 Mobile-First Planning
+
+**Objective:** Default planning to mobile-first unless explicitly stated otherwise.
+
+**Tasks:**
+- Modify SKILL-new-prototype to confirm mobile-first vs desktop-first at Phase 1.
+- Update default nav suggestions to lead with NavD (hamburger drawer) or NavE (bottom tab bar).
+- Ensure layout suggestions prioritize LayoutFull or LayoutMobile over LayoutDashboard or multi-column layouts.
+- Document the mobile-first/desktop-first choice in Phase 1 of SKILL-new-prototype.
+
+### 14.3 Expanded Variant Library (35 Variants)
+
+**Objective:** Expand the variant library to include 35 variants.
+
+**Tasks:**
+- Identify and design additional form control variants (TextInput, Checkbox, Radio, Select, Toggle).
+- Create new component files for each variant with appropriate `meta` exports.
+- Update the registry system to auto-register new variants.
+- Add documentation for each new variant in `docs/COMPONENTS.md`.
+
+### 14.4 Per-Project Component Registry
+
+**Objective:** Implement a per-project component registry.
+
+**Tasks:**
+- Create a directory structure for per-project components (`src/components/projects/{slug}/{category}/`).
+- Ensure auto-registration of project-specific variants alongside global ones.
+- Update the PrototypeContext to handle both global and project-specific components.
+- Document naming conventions to avoid collisions (e.g., `TaskTableA`).
+
+### 14.5 OutOfScope Wrapper
+
+**Objective:** Implement an OutOfScope wrapper for deferred or secondary content.
+
+**Tasks:**
+- Create a new component file for the OutOfScope wrapper with appropriate styling.
+- Update existing components to use the OutOfScope wrapper where applicable.
+- Document usage and examples in `docs/COMPONENTS.md`.
+
+### 14.6 SKILL-new-prototype Rewrite
+
+**Objective:** Rewrite the SKILL-new-prototype skill for improved usability.
+
+**Tasks:**
+- Refactor the skill into a more modular structure.
+- Improve conversational flow to handle user inputs more gracefully.
+- Add support for photo/sketch analysis and automatic screen extraction.
+- Update documentation in `SKILL-new-prototype.md`.
+
+### 14.7 Hosting for Client Review
+
+**Objective:** Document hosting options for client review.
+
+**Tasks:**
+- Research and document Vercel preview deployment.
+- Explore ngrok for local development previews.
+- Add hosting instructions to the PRD.
+- Update `WARNINGS.md` with a checklist item for hosting setup.
+
+### 14.8 Additional Form Control Variants
+
+**Objective:** Implement additional form control variants.
+
+**Tasks:**
+- Design and create new form control components (TextInput, Checkbox, Radio, Select, Toggle).
+- Ensure each component adheres to the locked palette and wireframe aesthetic.
+- Update the registry system to include new form controls.
+- Add documentation for each new form control in `docs/COMPONENTS.md`.
+
+### 14.9 Full Project Subfolder Structure
+
+**Objective:** Implement a full project subfolder structure.
+
+**Tasks:**
+- Define and document the folder structure for flows, data, and pages per project.
+- Update SKILL-new-prototype to scaffold projects with the new structure.
+- Ensure existing projects can be migrated to the new structure.
+- Add documentation in `docs/STRUCTURE.md`.
