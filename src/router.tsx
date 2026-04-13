@@ -16,6 +16,11 @@ import DashboardPage from './projects/task-management/pages/DashboardPage'
 import TaskListPage from './projects/task-management/pages/TaskListPage'
 import TaskDetailPage from './projects/task-management/pages/TaskDetailPage'
 import SettingsPage from './projects/task-management/pages/SettingsPage'
+import SwimDashboardPage from './projects/swimming-lessons/pages/DashboardPage'
+import BrowseLessonsPage from './projects/swimming-lessons/pages/BrowseLessonsPage'
+import LessonDetailPage from './projects/swimming-lessons/pages/LessonDetailPage'
+import ConfirmBookingPage from './projects/swimming-lessons/pages/ConfirmBookingPage'
+import BookingConfirmationPage from './projects/swimming-lessons/pages/BookingConfirmationPage'
 
 export const router = createBrowserRouter([
   {
@@ -84,6 +89,26 @@ export const router = createBrowserRouter([
       {
         path: '/tm/settings',
         element: <SettingsPage />,
+      },
+      {
+        path: '/swim/dashboard',
+        element: <SwimDashboardPage />,
+      },
+      {
+        path: '/swim/lessons',
+        element: <BrowseLessonsPage />,
+      },
+      {
+        path: '/swim/lesson-detail',
+        element: <LessonDetailPage />,
+      },
+      {
+        path: '/swim/confirm',
+        element: <ConfirmBookingPage />,
+      },
+      {
+        path: '/swim/confirmation',
+        element: <BookingConfirmationPage />,
       },
     ],
   },

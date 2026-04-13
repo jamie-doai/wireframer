@@ -142,7 +142,7 @@ src/projects/
 
 ## 2026-04-12 — Runtime Variant Swapping: Click Menu + Edit Mode Toggle
 
-**Choice:** Allow runtime swapping for currently wired variant slots via a click-to-open menu. Editable components are hidden by default; enabled via "Edit mode" toggle in DevPanel. When edit mode is ON, editable components show a subtle background (bg-gray-100) + border (border-gray-400) + pen icon (✎). Hovering darkens the border/background (bg-gray-200, border-gray-800). Clicking opens a dropdown menu with variant options. Changes tracked in `VariantContext`, exportable as JSON.
+**Choice:** Allow runtime swapping for currently wired variant slots via a click-to-open menu. Editable components are hidden by default; enabled via the workspace "Edit mode" toggle. When edit mode is ON, editable components show a subtle background (bg-gray-100) + border (border-gray-400) + pen icon (✎). Hovering darkens the border/background (bg-gray-200, border-gray-800). Clicking opens a dropdown menu with variant options. Changes tracked in `VariantContext`, exportable as JSON.
 
 **Why:** Prototyping requires fast A/B decisions. Rebuilding on each choice breaks flow. Runtime swapping keeps the session continuity while letting presenters test alternatives. Click-to-open menu avoids accidental swaps from hover. Visual indicators (background + border + icon) make editable components obvious without text labels. Edit mode toggle lets users flip between "watch" (present) and "experiment" (design) modes. Menu appears on demand, not permanently overlaid.
 
@@ -153,7 +153,7 @@ src/projects/
 - Session-only state: variants reset on page reload (no localStorage persistence). This is intentional — discourages "tweaking" without committing to a flow state.
 
 **Alternatives considered:**
-- DevPanel dropdown to swap: decouples UI from the thing being changed, less intuitive
+- Workspace config tab dropdown to swap: decouples UI from the thing being changed, less intuitive
 - URL search params: no persistence, difficult to explain to non-technical stakeholders
 - Layout swapping support: would require replacing `<LayoutFull>` itself with `<VariantSlot>`, breaking the page composition model and introducing state complexity around which layout wraps what
 
@@ -166,3 +166,13 @@ src/projects/
 **Alternatives considered:**
 - Keep the 1.5-second splash: adds friction before every review session
 - Make splash optional via config: extra branching for little payoff
+
+## 2026-04-13 — Presentation Workspace Unification
+
+**Choice:** Use one shared workspace for Notes, Flow, and Config, and remove the separate Dev panel entrypoint.
+
+**Why:** The old Dev panel duplicated presentation controls and split the user mental model across multiple overlays. A single workspace keeps the control surface consistent while still preserving read-only presentation content and variant-only edit mode.
+
+**Alternatives considered:**
+- Keep Dev panel as an advanced panel: duplicate entrypoints and stale hotkeys
+- Keep separate notes/flow panels: fragmented UX and more overlay state

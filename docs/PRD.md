@@ -2,13 +2,13 @@
 
 **Version:** 2.0  
 **Status:** Active — core framework built, richer overlay UX still evolving  
-**Last Updated:** April 11, 2026
+**Last Updated:** April 13, 2026
 
 ### Completion Notes
 
-- **Tier 0 (POC):** ✅ Complete — Vite + React + Router, locked palette, hardcoded variants, static flow, dev panel, meta rails established
+- **Tier 0 (POC):** ✅ Complete — Vite + React + Router, locked palette, hardcoded variants, static flow, workspace shell, meta rails established
 - **Tier 1 (Core System):** ✅ Complete — Auto-generated registry, 13-variant library (nav, layout, hero, card, form, table, section), PrototypeContext, flow selector, hotkey system, all rails complete
-- **Tier 2 (Presentation Layer):** ✅ Complete — Notes panel with JSON, Mermaid flow viewer, ProtoImage with Picsum, all skills tested, full documentation
+- **Tier 2 (Presentation Layer):** ✅ Complete — Shared Notes / Flow / Config workspace, Mermaid flow view, ProtoImage with Picsum, all skills tested, full documentation
 - **Tier 3 (Polish):** ✅ Mostly complete — PostHog integration, direct entry to flow list, arrow-key navigation, hosting docs, compact progress indicator
 
 **Component Library Status:** 13 built + 6 new section variants (Testimonial, Pricing, FAQ, Blog, Quote, Team) = 19-variant core library. All follow locked palette, reuse pattern, and registry convention.
@@ -47,7 +47,7 @@ Existing prototyping tools are either too high-fidelity, too slow to iterate, or
 | Registry | Auto-generated from variant `meta` exports | No manual JSON — variant files self-register |
 | Data | Static JSON in `src/projects/{activeProject}/data/` plus shared framework data in `/src/data/` | No backend, no API, fully controllable |
 | Variant switching | Runtime swapping via `VariantContext` for wired slots | Faster review loops without editing files mid-session |
-| Dev panel | Active config + session controls | Central place for hotkeys, notes, flow viewer, analytics, and edit mode |
+| Presentation workspace | Shared Notes / Flow / Config overlay | Central place for hotkeys, notes, flow, analytics, and variant edit mode |
 | Analytics | PostHog, env-var gated, added post-testing | Off by default, existing stack |
 | Diagrams | Mermaid | Flow visualisation, no extra dep |
 | Notes | Route-keyed modal backed by JSON | Lightweight today; richer notes UI can be layered on later |
@@ -179,7 +179,7 @@ export const prototype = {
 
 Edit this file to change the active project, default prototype metadata, and top-level variant defaults. Hot-reload handles the rest.
 
-The `flows` array is currently descriptive metadata for the active prototype and is shown in the dev panel. The homepage currently lists all flow JSONs found in `src/projects/*/flows/` (plus any legacy global flows still present in `src/flows/`).
+ The `flows` array is currently descriptive metadata for the active prototype and is shown in the workspace Config tab. The homepage currently lists all flow JSONs found in `src/projects/*/flows/` (plus any legacy global flows still present in `src/flows/`).
 
 ---
 
@@ -223,10 +223,9 @@ The `flows` array is currently descriptive metadata for the active prototype and
         /flows                # Flow definition JSONs
         /data                 # Dummy data JSONs, one per domain
     /panels
-      DevPanel.tsx            # Active config display, read-only
+      PresentationWorkspace.tsx # Shared notes / flow / config overlay
       HotkeyPanel.tsx
-      FlowViewer.tsx
-      NotesPanel.tsx          # Floating button + modal, page-level notes
+      FlowProgress.tsx
     /context
       PrototypeContext.tsx
     /hooks
@@ -264,11 +263,11 @@ The `flows` array is currently descriptive metadata for the active prototype and
 - 2-3 hardcoded variant components (NavA, LayoutFull, HeroA)
 - One static flow with 3 screens
 - JSON dummy data, passed as props
-- Dev panel (read-only, shows active config)
+- Presentation workspace (read-only, shows active config in the Config tab)
 - Meta rails in `.cursor/rules/` (global.mdc + registry.mdc stubs)
 - DESIGN.md stub
 
-Not in Tier 0: context system, hotkeys, overlay, flow viewer, skills, image component.
+Not in Tier 0: context system, hotkeys, overlay, flow tab, skills, image component.
 
 ### Tier 1 — Core System
 
@@ -281,7 +280,7 @@ Not in Tier 0: context system, hotkeys, overlay, flow viewer, skills, image comp
 - Flow progress indicator (step display at bottom of screen)
 - Hotkey system (`useHotkeys`)
 - Hotkey panel (`?`)
-- Dev panel updated to read from live registry
+- Workspace Config tab updated to read from live registry
 - `AGENTS.md` complete
 - `SKILL-new-screen.md` complete and tested
 - `SKILL-new-prototype.md` complete and tested
@@ -291,9 +290,9 @@ Not in Tier 0: context system, hotkeys, overlay, flow viewer, skills, image comp
 
 **Goal:** Ready to show to clients. Notes, flows, images, full internal rails.
 
-- Notes panel (modal, toggled by `N` or dev panel)
+- Notes tab in the shared workspace (toggled by `N`)
 - `src/data/notes.json` schema — route-keyed, plain text array per route
-- User flow viewer (Mermaid modal, `F` hotkey)
+- Flow tab (Mermaid view, `F` hotkey)
 - Mermaid render pattern implemented correctly
 - `<ProtoImage>` component (string seeds, grayscale)
 - `SKILL-new-flow.md` complete and tested
@@ -320,9 +319,9 @@ All hotkeys are registered in `useHotkeys` and listed in the hotkey panel (`?`).
 | Key | Action | Guard condition |
 |---|---|---|
 | `?` | Open hotkey panel | None |
-| `D` | Toggle dev panel | None |
-| `N` | Open notes modal | Routes without notes show an empty-state warning |
-| `F` | Open flow viewer | No-op if no active flow |
+| `D` | Open config tab | None |
+| `N` | Open notes tab | Routes without notes show an empty-state warning |
+| `F` | Open flow tab | No-op if no active flow |
 | `Esc` | Close any open panel/modal | None |
 | `←` / `→` | Step through active flow | Tier 3 — no-op if no active flow |
 
@@ -351,11 +350,11 @@ Flow definition schema:
 }
 ```
 
-### 9.2 Notes Panel
+### 9.2 Notes Tab
 
 Page-level annotations for client presentations. Notes are not attached to specific components or DOM elements — they describe the screen as a whole.
 
-**Trigger:** Toggled by `N` and available from the dev panel. Opens a modal overlay with the current page's notes as a simple ordered list.
+**Trigger:** Toggled by `N`. Opens the shared workspace on the Notes tab with the current page's notes as a simple ordered list.
 
 `src/data/notes.json` keyed by route:
 ```json
@@ -371,13 +370,13 @@ Page-level annotations for client presentations. Notes are not attached to speci
 }
 ```
 
-Modal renders the notes list for the current route. If no notes exist for the current route, the panel still opens and shows an explicit warning message. Closed by `Esc` or clicking outside. No persistence, no drag-and-drop. No DOM queries or position calculations required.
+The Notes tab renders the notes list for the current route. If no notes exist for the current route, the workspace still opens and shows an explicit warning message. Closed by `Esc` or clicking outside. No persistence, no drag-and-drop. No DOM queries or position calculations required.
 
-**Hotkey behavior:** `N` always opens the notes panel. Routes without notes show an empty-state warning instead of silently doing nothing.
+**Hotkey behavior:** `N` always opens the Notes tab. Routes without notes show an empty-state warning instead of silently doing nothing.
 
-### 9.3 Mermaid Flow Viewer
+### 9.3 Flow Tab
 
-Full-screen modal. Triggered by `F`. Diagram string from active flow JSON.
+Shared workspace Flow tab. Triggered by `F` or the stage button. Diagram string from active flow JSON.
 
 Correct render pattern:
 ```tsx

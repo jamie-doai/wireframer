@@ -1,0 +1,29 @@
+{
+  "id": "lesson-booking",
+  "title": "Book a Swimming Lesson",
+  "description": "Parent books a swimming lesson for their child",
+  "persona": "Emma, a parent booking lessons for her child",
+  "diagram": "graph LR\n  A[Dashboard] --> B[Browse Lessons]\n  B --> C[Select Lesson]\n  C --> D[Confirm Booking]\n  D --> E[Booking Confirmation]",
+  "steps": [
+    {
+      "label": "Dashboard",
+      "route": "/swim/dashboard"
+    },
+    {
+      "label": "Browse Lessons",
+      "route": "/swim/lessons"
+    },
+    {
+      "label": "Select Lesson",
+      "route": "/swim/lesson-detail"
+    },
+    {
+      "label": "Confirm Booking",
+      "route": "/swim/confirm"
+    },
+    {
+      "label": "Booking Confirmation",
+      "route": "/swim/confirmation"
+    }
+  ]
+}

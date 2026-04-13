@@ -86,20 +86,19 @@ These exist to validate the registry pattern and lo-fi aesthetic. Not a full lib
 - [x] Confirm navigation between pages via `<Link>` works
 - [x] Create `src/data/example.json` with dummy data, pass to page as import
 
-### T0.9 — Dev Panel
+### T0.9 — Presentation Workspace Shell
 
-- [x] Create `src/panels/DevPanel.tsx`
-- [x] Fixed bottom-right, collapsed by default, expands on click
-- [x] Reads `prototype.ts` and displays active config as labelled pills
-- [x] Serves as a lightweight control surface without dominating the presentation
-- [x] Confirm it renders without interfering with page content
+- [x] Create a shared Notes / Flow / Config workspace
+- [x] Wire hotkeys for `N`, `F`, and `D`
+- [x] Keep edit mode variant-only and read-only for presentation content
+- [x] Replace the standalone Dev panel entrypoint
 
 ### T0 Checkpoint
 
 - [x] Dev server runs clean with no console errors
 - [x] Three pages are navigable via links
 - [x] All three starter variants render correctly in wireframe palette
-- [x] Dev panel shows correct active config
+- [x] Workspace config tab shows correct active config
 - [x] No hardcoded data in any component file
 - [x] Meta rails files exist and are syntactically correct
 
@@ -244,7 +243,7 @@ Add all base variants and atoms. Full inventory in `docs/COMPONENTS.md`. Each va
 
 ### T1.8 — Dev Panel Update
 
-- [x] Update `DevPanel.tsx` to read from live auto-generated registry
+- [x] Update the workspace config tab to read from the live auto-generated registry
 - [x] Show all active variants (one pill per category)
 - [x] Exposes active config and session controls without becoming the primary editing surface
 
@@ -343,8 +342,9 @@ Add all base variants and atoms. Full inventory in `docs/COMPONENTS.md`. Each va
 
 ### T2 Checkpoint
 
-- [x] Notes panel opens from hotkey/dev panel and shows either route notes or an empty-state warning
-- [x] Flow viewer renders Mermaid diagram without errors on open, close, and reopen
+- [x] Notes workspace opens from hotkey and shows either route notes or an empty-state warning
+- [x] Flow workspace renders Mermaid diagram without errors on open, close, and reopen
+- [x] Config tab shows prototype metadata, active variants, export changes, and analytics
 - [x] ProtoImage renders grayscale consistently across variants
 - [x] All four skills tested end-to-end on a dummy prototype
 - [x] All docs files complete
@@ -362,7 +362,7 @@ Add all base variants and atoms. Full inventory in `docs/COMPONENTS.md`. Each va
 - [x] Create `src/hooks/usePageTracking.ts` — fires page view on route change, no-op if disabled
 - [x] Mount `usePageTracking` in `App.tsx`
 - [x] Add PostHog project key to `.env.example`
-- [x] Add PostHog toggle to dev panel (enable/disable within session)
+- [x] Add PostHog toggle to workspace config tab (enable/disable within session)
 - [x] Verify zero PostHog calls when `VITE_ANALYTICS_ENABLED=false`
 
 ### T3.2 — Homepage Entry
@@ -391,7 +391,7 @@ Complete this before using ProtoKit with a real client. Run it against a fresh c
 - [ ] Verify all routes are accessible via `<Link>` (no dead links)
 - [ ] Verify flow progress indicator tracks correctly across navigation
 - [ ] Verify notes overlay renders and toggles on `N`
-- [ ] Verify flow viewer renders Mermaid and closes on `Esc`
+- [ ] Verify flow tab renders Mermaid and closes on `Esc`
 - [ ] Verify hotkey panel lists all hotkeys correctly
 - [ ] Verify ProtoImage renders grayscale in all card variants
 - [ ] Verify no hardcoded data in any component file (grep check)
@@ -430,11 +430,10 @@ Complete this before using ProtoKit with a real client. Run it against a fresh c
 
 ### Presentation Workspace
 
-- **Notes Workspace** — richer notes UI with route overview, draft/edit states, and structured note groups instead of a single plain modal list
-- **Flow Workspace** — richer flow UI with editable step lists, diagram/detail split view, and clearer presenter controls
+- ✅ Implemented — shared Notes / Flow / Config workspace replaces the old standalone Dev panel and separate presentation overlays
 - **Per-slot Section Variant Swapping** — upgrade runtime swapping from category-wide state to slot-aware state so individual sections can be swapped independently
 
-**Why:** These are the next UX layers for presenting and iterating inside ProtoKit without overloading the current minimal modal-based overlays.
+**Why:** The shared workspace keeps presentation controls in one place. The remaining backlog is the per-slot edit model that would let individual sections swap independently.
 
 ### Platform Integration (MCP)
 

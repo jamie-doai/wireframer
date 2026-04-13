@@ -65,9 +65,9 @@ ProtoKit is intentionally minimal: wireframe-grade placeholder fidelity. This is
 | Key | Action |
 |---|---|
 | `?` | Toggle hotkey reference panel |
-| `N` | Toggle notes for current route (if any exist) |
-| `F` | Toggle flow diagram (if a flow is active) |
-| `D` | Toggle dev panel (internal config view) |
+| `N` | Open notes tab in the workspace |
+| `F` | Open flow tab in the workspace |
+| `D` | Open config tab in the workspace |
 | `Esc` | Close all open panels |
 
 Hotkeys are disabled when focus is on an `<input>`, `<textarea>`, or `<select>`.

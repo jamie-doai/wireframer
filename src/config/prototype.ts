@@ -1,10 +1,10 @@
 export const prototype = {
-  activeProject: 'task-management',
-  name: 'Task Management App',
+  activeProject: 'swimming-lessons',
+  name: 'Swimming Lesson Booking',
   nav: 'NavB',
   layout: 'LayoutDashboard',
   sidebar: 'SidebarA',
-  data: 'task-management',
+  data: 'swimming-lessons',
   analytics: false,
-  flows: ['task-management-flow'],
+  flows: ['lesson-booking'],
 } as const

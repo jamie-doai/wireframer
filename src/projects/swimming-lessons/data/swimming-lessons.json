@@ -1,0 +1,102 @@
+{
+  "parent": {
+    "id": "parent-001",
+    "name": "Emma Johnson",
+    "email": "emma@email.com",
+    "phone": "+1 (555) 123-4567"
+  },
+  "children": [
+    {
+      "id": "child-001",
+      "name": "Lucas Johnson",
+      "age": 6,
+      "level": "beginner",
+      "avatar": "LJ"
+    },
+    {
+      "id": "child-002",
+      "name": "Sophie Johnson",
+      "age": 9,
+      "level": "intermediate",
+      "avatar": "SJ"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "lesson-001",
+      "title": "Beginner Fundamentals",
+      "level": "beginner",
+      "instructor": "Michael Chen",
+      "date": "2026-04-15",
+      "time": "09:00 AM",
+      "duration": "30 min",
+      "pool": "Main Pool",
+      "capacity": 4,
+      "enrolled": 2,
+      "price": "$25"
+    },
+    {
+      "id": "lesson-002",
+      "title": "Beginner Fundamentals",
+      "level": "beginner",
+      "instructor": "Sarah Martinez",
+      "date": "2026-04-15",
+      "time": "10:00 AM",
+      "duration": "30 min",
+      "pool": "Main Pool",
+      "capacity": 4,
+      "enrolled": 1,
+      "price": "$25"
+    },
+    {
+      "id": "lesson-003",
+      "title": "Intermediate Strokes",
+      "level": "intermediate",
+      "instructor": "James Wilson",
+      "date": "2026-04-16",
+      "time": "03:00 PM",
+      "duration": "45 min",
+      "pool": "Teaching Pool",
+      "capacity": 6,
+      "enrolled": 3,
+      "price": "$35"
+    },
+    {
+      "id": "lesson-004",
+      "title": "Intermediate Strokes",
+      "level": "intermediate",
+      "instructor": "Lisa Anderson",
+      "date": "2026-04-17",
+      "time": "04:00 PM",
+      "duration": "45 min",
+      "pool": "Teaching Pool",
+      "capacity": 6,
+      "enrolled": 5,
+      "price": "$35"
+    },
+    {
+      "id": "lesson-005",
+      "title": "Water Safety Basics",
+      "level": "beginner",
+      "instructor": "Michael Chen",
+      "date": "2026-04-18",
+      "time": "09:30 AM",
+      "duration": "30 min",
+      "pool": "Main Pool",
+      "capacity": 4,
+      "enrolled": 0,
+      "price": "$25"
+    }
+  ],
+  "bookings": [
+    {
+      "id": "booking-001",
+      "childId": "child-001",
+      "lessonId": "lesson-001",
+      "parentId": "parent-001",
+      "status": "confirmed",
+      "bookingDate": "2026-04-10",
+      "reference": "SWL-2026-001"
+    }
+  ]
+}
