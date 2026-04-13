@@ -575,3 +575,15 @@ Hard constraints: all data is JSON, all components are Tailwind-only, no compone
 | Per-project component variants | ✅ Resolved — `src/components/projects/{slug}/` auto-registers alongside globals |
 | Full project subfolder structure (flows/data/pages per project) | Open — implement when second concurrent client project is added |
 | Mobile-first planning default | ✅ Resolved — Phase 1 of SKILL-new-prototype confirms mobile vs desktop; mobile is the default |
+
+## 14. Next Action Items
+
+- [ ] Runtime variant swapping (edit mode)
+- [ ] Mobile-first planning
+- [ ] Expanded variant library (35 variants)
+- [ ] Per-project component registry
+- [ ] OutOfScope wrapper
+- [ ] SKILL-new-prototype rewrite
+- [ ] Hosting for client review
+- [ ] Additional form control variants
+- [ ] Full project subfolder structure (flows/data/pages per project)
