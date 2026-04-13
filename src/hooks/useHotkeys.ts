@@ -4,7 +4,7 @@ type HotkeyHandlers = {
   toggleHotkeyPanel: () => void
   toggleNotesPanel: () => void
   toggleFlowViewer: () => void
-  toggleDevPanel: () => void
+  toggleConfigPanel: () => void
   closeAllPanels: () => void
   nextStep?: () => void
   prevStep?: () => void
@@ -27,7 +27,7 @@ export function useHotkeys(handlers: Partial<HotkeyHandlers>) {
         handlers.toggleFlowViewer?.()
       } else if (e.key.toLowerCase() === 'd') {
         e.preventDefault()
-        handlers.toggleDevPanel?.()
+        handlers.toggleConfigPanel?.()
       } else if (e.key === 'ArrowRight') {
         e.preventDefault()
         handlers.nextStep?.()

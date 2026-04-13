@@ -7,9 +7,9 @@ type HotkeyPanelProps = {
 
 const hotkeys = [
   { key: '?', action: 'Toggle this panel' },
-  { key: 'N', action: 'Open notes panel for this screen' },
-  { key: 'F', action: 'Toggle flow viewer' },
-  { key: 'D', action: 'Toggle dev panel' },
+  { key: 'N', action: 'Open workspace on Notes' },
+  { key: 'F', action: 'Open workspace on Flow' },
+  { key: 'D', action: 'Open workspace on Config' },
   { key: '← →', action: 'Navigate flow steps' },
   { key: 'Esc', action: 'Close all panels' },
 ]

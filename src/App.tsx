@@ -1,9 +1,7 @@
 import { useState } from 'react'
 import { Outlet, useNavigate } from 'react-router-dom'
 import { HotkeyPanel } from './panels/HotkeyPanel'
-import { NotesPanel } from './panels/NotesPanel'
-import { FlowViewer } from './panels/FlowViewer'
-import { DevPanel } from './panels/DevPanel'
+import { PresentationWorkspace, type PresentationWorkspaceTab } from './panels/PresentationWorkspace'
 import { FlowProgress } from './components/FlowProgress'
 import { useHotkeys } from './hooks/useHotkeys'
 import { usePageTracking } from './hooks/usePageTracking'
@@ -11,9 +9,8 @@ import { usePrototype } from './context/PrototypeContext'
 
 export function App() {
   const [hotkeyPanelOpen, setHotkeyPanelOpen] = useState(false)
-  const [notesPanelOpen, setNotesPanelOpen] = useState(false)
-  const [flowViewerOpen, setFlowViewerOpen] = useState(false)
-  const [devPanelOpen, setDevPanelOpen] = useState(false)
+  const [workspaceOpen, setWorkspaceOpen] = useState(false)
+  const [workspaceTab, setWorkspaceTab] = useState<PresentationWorkspaceTab>('notes')
   const { activeFlow, activeStepIndex, goToStep } = usePrototype()
   const navigate = useNavigate()
 
@@ -35,22 +32,26 @@ export function App() {
     }
   }
 
-  const toggleDevPanel = () => {
-    setDevPanelOpen((prev) => !prev)
+  const toggleWorkspace = (tab: PresentationWorkspaceTab) => {
+    if (workspaceOpen && workspaceTab === tab) {
+      setWorkspaceOpen(false)
+      return
+    }
+
+    setWorkspaceTab(tab)
+    setWorkspaceOpen(true)
   }
 
   const closeAllPanels = () => {
     setHotkeyPanelOpen(false)
-    setNotesPanelOpen(false)
-    setFlowViewerOpen(false)
-    setDevPanelOpen(false)
+    setWorkspaceOpen(false)
   }
 
   useHotkeys({
     toggleHotkeyPanel: () => setHotkeyPanelOpen((prev) => !prev),
-    toggleNotesPanel: () => setNotesPanelOpen((prev) => !prev),
-    toggleFlowViewer: () => setFlowViewerOpen((prev) => !prev),
-    toggleDevPanel,
+    toggleNotesPanel: () => toggleWorkspace('notes'),
+    toggleFlowViewer: () => toggleWorkspace('flow'),
+    toggleConfigPanel: () => toggleWorkspace('config'),
     closeAllPanels,
     nextStep: handleNextStep,
     prevStep: handlePrevStep,
@@ -59,17 +60,19 @@ export function App() {
   return (
     <>
       <Outlet />
-      <FlowProgress onOpenFlowViewer={() => setFlowViewerOpen(true)} />
+      <FlowProgress onOpenFlowViewer={() => toggleWorkspace('flow')} />
       <HotkeyPanel open={hotkeyPanelOpen} onClose={() => setHotkeyPanelOpen(false)} />
-      <NotesPanel open={notesPanelOpen} onClose={() => setNotesPanelOpen(false)} />
-      <FlowViewer open={flowViewerOpen} onClose={() => setFlowViewerOpen(false)} />
-       <DevPanel
-         open={devPanelOpen}
-         onToggleHotkeys={() => setHotkeyPanelOpen((prev) => !prev)}
-         onToggleNotes={() => setNotesPanelOpen((prev) => !prev)}
-         onToggleFlowViewer={() => setFlowViewerOpen((prev) => !prev)}
-         onToggleDevPanel={toggleDevPanel}
-       />
+      {workspaceOpen && (
+        <PresentationWorkspace
+          open={workspaceOpen}
+          activeTab={workspaceTab}
+          onClose={() => setWorkspaceOpen(false)}
+          onTabChange={(tab) => {
+            setWorkspaceTab(tab)
+            setWorkspaceOpen(true)
+          }}
+        />
+      )}
     </>
   )
 }
