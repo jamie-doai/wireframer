@@ -1,0 +1,11 @@
+{
+  "id": "assessor-sign-off",
+  "title": "Assessor Sign-off",
+  "description": "Senior assessor workflow: review completed assessments and approve or request changes",
+  "persona": "Emma, a senior swim instructor who assesses teachers",
+  "diagram": "graph LR\n A[Dashboard] --> B[Assessor Review]",
+  "steps": [
+    { "label": "Dashboard", "route": "/hbs/dashboard" },
+    { "label": "Assessor Review", "route": "/hbs/assessor-review" }
+  ]
+}

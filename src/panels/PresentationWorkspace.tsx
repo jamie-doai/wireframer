@@ -152,6 +152,10 @@ export function PresentationWorkspace({
             if (!nextItem) return
 
             setSelectedRoute(nextItem.route)
+            navigate(nextItem.route)
+            if (nextItem.stepIndex !== null) {
+              goToStep(nextItem.stepIndex)
+            }
           })
         })
       } catch (error) {
@@ -262,6 +266,10 @@ export function PresentationWorkspace({
                     key={item.route}
                     onClick={() => {
                       setSelectedRoute(item.route)
+                      navigate(item.route)
+                      if (item.stepIndex !== null) {
+                        goToStep(item.stepIndex)
+                      }
                     }}
                     className={`flex w-full items-center justify-between border-t border-gray-400 px-4 py-3 text-left text-sm ${
                       isSelected ? 'bg-gray-200' : 'bg-white hover:bg-gray-100'

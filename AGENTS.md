@@ -144,6 +144,7 @@ When adding a screen, confirm each item before writing code:
 - [ ] Data source identified (existing JSON or new fields documented)
 - [ ] Screen assigned to a flow, OR a `docs/WARNINGS.md` entry added
 - [ ] `docs/DECISIONS.md` updated if any non-default choice was made
+- [ ] Navigation links added to next logical screen(s) where contextually appropriate
 
 ---
 

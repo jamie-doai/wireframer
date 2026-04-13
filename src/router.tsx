@@ -21,6 +21,11 @@ import BrowseLessonsPage from './projects/swimming-lessons/pages/BrowseLessonsPa
 import LessonDetailPage from './projects/swimming-lessons/pages/LessonDetailPage'
 import ConfirmBookingPage from './projects/swimming-lessons/pages/ConfirmBookingPage'
 import BookingConfirmationPage from './projects/swimming-lessons/pages/BookingConfirmationPage'
+import HBSDashboardPage from './projects/hilton-brown-swimming/pages/DashboardPage'
+import VideoPrepPage from './projects/hilton-brown-swimming/pages/VideoPrepPage'
+import AssessmentSessionPage from './projects/hilton-brown-swimming/pages/AssessmentSessionPage'
+import AssessmentReportPage from './projects/hilton-brown-swimming/pages/AssessmentReportPage'
+import AssessorReviewPage from './projects/hilton-brown-swimming/pages/AssessorReviewPage'
 
 export const router = createBrowserRouter([
   {
@@ -109,6 +114,26 @@ export const router = createBrowserRouter([
       {
         path: '/swim/confirmation',
         element: <BookingConfirmationPage />,
+      },
+      {
+        path: '/hbs/dashboard',
+        element: <HBSDashboardPage />,
+      },
+      {
+        path: '/hbs/video-prep',
+        element: <VideoPrepPage />,
+      },
+      {
+        path: '/hbs/assessment-session',
+        element: <AssessmentSessionPage />,
+      },
+      {
+        path: '/hbs/assessment-report',
+        element: <AssessmentReportPage />,
+      },
+      {
+        path: '/hbs/assessor-review',
+        element: <AssessorReviewPage />,
       },
     ],
   },

@@ -1,0 +1,13 @@
+{
+  "id": "teacher-assessment-review",
+  "title": "Teacher Assessment Review",
+  "description": "Manager workflow: upload video, review AI analysis, conduct assessment session with teacher, and finalize report",
+  "persona": "Emma, a senior swim instructor who assesses teachers",
+  "diagram": "graph LR\n A[Dashboard] --> B[Video Prep]\n B --> C[Assessment Session]\n C --> D[Assessment Report]",
+  "steps": [
+    { "label": "Dashboard", "route": "/hbs/dashboard" },
+    { "label": "Video Prep", "route": "/hbs/video-prep" },
+    { "label": "Assessment Session", "route": "/hbs/assessment-session" },
+    { "label": "Assessment Report", "route": "/hbs/assessment-report" }
+  ]
+}

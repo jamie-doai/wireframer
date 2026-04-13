@@ -1,10 +1,10 @@
 export const prototype = {
-  activeProject: 'swimming-lessons',
-  name: 'Swimming Lesson Booking',
-  nav: 'NavB',
-  layout: 'LayoutDashboard',
-  sidebar: 'SidebarA',
-  data: 'swimming-lessons',
+  activeProject: 'hilton-brown-swimming',
+  name: 'Hilton Brown Swimming - Teacher Assessment',
+  nav: 'NavA',
+  layout: 'LayoutFull',
+  sidebar: '',
+  data: 'hilton-brown-swimming',
   analytics: false,
-  flows: ['lesson-booking'],
+  flows: ['teacher-assessment-review', 'assessor-sign-off'],
 } as const

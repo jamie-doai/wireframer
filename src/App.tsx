@@ -1,8 +1,7 @@
 import { useState } from 'react'
-import { Outlet, useNavigate } from 'react-router-dom'
+import { Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { HotkeyPanel } from './panels/HotkeyPanel'
 import { PresentationWorkspace, type PresentationWorkspaceTab } from './panels/PresentationWorkspace'
-import { FlowProgress } from './components/FlowProgress'
 import { useHotkeys } from './hooks/useHotkeys'
 import { usePageTracking } from './hooks/usePageTracking'
 import { usePrototype } from './context/PrototypeContext'
@@ -11,7 +10,7 @@ export function App() {
   const [hotkeyPanelOpen, setHotkeyPanelOpen] = useState(false)
   const [workspaceOpen, setWorkspaceOpen] = useState(false)
   const [workspaceTab, setWorkspaceTab] = useState<PresentationWorkspaceTab>('notes')
-  const { activeFlow, activeStepIndex, goToStep } = usePrototype()
+  const { activeFlow, activeFlowId, activeStepIndex, activeSteps, goToStep } = usePrototype()
   const navigate = useNavigate()
 
   usePageTracking()
@@ -57,10 +56,22 @@ export function App() {
     prevStep: handlePrevStep,
   })
 
+  const location = useLocation()
+  const isFlowProgressHidden = !activeFlowId || location.pathname === '/'
+
   return (
     <>
       <Outlet />
-      <FlowProgress onOpenFlowViewer={() => toggleWorkspace('flow')} />
+      {!isFlowProgressHidden && (
+        <div className="fixed bottom-4 right-4 z-[60]">
+          <button
+            onClick={() => toggleWorkspace('flow')}
+            className="border border-gray-400 bg-white px-4 py-2 text-xs text-gray-800 hover:bg-gray-100"
+          >
+            {workspaceOpen ? 'Close' : `Stage ${activeStepIndex + 1}/${activeSteps.length}`}
+          </button>
+        </div>
+      )}
       <HotkeyPanel open={hotkeyPanelOpen} onClose={() => setHotkeyPanelOpen(false)} />
       {workspaceOpen && (
         <PresentationWorkspace

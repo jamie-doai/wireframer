@@ -22,7 +22,7 @@ export function TableA<T extends Record<string, any>>({ columns, rows }: TableAP
           <tr key={idx} className={idx % 2 === 0 ? 'bg-white' : 'bg-gray-100'}>
             {columns.map((col) => (
               <td key={String(col.key)} className="border border-gray-400 px-4 py-2 text-sm text-gray-800">
-                {String(row[col.key])}
+                {row[col.key]}
               </td>
             ))}
           </tr>

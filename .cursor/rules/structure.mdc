@@ -113,6 +113,7 @@ When a new variant is created with a `meta` export, it automatically appears in 
 
 ```ts
 {
+  navigation?: NavigationObject,  // Optional navigation structure
   [entityType: string]: Array<{
     [field: string]: any
   }>
@@ -124,3 +125,133 @@ When a new variant is created with a `meta` export, it automatically appears in 
 - No hardcoded data in component files — all props come from data JSON
 - Safe to restructure or add fields anytime (components receive data as props)
 - Use plural keys for arrays (e.g., `users`, `products`, not `user`, `product`)
+
+### Navigation Object Schema
+
+Optional object in project data JSON that defines the navigation structure for the prototype.
+
+**Type definition:**
+
+```ts
+type NavigationObject = {
+  logo: string                      // App/company name displayed in nav
+  username?: string                 // Current user name (optional, for authenticated apps)
+  primary: NavLink[]                // Main navigation items (always visible)
+  secondary?: {                     // Grouped sub-navigation (optional)
+    [groupKey: string]: NavLink[]
+  }
+  contextual?: {                    // Per-route contextual links (optional)
+    [route: string]: NavLink[]
+  }
+}
+
+type NavLink = {
+  label: string                     // Display text for the link
+  href: string                      // Route path (must match routes in src/router.tsx)
+  icon?: string                     // Icon (optional, required for NavE bottom tab bar)
+}
+```
+
+**Example:**
+
+```json
+{
+  "navigation": {
+    "logo": "TaskFlow",
+    "username": "Sarah Chen",
+    "primary": [
+      { "label": "Dashboard", "href": "/tm/dashboard" },
+      { "label": "Tasks", "href": "/tm/tasks" },
+      { "label": "Projects", "href": "/tm/projects" },
+      { "label": "Settings", "href": "/tm/settings" }
+    ],
+    "secondary": {
+      "tasks": [
+        { "label": "My Tasks", "href": "/tm/tasks?filter=mine" },
+        { "label": "Team Tasks", "href": "/tm/tasks?filter=team" },
+        { "label": "All Tasks", "href": "/tm/tasks" }
+      ]
+    },
+    "contextual": {
+      "/tm/tasks": [
+        { "label": "Create Task", "href": "/tm/task/new" }
+      ],
+      "/tm/task-detail": [
+        { "label": "Edit", "href": "/tm/task-detail?mode=edit" }
+      ]
+    }
+  },
+  "tasks": [...],
+  "projects": [...]
+}
+```
+
+**Validation Rules:**
+
+- **Primary navigation:**
+  - Required if navigation object is present
+  - Recommended 3-5 items for clarity and usability
+  - First item should be Dashboard/Home (if applicable)
+  - Order by user priority (most frequently used first)
+  - Use clear, concise labels (1-2 words preferred)
+
+- **Secondary navigation:**
+  - Optional, use when related pages exceed 2 items
+  - Group key should describe the grouping (e.g., "tasks", "admin", "reports")
+  - Max 2 levels deep (no nesting within secondary)
+
+- **Contextual navigation:**
+  - Optional, only use for clear flow progressions
+  - Route keys must exactly match routes in `src/router.tsx` (including prefix)
+  - Label with action verbs ("Start Assessment", "View Report", "Continue")
+  - Avoid if primary nav already provides easy access
+
+- **All href values:**
+  - Must match routes defined in `src/router.tsx`
+  - Include route prefix (e.g., `/tm/`, `/hbs/`, `/swim/`)
+  - Can include query parameters (e.g., `?filter=mine`)
+
+- **Icon field:**
+  - Optional for most nav components
+  - Required for NavE (bottom tab bar)
+  - Use simple emoji or Unicode symbols (e.g., "📊", "✓", "⚙")
+
+**Nav Variant Compatibility:**
+
+| Nav Component | Supports Primary | Supports Secondary | Supports Username | Notes |
+|---------------|------------------|-------------------|-------------------|-------|
+| NavA | ✓ | ✗ | ✗ | Top bar, links right |
+| NavB | ✓ | ✗ | ✓ | Top bar, links centered, avatar right |
+| NavC | ✓ | ✗ | ✗ | Top bar variant |
+| NavD | ✓ | ✗ | ✓ | Hamburger drawer, mobile-first |
+| NavE | ✓ (3-5 items) | ✗ | ✗ | Bottom tab bar, requires icons |
+
+**Usage in Page Components:**
+
+Always import navigation from data JSON instead of hardcoding:
+
+```tsx
+import data from '../data/project-name.json'
+
+const navProps = {
+  logo: data.navigation.logo,
+  username: data.navigation.username,
+  links: data.navigation.primary,
+}
+```
+
+For contextual navigation within page content:
+
+```tsx
+const contextualNav = data.navigation.contextual?.['/prefix/route'] || []
+
+{contextualNav.length > 0 && (
+  <div className="mt-6 flex gap-3">
+    {contextualNav.map((link) => (
+      <Link key={link.href} to={link.href} className="...">
+        {link.label}
+      </Link>
+    ))}
+  </div>
+)}
+```

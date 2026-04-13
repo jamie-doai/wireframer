@@ -1,0 +1,469 @@
+{
+  "sites": [
+    {
+      "id": "site-1",
+      "name": "Hilton Brown Aquatic Centre",
+      "address": "123 Main St, Brisbane",
+      "manager_name": "Sarah Thompson"
+    },
+    {
+      "id": "site-2",
+      "name": "Northside Swim School",
+      "address": "45 Park Ave, Chermside",
+      "manager_name": "David Chen"
+    },
+    {
+      "id": "site-3",
+      "name": "Bayside Swimming Academy",
+      "address": "78 Ocean Rd, Wynnum",
+      "manager_name": "Emma Wilson"
+    },
+    {
+      "id": "site-4",
+      "name": "Westside Aquatics",
+      "address": "12 River Dr, Indooroopilly",
+      "manager_name": "Michael Roberts"
+    },
+    {
+      "id": "site-5",
+      "name": "Southbank Swim Centre",
+      "address": "56 Beach St, Southbank",
+      "manager_name": "Lisa Zhang"
+    }
+  ],
+  "swim_groups": [
+    {
+      "id": "group-1",
+      "name": "Tadpoles",
+      "level": "Beginner",
+      "age_range": "3-5 years",
+      "description": "Introduction to water confidence and basic skills"
+    },
+    {
+      "id": "group-2",
+      "name": "Dolphins",
+      "level": "Intermediate",
+      "age_range": "6-8 years",
+      "description": "Freestyle and backstroke development"
+    },
+    {
+      "id": "group-3",
+      "name": "Sharks",
+      "level": "Advanced",
+      "age_range": "9-12 years",
+      "description": "All four strokes and endurance training"
+    },
+    {
+      "id": "group-4",
+      "name": "Adult Beginners",
+      "level": "Beginner",
+      "age_range": "18+ years",
+      "description": "Adult water confidence and stroke basics"
+    }
+  ],
+  "teachers": [
+    {
+      "id": "teacher-1",
+      "name": "Jake Morrison",
+      "site_id": "site-1",
+      "role": "Senior Instructor",
+      "avatar": "https://i.pravatar.cc/150?img=12",
+      "hire_date": "2022-03-15"
+    },
+    {
+      "id": "teacher-2",
+      "name": "Olivia Chen",
+      "site_id": "site-2",
+      "role": "Instructor",
+      "avatar": "https://i.pravatar.cc/150?img=45",
+      "hire_date": "2023-07-22"
+    },
+    {
+      "id": "teacher-3",
+      "name": "Marcus Williams",
+      "site_id": "site-1",
+      "role": "Instructor",
+      "avatar": "https://i.pravatar.cc/150?img=33",
+      "hire_date": "2021-11-08"
+    },
+    {
+      "id": "teacher-4",
+      "name": "Sophia Lee",
+      "site_id": "site-3",
+      "role": "Lead Instructor",
+      "avatar": "https://i.pravatar.cc/150?img=27",
+      "hire_date": "2020-05-12"
+    },
+    {
+      "id": "teacher-5",
+      "name": "Ben Taylor",
+      "site_id": "site-4",
+      "role": "Instructor",
+      "avatar": "https://i.pravatar.cc/150?img=51",
+      "hire_date": "2024-01-10"
+    }
+  ],
+  "videos": [
+    {
+      "id": "video-1",
+      "teacher_id": "teacher-1",
+      "upload_date": "2026-04-10",
+      "duration": 3420,
+      "status": "ready",
+      "thumbnail_url": "https://placehold.co/640x360/e5e7eb/6b7280?text=Jake+Morrison+Lesson",
+      "video_url": "https://example.com/videos/video-1.mp4",
+      "level_taught": "Intermediate",
+      "site_id": "site-1",
+      "lesson_date": "2026-04-08",
+      "swim_group_id": "group-2"
+    },
+    {
+      "id": "video-2",
+      "teacher_id": "teacher-2",
+      "upload_date": "2026-04-11",
+      "duration": 3600,
+      "status": "processing",
+      "thumbnail_url": "https://placehold.co/640x360/e5e7eb/6b7280?text=Processing...",
+      "video_url": "https://example.com/videos/video-2.mp4",
+      "level_taught": "Beginner",
+      "site_id": "site-2",
+      "lesson_date": "2026-04-09",
+      "swim_group_id": "group-1"
+    },
+    {
+      "id": "video-3",
+      "teacher_id": "teacher-3",
+      "upload_date": "2026-04-05",
+      "duration": 3300,
+      "status": "completed",
+      "thumbnail_url": "https://placehold.co/640x360/e5e7eb/6b7280?text=Marcus+Williams+Lesson",
+      "video_url": "https://example.com/videos/video-3.mp4",
+      "level_taught": "Advanced",
+      "site_id": "site-1",
+      "lesson_date": "2026-04-03",
+      "swim_group_id": "group-3"
+    },
+    {
+      "id": "video-4",
+      "teacher_id": "teacher-4",
+      "upload_date": "2026-04-12",
+      "duration": 2700,
+      "status": "ready",
+      "thumbnail_url": "https://placehold.co/640x360/e5e7eb/6b7280?text=Sophia+Lee+Lesson",
+      "video_url": "https://example.com/videos/video-4.mp4",
+      "level_taught": "Beginner",
+      "site_id": "site-3",
+      "lesson_date": "2026-04-11",
+      "swim_group_id": "group-4"
+    },
+    {
+      "id": "video-5",
+      "teacher_id": "teacher-5",
+      "upload_date": "2026-04-13",
+      "duration": 3480,
+      "status": "ready",
+      "thumbnail_url": "https://placehold.co/640x360/e5e7eb/6b7280?text=Ben+Taylor+Lesson",
+      "video_url": "https://example.com/videos/video-5.mp4",
+      "level_taught": "Intermediate",
+      "site_id": "site-4",
+      "lesson_date": "2026-04-12",
+      "swim_group_id": "group-2"
+    }
+  ],
+  "assessments": [
+    {
+      "id": "assessment-1",
+      "video_id": "video-3",
+      "assessor_name": "Emma Wilson",
+      "teacher_id": "teacher-3",
+      "date": "2026-04-06",
+      "status": "pending_review",
+      "strengths": [
+        "Excellent use of clear, concise instructions throughout the lesson",
+        "Strong individual attention with consistent 1-on-1 corrections for each student"
+      ],
+      "improvements": [
+        "Could increase active swimming time by reducing transition periods between drills",
+        "Safety positioning could be improved during backstroke exercises"
+      ],
+      "final_notes": "Marcus demonstrated strong teaching fundamentals. The students were engaged and responsive. Main focus for next assessment: work on maximizing active swim time and positioning during backstroke drills."
+    },
+    {
+      "id": "assessment-2",
+      "video_id": "video-1",
+      "assessor_name": "Sarah Thompson",
+      "teacher_id": "teacher-1",
+      "date": "2026-04-11",
+      "status": "draft",
+      "strengths": [],
+      "improvements": [],
+      "final_notes": ""
+    }
+  ],
+  "notes": [
+    {
+      "id": "note-1",
+      "assessment_id": "assessment-1",
+      "timestamp": 145,
+      "type": "text",
+      "content": "Great demonstration of proper breathing technique",
+      "category": "strength"
+    },
+    {
+      "id": "note-2",
+      "assessment_id": "assessment-1",
+      "timestamp": 432,
+      "type": "text",
+      "content": "Transition time too long - students waiting at wall",
+      "category": "improvement"
+    },
+    {
+      "id": "note-3",
+      "assessment_id": "assessment-1",
+      "timestamp": 856,
+      "type": "text",
+      "content": "Excellent individual feedback to student on left",
+      "category": "strength"
+    },
+    {
+      "id": "note-4",
+      "assessment_id": "assessment-1",
+      "timestamp": 1240,
+      "type": "audio",
+      "content": "audio-note-1240.mp3",
+      "category": "neutral"
+    },
+    {
+      "id": "note-5",
+      "assessment_id": "assessment-1",
+      "timestamp": 1876,
+      "type": "text",
+      "content": "Positioning during backstroke - could move closer to center of pool",
+      "category": "improvement"
+    }
+  ],
+  "lesson_plans": [
+    {
+      "id": "plan-1",
+      "video_id": "video-1",
+      "activities": [
+        {
+          "name": "Warm-up & Water Entry",
+          "start_time": 0,
+          "end_time": 180,
+          "description": "Students enter pool, initial water confidence exercises"
+        },
+        {
+          "name": "Freestyle Breathing Drills",
+          "start_time": 180,
+          "end_time": 720,
+          "description": "Side breathing practice, 3-stroke pattern introduction"
+        },
+        {
+          "name": "Backstroke Technique",
+          "start_time": 720,
+          "end_time": 1380,
+          "description": "Arm rotation focus, head position correction"
+        },
+        {
+          "name": "Endurance Laps",
+          "start_time": 1380,
+          "end_time": 2100,
+          "description": "4 x 25m freestyle with rest intervals"
+        },
+        {
+          "name": "Games & Cool Down",
+          "start_time": 2100,
+          "end_time": 2700,
+          "description": "Relay race, stretching, exit pool"
+        }
+      ]
+    },
+    {
+      "id": "plan-2",
+      "video_id": "video-3",
+      "activities": [
+        {
+          "name": "Warm-up & Dynamic Stretching",
+          "start_time": 0,
+          "end_time": 240,
+          "description": "Pool entry, arm circles, leg kicks at wall"
+        },
+        {
+          "name": "Butterfly Stroke Introduction",
+          "start_time": 240,
+          "end_time": 900,
+          "description": "Dolphin kick practice, arm movement breakdown"
+        },
+        {
+          "name": "Individual Technique Corrections",
+          "start_time": 900,
+          "end_time": 1620,
+          "description": "One-on-one feedback for each student on butterfly form"
+        },
+        {
+          "name": "Mixed Stroke Drills",
+          "start_time": 1620,
+          "end_time": 2520,
+          "description": "IM practice (all four strokes)"
+        },
+        {
+          "name": "Cool Down & Exit",
+          "start_time": 2520,
+          "end_time": 3000,
+          "description": "Easy freestyle swim, stretching, pool exit"
+        }
+      ]
+    },
+    {
+      "id": "plan-3",
+      "video_id": "video-4",
+      "activities": [
+        {
+          "name": "Water Confidence Building",
+          "start_time": 0,
+          "end_time": 360,
+          "description": "Face submersion, breath control exercises"
+        },
+        {
+          "name": "Floating & Gliding",
+          "start_time": 360,
+          "end_time": 900,
+          "description": "Front and back float practice, push and glide from wall"
+        },
+        {
+          "name": "Kick Practice",
+          "start_time": 900,
+          "end_time": 1560,
+          "description": "Flutter kick with kickboard, leg positioning"
+        },
+        {
+          "name": "Arm Stroke Introduction",
+          "start_time": 1560,
+          "end_time": 2220,
+          "description": "Basic freestyle arm movement, alternating arms"
+        },
+        {
+          "name": "Games & Cool Down",
+          "start_time": 2220,
+          "end_time": 2700,
+          "description": "Water games for confidence, gentle stretching"
+        }
+      ]
+    },
+    {
+      "id": "plan-4",
+      "video_id": "video-5",
+      "activities": [
+        {
+          "name": "Warm-up Laps",
+          "start_time": 0,
+          "end_time": 300,
+          "description": "2 x 50m easy freestyle, dynamic stretching"
+        },
+        {
+          "name": "Breaststroke Focus",
+          "start_time": 300,
+          "end_time": 1020,
+          "description": "Pull-breathe-kick timing, narrow kick correction"
+        },
+        {
+          "name": "Dive Start Practice",
+          "start_time": 1020,
+          "end_time": 1680,
+          "description": "Starting block technique, streamline position"
+        },
+        {
+          "name": "Sprint Sets",
+          "start_time": 1680,
+          "end_time": 2760,
+          "description": "6 x 25m sprints with feedback between sets"
+        },
+        {
+          "name": "Cool Down",
+          "start_time": 2760,
+          "end_time": 3180,
+          "description": "Easy backstroke, stretching"
+        }
+      ]
+    }
+  ],
+  "stats": [
+    {
+      "id": "stats-1",
+      "video_id": "video-1",
+      "swim_time_percent": 68,
+      "talking_time_percent": 32,
+      "laps_total": 48,
+      "interaction_time_avg": 142,
+      "students_count": 8,
+      "active_instruction_time_percent": 22,
+      "passive_observation_time_percent": 10,
+      "transition_time_seconds": 420,
+      "individual_corrections": 14,
+      "group_instructions": 23,
+      "time_poolside_percent": 45,
+      "time_in_water_percent": 55,
+      "safety_interventions": 2,
+      "technique_corrections": 18,
+      "positive_reinforcements": 31
+    },
+    {
+      "id": "stats-2",
+      "video_id": "video-3",
+      "swim_time_percent": 72,
+      "talking_time_percent": 28,
+      "laps_total": 56,
+      "interaction_time_avg": 168,
+      "students_count": 6,
+      "active_instruction_time_percent": 18,
+      "passive_observation_time_percent": 10,
+      "transition_time_seconds": 360,
+      "individual_corrections": 22,
+      "group_instructions": 18,
+      "time_poolside_percent": 35,
+      "time_in_water_percent": 65,
+      "safety_interventions": 1,
+      "technique_corrections": 24,
+      "positive_reinforcements": 28
+    },
+    {
+      "id": "stats-3",
+      "video_id": "video-4",
+      "swim_time_percent": 58,
+      "talking_time_percent": 42,
+      "laps_total": 24,
+      "interaction_time_avg": 225,
+      "students_count": 5,
+      "active_instruction_time_percent": 32,
+      "passive_observation_time_percent": 10,
+      "transition_time_seconds": 300,
+      "individual_corrections": 28,
+      "group_instructions": 15,
+      "time_poolside_percent": 25,
+      "time_in_water_percent": 75,
+      "safety_interventions": 4,
+      "technique_corrections": 31,
+      "positive_reinforcements": 42
+    },
+    {
+      "id": "stats-4",
+      "video_id": "video-5",
+      "swim_time_percent": 75,
+      "talking_time_percent": 25,
+      "laps_total": 64,
+      "interaction_time_avg": 128,
+      "students_count": 10,
+      "active_instruction_time_percent": 16,
+      "passive_observation_time_percent": 9,
+      "transition_time_seconds": 480,
+      "individual_corrections": 12,
+      "group_instructions": 27,
+      "time_poolside_percent": 60,
+      "time_in_water_percent": 40,
+      "safety_interventions": 3,
+      "technique_corrections": 15,
+      "positive_reinforcements": 25
+    }
+  ]
+}
