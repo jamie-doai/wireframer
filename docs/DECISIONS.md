@@ -372,3 +372,20 @@ src/projects/
   - **Details:**
     - Include detailed descriptions and examples of the new folder structure.
     - Ensure clarity and ease of understanding.
+
+## 2026-04-13 — Hilton Brown Swimming: Desktop-First Assessment Tool
+
+**Choice:** NavA (top nav) + LayoutFull (single column)
+
+**Why:** Desktop-first prototype for video review and assessment. Managers need large screens to watch videos, review AI analysis, and take notes. Top nav provides clean, professional navigation without taking vertical space away from video player.
+
+**Alternatives considered:**
+- LayoutDashboard with sidebar: Would compress video player width
+- NavB (centered links): Less conventional for professional tools
+- Mobile-first layouts: Inappropriate for video-heavy workflow requiring simultaneous video viewing and note-taking
+
+**Additional decisions:**
+- Dual dashboard with toggle between Manager and Assessor views (shared entry point reduces navigation complexity)
+- Sequential flow walkthrough (Flow 1 → Flow 2) mirrors real-world assessment workflow
+- AI stats categorized into: time allocation, student engagement, activity metrics, instructor positioning, safety & technique
+- Three note types supported: text, audio, video (flexibility for different assessment contexts)
