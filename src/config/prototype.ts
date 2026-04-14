@@ -1,10 +1,10 @@
 export const prototype = {
-  activeProject: 'hilton-brown-swimming',
-  name: 'Hilton Brown Swimming - Teacher Assessment',
+  activeProject: 'prescription-manager',
+  name: 'Prescription Manager - Change Request Flow',
   nav: 'NavA',
   layout: 'LayoutFull',
   sidebar: '',
-  data: 'hilton-brown-swimming',
+  data: 'prescription-manager',
   analytics: false,
-  flows: ['teacher-assessment-review', 'assessor-sign-off'],
+  flows: ['prescription-change-flow'],
 } as const

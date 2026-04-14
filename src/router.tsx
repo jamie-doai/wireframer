@@ -26,6 +26,14 @@ import VideoPrepPage from './projects/hilton-brown-swimming/pages/VideoPrepPage'
 import AssessmentSessionPage from './projects/hilton-brown-swimming/pages/AssessmentSessionPage'
 import AssessmentReportPage from './projects/hilton-brown-swimming/pages/AssessmentReportPage'
 import AssessorReviewPage from './projects/hilton-brown-swimming/pages/AssessorReviewPage'
+import PMDashboardPage from './projects/prescription-manager/pages/DashboardPage'
+import PrescriptionsPage from './projects/prescription-manager/pages/PrescriptionsPage'
+import PrescriptionDetailPage from './projects/prescription-manager/pages/PrescriptionDetailPage'
+import RequestPage from './projects/prescription-manager/pages/RequestPage'
+import ConfirmationPMPage from './projects/prescription-manager/pages/ConfirmationPage'
+import SuccessPage from './projects/prescription-manager/pages/SuccessPage'
+import HistoryPage from './projects/prescription-manager/pages/HistoryPage'
+import SettingsPMPage from './projects/prescription-manager/pages/SettingsPage'
 
 export const router = createBrowserRouter([
   {
@@ -134,6 +142,38 @@ export const router = createBrowserRouter([
       {
         path: '/hbs/assessor-review',
         element: <AssessorReviewPage />,
+      },
+      {
+        path: '/pm/dashboard',
+        element: <PMDashboardPage />,
+      },
+      {
+        path: '/pm/prescriptions',
+        element: <PrescriptionsPage />,
+      },
+      {
+        path: '/pm/prescription-detail',
+        element: <PrescriptionDetailPage />,
+      },
+      {
+        path: '/pm/request',
+        element: <RequestPage />,
+      },
+      {
+        path: '/pm/confirmation',
+        element: <ConfirmationPMPage />,
+      },
+      {
+        path: '/pm/success',
+        element: <SuccessPage />,
+      },
+      {
+        path: '/pm/history',
+        element: <HistoryPage />,
+      },
+      {
+        path: '/pm/settings',
+        element: <SettingsPMPage />,
       },
     ],
   },

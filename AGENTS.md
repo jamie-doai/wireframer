@@ -33,10 +33,13 @@ Read the relevant skill file before starting that task.
 | Active config | `src/config/prototype.ts` |
 | Registry | `src/config/registry.ts` |
 | Panels | `src/panels/` |
-| Docs | `docs/` |
+| Docs (framework) | `docs/` |
+| Docs (project) | `src/projects/{activeProject}/docs/` |
 | Skills | `skills/` |
-| Warnings | `docs/WARNINGS.md` |
-| Decisions log | `docs/DECISIONS.md` |
+| Warnings (framework) | `docs/WARNINGS.md` |
+| Warnings (project) | `src/projects/{activeProject}/docs/warnings.md` |
+| Decisions (framework) | `docs/DECISIONS.md` |
+| Decisions (project) | `src/projects/{activeProject}/docs/decisions.md` |
 
 ---
 

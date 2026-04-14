@@ -1,0 +1,15 @@
+{
+  "id": "prescription-change-flow",
+  "title": "Request Prescription Change",
+  "description": "Patient views prescriptions, selects one, and submits a change request to their provider.",
+  "persona": "Jamie, a busy healthcare consumer managing multiple medications",
+  "diagram": "graph LR\n A[Dashboard] --> B[Prescriptions List] --> C[Prescription Detail] --> D[Change Request] --> E[Review & Submit] --> F[Confirmation]",
+  "steps": [
+    { "label": "Dashboard", "route": "/pm/dashboard" },
+    { "label": "Prescriptions List", "route": "/pm/prescriptions" },
+    { "label": "Prescription Detail", "route": "/pm/prescription-detail" },
+    { "label": "Change Request", "route": "/pm/request" },
+    { "label": "Review & Submit", "route": "/pm/confirmation" },
+    { "label": "Confirmation", "route": "/pm/success" }
+  ]
+}

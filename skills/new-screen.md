@@ -85,8 +85,10 @@ For each invocation, the skill:
 - **`src/router.tsx`** — route entry added
 - **`src/projects/{activeProject}/flows/{flow-id}.json`** — updated with new step (if flow assigned)
 - **`src/projects/{activeProject}/data/{project-slug}.json`** — updated with new fields (if needed) + **navigation object updated** (if nav changes confirmed)
-- **`docs/WARNINGS.md`** — entry added if unattached (or cleared if all now assigned)
-- **`docs/DECISIONS.md`** — entry added for non-default choices
+- **`src/projects/{activeProject}/docs/warnings.md`** — entry added if unattached (or cleared if all now assigned)
+- **`src/projects/{activeProject}/docs/decisions.md`** — entry added for project-specific non-default choices
+- **`docs/WARNINGS.md`** — entry added for cross-project unattached screens
+- **`docs/DECISIONS.md`** — entry added for framework-level non-default choices
 
 ## Navigation Object Updates
 

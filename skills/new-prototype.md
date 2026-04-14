@@ -463,25 +463,36 @@ Every run creates or updates:
 | `src/projects/{project-slug}/data/{project-slug}.json` | all entities with 3–5 sample entries each + **navigation object** with primary/contextual nav |
 | `src/projects/{project-slug}/pages/{ScreenName}Page.tsx` | one per screen; use `OutOfScope` wrapper for out-of-scope items; **import navigation from data JSON** |
 | `src/router.tsx` | add routes for all new screens |
-| `docs/{project-slug}-context.md` | per-screen: user story, design rationale, content notes, open questions |
-| `docs/{project-slug}-changelog.md` | session-level entry: what was created, nav/layout chosen, entities, **navigation structure** |
-| `docs/DECISIONS.md` | entry if nav or layout is non-default |
-| `docs/WARNINGS.md` | ensure all new screens are flow-assigned; clear orphan entries |
+| `src/projects/{project-slug}/docs/context.md` | per-screen: user story, design rationale, content notes, open questions |
+| `src/projects/{project-slug}/docs/changelog.md` | session-level entry: what was created, nav/layout chosen, entities, **navigation structure** |
+| `src/projects/{project-slug}/docs/decisions.md` | project-specific decisions that deviate from framework defaults |
+| `docs/DECISIONS.md` | framework-level entry if nav or layout choice affects framework patterns |
+| `docs/WARNINGS.md` | unattached screens list (all projects combined) |
 
 ### Context file template
 
+**File:** `src/projects/{project-slug}/docs/context.md`
+
 ```md
 # {Project Name} — Context
+
+## Overview
+**Prototype:** {name}  
+**Persona:** {persona name and role}  
+**Primary Goal:** {one sentence describing the main user goal}
 
 ## {Screen Name}
 **User story:** {what the user is trying to accomplish}
 **Design rationale:** {why these components were chosen}
 **Content notes:** {copy, labels, placeholder text decisions}
+**Decisions:** {choices made during implementation}
 **Open questions:**
 - [ ] {anything unresolved}
 ```
 
 ### Changelog file template
+
+**File:** `src/projects/{project-slug}/docs/changelog.md`
 
 ```md
 # {Project Name} — Changelog

@@ -1,8 +1,8 @@
 # ProtoKit — Build Plan and Progress Tracker
 
-**Version:** 2.0  
-**Status:** Core build complete; validation and richer overlay UX deferred  
-**Last Updated:** April 2026
+**Version:** 2.1  
+**Status:** Tier 0-3 complete; Tier 4 Scope Management & Backend Planning planned  
+**Last Updated:** April 14, 2026
 
 Mark steps `[x]` when complete. Add notes inline. Each tier should be fully working before starting the next.
 
@@ -495,3 +495,183 @@ Complete this before using ProtoKit with a real client. Run it against a fresh c
 - Finalize hosting guidance after first real client review cycle
 
 **Why:** The framework is usable now, but these steps turn it from "working internally" into "trusted for repeatable client delivery."
+
+---
+
+## Tier 4 — Scope Management & Backend Planning (Planned)
+
+**Goal:** Bridge wireframe prototypes to production implementation with scope documentation, backend planning, and development handoff tools.
+
+**Done when:** You can generate a complete scope-of-work document, database schema, and API spec from a ProtoKit prototype, and export to Telos for project management.
+
+### T4.1 — Scope-of-Work Generator
+
+- [ ] Create `src/tools/ScopeGenerator.ts`
+  - [ ] Read project flows, screens, data entities
+  - [ ] Generate structured markdown scope document
+  - [ ] Include: screens by flow, data entities, navigation, technical requirements
+  - [ ] Export to JSON for external tool consumption
+- [ ] Create `src/tools/LLMScopeExport.ts`
+  - [ ] Claude-optimized JSON/XML format
+  - [ ] Include component usage, data structure, navigation patterns
+  - [ ] Use case: LLM-based quote/estimate generation
+- [ ] Add export command to dev panel or CLI
+- [ ] Test with prescription-manager and hilton-brown-swimming projects
+
+### T4.2 — Telos Integration
+
+- [ ] Create `src/tools/ExportToTelos.ts`
+  - [ ] Use `telos-mcp` MCP server (already available)
+  - [ ] Export scope document to Telos
+  - [ ] Create tickets per screen/flow
+  - [ ] Link tickets to project
+  - [ ] Optional: sync completion status back to ProtoKit
+- [ ] Document Telos workflow in `docs/SCOPE-MANAGEMENT.md`
+- [ ] Test with real Telos project
+
+### T4.3 — Feature Overview Panel
+
+- [ ] Create `src/panels/FeatureOverviewPanel.tsx`
+  - [ ] List view: all screens grouped by flow
+  - [ ] Show in-scope/out-of-scope status per screen
+  - [ ] Show backend requirements (required/none/future)
+  - [ ] Link to Telos tickets if available
+  - [ ] Toggle between list and diagram view
+- [ ] Add scope metadata to project data JSON schema:
+  ```json
+  {
+    "scope": {
+      "screens": {"/route": {"status": "in-scope", "backend": "required"}},
+      "features": [{"id": "", "name": "", "status": "", "telosTicket": ""}]
+    }
+  }
+  ```
+- [ ] Add hotkey to open Feature Overview Panel
+- [ ] Update `skills/new-prototype.md` to include scope marking step
+
+### T4.4 — Sitemap Generator
+
+- [ ] Create `src/tools/SitemapGenerator.ts`
+  - [ ] Generate Mermaid diagram from flows and routes
+  - [ ] Color-code by scope status
+  - [ ] Show flow boundaries
+  - [ ] Export as SVG or embed in Feature Overview Panel
+- [ ] Integrate into Feature Overview Panel (diagram view)
+- [ ] Test with multi-flow projects
+
+### T4.5 — Database Schema Generator
+
+- [ ] Create `src/tools/DatabaseSchemaGenerator.ts`
+  - [ ] Analyze project data entities
+  - [ ] Generate Mermaid ERD diagram
+  - [ ] Generate SQL CREATE TABLE statements (PostgreSQL default)
+  - [ ] Generate TypeScript types for backend models
+  - [ ] Infer relationships from data structure
+- [ ] Add export command
+- [ ] Document in `docs/BACKEND-PLANNING.md`
+- [ ] Test with prescription-manager (prescriptions, requestHistory, users)
+
+### T4.6 — API Specification Generator
+
+- [ ] Create `src/tools/APISpecGenerator.ts`
+  - [ ] Generate OpenAPI 3.0 spec from flows and data
+  - [ ] Infer endpoints from screen routes and contextual navigation
+  - [ ] Generate request/response schemas from data entities
+  - [ ] Include authentication requirements (none for prototype, document for production)
+- [ ] Export as YAML or JSON
+- [ ] Document in `docs/BACKEND-PLANNING.md`
+
+### T4.7 — UI/Backend Mismatch Highlighter
+
+- [ ] Add to `FeatureOverviewPanel.tsx`
+  - [ ] Compare data JSON entities with generated schema
+  - [ ] Highlight fields in UI that don't exist in schema (red)
+  - [ ] Show schema fields not used in any screen (yellow)
+  - [ ] Provide visual diff view
+- [ ] Add validation warnings when exporting scope
+- [ ] Document alignment workflow
+
+### T4.8 — Screenshot Export Tool
+
+- [ ] Create `src/tools/FlowScreenshotExporter.ts`
+  - [ ] Use Puppeteer or Playwright to navigate flows
+  - [ ] Capture screenshot of each step
+  - [ ] Include notes overlay if annotations exist
+  - [ ] Export as PDF (one page per screen) or ZIP
+- [ ] Add export command to workspace
+- [ ] Use case: Client handoff documentation
+- [ ] Test with complete flow walkthrough
+
+### T4.9 — Flow Importer (Advanced)
+
+- [ ] Create flow importer using `cursor-ide-browser` MCP
+  - [ ] Navigate existing app via browser automation
+  - [ ] Capture screenshots at each step
+  - [ ] Use vision AI to analyze layout, navigation, form fields
+  - [ ] Extract data entities from observed patterns
+  - [ ] Generate ProtoKit flow JSON + page stubs
+- [ ] Document import workflow
+- [ ] Note: Depends on vision AI integration (Figma MCP or alternative)
+
+### T4.10 — Documentation
+
+- [ ] Create `docs/SCOPE-MANAGEMENT.md`
+  - [ ] How to mark features in/out of scope
+  - [ ] Export to Telos workflow
+  - [ ] LLM export for quote generation
+  - [ ] External tool integrations
+- [ ] Create `docs/BACKEND-PLANNING.md`
+  - [ ] Database schema generation
+  - [ ] API spec generation
+  - [ ] UI/backend alignment workflow
+  - [ ] Handoff checklist
+- [ ] Create `docs/EXPORT-TOOLS.md`
+  - [ ] Screenshot export
+  - [ ] Scope-of-work documents
+  - [ ] LLM integration guide
+- [ ] Update `docs/PRD.md` with Tier 4 features
+- [ ] Update `docs/FRAMEWORK-vs-PROJECTS.md` if scope data lives in project folders
+
+### T4 Checkpoint
+
+- [ ] Scope-of-work document generates correctly from any project
+- [ ] Feature Overview Panel shows all screens with status
+- [ ] Database schema and API spec export working
+- [ ] Telos integration tested (manual or automated)
+- [ ] Screenshot export produces clean PDF/ZIP
+- [ ] All T4 documentation complete
+- [ ] UI/backend mismatch highlighting working
+
+---
+
+## Progress Summary
+
+| Tier | Status | Blocker |
+|---|---|---|
+| T0 — POC | Complete | |
+| T1 — Core System | Complete | |
+| T2 — Presentation Layer | Complete | |
+| T3 — Instrumentation | Complete | |
+| Component Library | Complete | 28 variants + 7-step demo flow |
+| Integration Test | Deferred | Ignored for now |
+| First Client Use | Deferred | Ignored for now |
+| **T4 — Scope & Backend Planning** | **Planned** | **Pending implementation** |
+
+---
+
+## Implementation Priority
+
+**High Priority (Start Here):**
+1. T4.1 — Scope-of-Work Generator (immediate client value)
+2. T4.3 — Feature Overview Panel (visual tracking)
+3. T4.5 — Database Schema Generator (dev handoff value)
+
+**Medium Priority:**
+4. T4.2 — Telos Integration (automation value)
+5. T4.6 — API Specification Generator (dev handoff)
+6. T4.4 — Sitemap Generator (visual documentation)
+
+**Low Priority (Nice-to-Have):**
+7. T4.7 — UI/Backend Mismatch Highlighter (validation)
+8. T4.8 — Screenshot Export Tool (documentation)
+9. T4.9 — Flow Importer (advanced, vision AI dependent)

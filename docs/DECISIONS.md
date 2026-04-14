@@ -2,6 +2,8 @@
 
 Non-default architectural and design choices made during development.
 
+---
+
 ## 2026-04-11 — Tailwind: Hard-Locked Palette
 
 **Choice:** Build-time Tailwind config that removes all color classes except grays (0–900). Off-palette colors are impossible to write.
@@ -13,6 +15,8 @@ Non-default architectural and design choices made during development.
 - Runtime validation: too late, artifact already in DOM
 - Convention/trust: doesn't scale across teams or with time pressure
 
+---
+
 ## 2026-04-11 — Images: Picsum Photos, Not AI Generation
 
 **Choice:** `https://picsum.photos/seed/{seed}/{width}/{height}` for placeholder images
@@ -23,6 +27,8 @@ Non-default architectural and design choices made during development.
 - Solid color placeholders: less contextual, harder to test layout with image variability
 - AI generation: false photorealism confuses deliverables, adds latency, requires key management
 - Local image files: doesn't scale, increases repo size, limits seed diversity
+
+---
 
 ## 2026-04-11 — No Runtime Variant Swapping
 
@@ -37,6 +43,8 @@ Non-default architectural and design choices made during development.
 - URL search params: no persistence, requires explaining to non-technical stakeholders
 - localStorage: breaks on device/browser switch, encourages "tweaking" instead of committing to a flow
 
+---
+
 ## 2026-04-11 — Flow Progress Style: Step Dots
 
 **Choice:** Step dots with labels fixed at screen bottom
@@ -47,6 +55,8 @@ Non-default architectural and design choices made during development.
 - Progress bar: no step labels, less context
 - Breadcrumb: too much horizontal space at 6+ steps, poor mobile fit
 
+---
+
 ## 2026-04-11 — Modal Backdrop: Opacity Style
 
 **Choice:** `bg-gray-800 bg-opacity-50` for modal overlays
@@ -56,6 +66,8 @@ Non-default architectural and design choices made during development.
 **Alternatives considered:**
 - No backdrop: reduces contrast, harder to dismiss
 - Solid color: reduces readability of content behind modal
+
+---
 
 ## 2026-04-11 — Splash Screen: 1.5-second fade to flow selector
 
@@ -70,6 +82,8 @@ Non-default architectural and design choices made during development.
 - Longer splash (3s+): feels slow, client impatience
 - CSS fade animation: adds complexity, transition classes conflict with wireframe minimalism
 
+---
+
 ## 2026-04-11 — Arrow Keys: Flow Navigation
 
 **Choice:** Left/right arrow keys step through active flow (same as clicking progress dots)
@@ -81,10 +95,12 @@ Non-default architectural and design choices made during development.
 - Page Up/Down: conflicts with browser scroll, less intuitive
 - No keyboard navigation: forces mouse use, slower demos
 
+---
+
 ## 2026-04-11 — Project Subfolder Structure (Option B)
 
 **Per-project component variants: ✅ Implemented (2026-04-12)**
-Registry now scans `src/components/projects/{slug}/{category}/` alongside the global `src/components/variants/`. Any file with a valid `meta` export auto-registers. Named distinctly from global variants (e.g. `TaskTableA`) to avoid collision.
+Registry now scans `src/components/projects/{slug}/{category}/` alongside the global `src/components/variants/`. Any file with a valid `meta` export auto-registers. Named distinctly from global variants (e.g., `TaskTableA`) to avoid collision.
 
 **Full project subfolder structure (flows, data, pages): ✅ Implemented (2026-04-12)**
 Prototype content now lives in `src/projects/{slug}/flows/`, `src/projects/{slug}/data/`, and `src/projects/{slug}/pages/`. `prototype.ts` now includes `activeProject`, the router imports project pages directly, and `PrototypeContext` reads project-scoped flows. This keeps framework-level files separate from client/sample prototypes.
@@ -112,6 +128,8 @@ src/projects/
 - Option A (flat namespace by flow ID): works today, sufficient for 1–3 flows on one project
 - Separate git branches per client: clean isolation but no shared registry, diverging framework versions
 
+---
+
 ## 2026-04-12 — Mobile-First as Planning Default
 
 **Choice:** All new-prototype planning defaults to mobile-first unless the user explicitly states otherwise at the start of the session.
@@ -127,6 +145,8 @@ src/projects/
 **Alternatives considered:**
 - Desktop-first with mobile audit at end: produces component choices that don't translate cleanly to mobile
 - No default (ask each time): adds friction for the common case
+
+---
 
 ## 2026-04-12 — Task Management Prototype: NavB + LayoutDashboard
 
@@ -157,6 +177,8 @@ src/projects/
 - URL search params: no persistence, difficult to explain to non-technical stakeholders
 - Layout swapping support: would require replacing `<LayoutFull>` itself with `<VariantSlot>`, breaking the page composition model and introducing state complexity around which layout wraps what
 
+---
+
 ## 2026-04-12 — Homepage Entry: Direct to Flow List
 
 **Choice:** Remove the splash requirement and load directly into the homepage flow list.
@@ -166,6 +188,8 @@ src/projects/
 **Alternatives considered:**
 - Keep the 1.5-second splash: adds friction before every review session
 - Make splash optional via config: extra branching for little payoff
+
+---
 
 ## 2026-04-13 — Presentation Workspace Unification
 
@@ -177,11 +201,15 @@ src/projects/
 - Keep Dev panel as an advanced panel: duplicate entrypoints and stale hotkeys
 - Keep separate notes/flow panels: fragmented UX and more overlay state
 
+---
+
 ## 2026-04-13 — Detailed Planning for Next Action Items
 
 ### 14.1 Runtime Variant Swapping (Edit Mode)
 
 **Objective:** Enable runtime swapping of variants in edit mode.
+
+**Status:** Partially implemented — edit mode toggle exists, variant slot framework in place. Per-slot swapping deferred.
 
 **Tasks:**
 - Implement a click-to-swap menu for nav and section variants.
@@ -205,369 +233,51 @@ src/projects/
 
 **Objective:** Default planning to mobile-first unless explicitly stated otherwise.
 
-**Tasks:**
-- Modify SKILL-new-prototype to confirm mobile-first vs desktop-first at Phase 1.
-  - **Details:**
-    - Add a question in Phase 1 to ask the user if they want to start with mobile-first or desktop-first design.
-    - Ensure the default is mobile-first unless explicitly confirmed otherwise.
-- Update default nav suggestions to lead with NavD (hamburger drawer) or NavE (bottom tab bar).
-  - **Details:**
-    - Modify the SKILL-new-prototype to suggest NavD and NavE first in Phase 2.
-    - Document any changes in `docs/DECISIONS.md`.
-- Ensure layout suggestions prioritize LayoutFull or LayoutMobile over LayoutDashboard or multi-column layouts.
-  - **Details:**
-    - Update the SKILL-new-prototype to recommend LayoutFull and LayoutMobile before other layouts.
-    - Document any changes in `docs/DECISIONS.md`.
-- Document the mobile-first/desktop-first choice in Phase 1 of SKILL-new-prototype.
-  - **Details:**
-    - Add a step in Phase 1 to document the user's choice.
-    - Ensure this is captured in the generated documentation.
+**Status:** ✅ Implemented — SKILL-new-prototype now asks mobile-first question in Phase 1.
 
 ### 14.3 Expanded Variant Library (35 Variants)
 
 **Objective:** Expand the variant library to include 35 variants.
 
-**Tasks:**
-- Identify and design additional form control variants (TextInput, Checkbox, Radio, Select, Toggle).
-  - **Details:**
-    - Design new components that adhere to the locked palette and wireframe aesthetic.
-    - Ensure each component is reusable and follows existing patterns.
-- Create new component files for each variant with appropriate `meta` exports.
-  - **Details:**
-    - Follow the naming conventions and structure of existing variants.
-    - Include `meta` exports for auto-registration in the registry system.
-- Update the registry system to auto-register new variants.
-  - **Details:**
-    - Ensure the Vite-time script correctly identifies and registers new components.
-    - Test with a few new components to verify functionality.
-- Add documentation for each new variant in `docs/COMPONENTS.md`.
-  - **Details:**
-    - Include descriptions, props, and usage examples for each new component.
-    - Update the table of contents and any relevant sections.
+**Status:** In progress — 28 variants currently built (19 in core library + 9 additions).
 
 ### 14.4 Per-Project Component Registry
 
 **Objective:** Implement a per-project component registry.
 
-**Tasks:**
-- Create a directory structure for per-project components (`src/components/projects/{slug}/{category}/`).
-  - **Details:**
-    - Define the folder structure to support project-specific variants.
-    - Ensure consistency with existing global variant locations.
-- Ensure auto-registration of project-specific variants alongside global ones.
-  - **Details:**
-    - Modify the Vite-time script to include project-specific components in the registry.
-    - Test with a few projects to verify functionality.
-- Update the PrototypeContext to handle both global and project-specific components.
-  - **Details:**
-    - Ensure the context can dynamically load and manage both types of components.
-    - Document any changes in `docs/DECISIONS.md`.
-- Document naming conventions to avoid collisions (e.g., `TaskTableA`).
-  - **Details:**
-    - Add guidelines for naming project-specific variants to prevent conflicts with global ones.
-    - Update `docs/COMPONENTS.md` with these guidelines.
+**Status:** ✅ Implemented — `src/components/projects/{slug}/` structure active, auto-registration working.
 
 ### 14.5 OutOfScope Wrapper
 
 **Objective:** Implement an OutOfScope wrapper for deferred or secondary content.
 
-**Tasks:**
-- Create a new component file for the OutOfScope wrapper with appropriate styling.
-  - **Details:**
-    - Design the wrapper to have a dashed border and label badge.
-    - Ensure it adheres to the locked palette and wireframe aesthetic.
-- Update existing components to use the OutOfScope wrapper where applicable.
-  - **Details:**
-    - Identify sections or components that should be wrapped as out-of-scope.
-    - Modify these components to include the OutOfScope wrapper.
-- Document usage and examples in `docs/COMPONENTS.md`.
-  - **Details:**
-    - Include descriptions, props, and usage examples for the OutOfScope wrapper.
-    - Update the table of contents and any relevant sections.
+**Status:** Deferred — no current use case requiring this pattern.
 
 ### 14.6 SKILL-new-prototype Rewrite
 
 **Objective:** Rewrite the SKILL-new-prototype skill for improved usability.
 
-**Tasks:**
-- Refactor the skill into a more modular structure.
-  - **Details:**
-    - Break down the skill into smaller, reusable functions or modules.
-    - Ensure each module has a clear purpose and is well-documented.
-- Improve conversational flow to handle user inputs more gracefully.
-  - **Details:**
-    - Enhance the dialogue to better understand and respond to user inputs.
-    - Include error handling for invalid inputs.
-- Add support for photo/sketch analysis and automatic screen extraction.
-  - **Details:**
-    - Integrate image analysis tools to extract screens from photos or sketches.
-    - Document any dependencies or integrations in `docs/DECISIONS.md`.
-- Update documentation in `SKILL-new-prototype.md`.
-  - **Details:**
-    - Include updated instructions and examples for using the skill.
-    - Ensure all changes are reflected in the documentation.
+**Status:** Ongoing — skill functional, photo/sketch analysis deferred to post-MCP integration.
 
 ### 14.7 Hosting for Client Review
 
 **Objective:** Document hosting options for client review.
 
-**Tasks:**
-- Research and document Vercel preview deployment.
-  - **Details:**
-    - Explore Vercel's preview features and document how to set them up.
-    - Include step-by-step instructions in `docs/DECISIONS.md`.
-- Explore ngrok for local development previews.
-  - **Details:**
-    - Investigate ngrok's capabilities and document how to use it for local previews.
-    - Include step-by-step instructions in `docs/DECISIONS.md`.
-- Add hosting instructions to the PRD.
-  - **Details:**
-    - Summarize the options and provide links to detailed documentation.
-    - Ensure clarity and ease of understanding.
-- Update `WARNINGS.md` with a checklist item for hosting setup.
-  - **Details:**
-    - Add a new entry in `WARNINGS.md` to remind users to set up hosting before client reviews.
-    - Include any relevant warnings or notes.
+**Status:** ✅ Implemented — see `docs/HOSTING.md` for Vercel, ngrok, and GitHub Pages instructions.
 
 ### 14.8 Additional Form Control Variants
 
 **Objective:** Implement additional form control variants.
 
-**Tasks:**
-- Design and create new form control components (TextInput, Checkbox, Radio, Select, Toggle).
-  - **Details:**
-    - Design each component to adhere to the locked palette and wireframe aesthetic.
-    - Ensure they are reusable and follow existing patterns.
-- Ensure each component adheres to the locked palette and wireframe aesthetic.
-  - **Details:**
-    - Verify that all components use only allowed colors and styles.
-    - Document any deviations or exceptions in `docs/DECISIONS.md`.
-- Update the registry system to include new form controls.
-  - **Details:**
-    - Ensure the Vite-time script correctly identifies and registers new components.
-    - Test with a few new components to verify functionality.
-- Add documentation for each new variant in `docs/COMPONENTS.md`.
-  - **Details:**
-    - Include descriptions, props, and usage examples for each new component.
-    - Update the table of contents and any relevant sections.
+**Status:** ✅ Implemented — TextInput, Checkbox, Radio, Select, Toggle, NumberInput, FileUpload all in `src/components/ui/`.
 
 ### 14.9 Full Project Subfolder Structure
 
 **Objective:** Implement a full project subfolder structure.
 
-**Tasks:**
-- Define and document the folder structure for flows, data, and pages per project.
-  - **Details:**
-    - Design a consistent folder structure that supports multiple projects.
-    - Document the structure in `docs/STRUCTURE.md`.
-- Update SKILL-new-prototype to scaffold projects with the new structure.
-  - **Details:**
-    - Modify the skill to create the new folder structure when scaffolding projects.
-    - Test with a few projects to verify functionality.
-- Ensure existing projects can be migrated to the new structure.
-  - **Details:**
-    - Provide migration instructions or scripts if necessary.
-    - Document any changes in `docs/DECISIONS.md`.
-- Add documentation in `docs/STRUCTURE.md`.
-  - **Details:**
-    - Include detailed descriptions and examples of the new folder structure.
-    - Ensure clarity and ease of understanding.
+**Status:** ✅ Implemented — see `docs/STRUCTURE.md` for full documentation.
 
-## 2026-04-13 — Plan for Additional Features
-
-### 15.1 Runtime Variant Swapping (Edit Mode)
-
-**Objective:** Enable runtime swapping of variants in edit mode.
-
-**Tasks:**
-- Implement a click-to-swap menu for nav and section variants.
-  - **Details:**
-    - Create a dropdown or context menu that allows users to select different variants at runtime.
-    - Ensure the menu is accessible and user-friendly.
-- Ensure layout swapping is not supported initially.
-  - **Details:**
-    - Focus on swapping components within the same layout category (e.g., nav, section).
-    - Document any limitations in `docs/DECISIONS.md`.
-- Update the PrototypeContext to handle variant changes dynamically.
-  - **Details:**
-    - Modify the context to store and update active variants.
-    - Ensure state management is efficient and responsive.
-- Add unit tests for variant swapping functionality.
-  - **Details:**
-    - Write tests to verify that variants can be swapped correctly.
-    - Include edge cases such as invalid swaps or unsupported layouts.
-
-### 15.2 Mobile-First Planning
-
-**Objective:** Default planning to mobile-first unless explicitly stated otherwise.
-
-**Tasks:**
-- Modify SKILL-new-prototype to confirm mobile-first vs desktop-first at Phase 1.
-  - **Details:**
-    - Add a question in Phase 1 to ask the user if they want to start with mobile-first or desktop-first design.
-    - Ensure the default is mobile-first unless explicitly confirmed otherwise.
-- Update default nav suggestions to lead with NavD (hamburger drawer) or NavE (bottom tab bar).
-  - **Details:**
-    - Modify the SKILL-new-prototype to suggest NavD and NavE first in Phase 2.
-    - Document any changes in `docs/DECISIONS.md`.
-- Ensure layout suggestions prioritize LayoutFull or LayoutMobile over LayoutDashboard or multi-column layouts.
-  - **Details:**
-    - Update the SKILL-new-prototype to recommend LayoutFull and LayoutMobile before other layouts.
-    - Document any changes in `docs/DECISIONS.md`.
-- Document the mobile-first/desktop-first choice in Phase 1 of SKILL-new-prototype.
-  - **Details:**
-    - Add a step in Phase 1 to document the user's choice.
-    - Ensure this is captured in the generated documentation.
-
-### 15.3 Expanded Variant Library (35 Variants)
-
-**Objective:** Expand the variant library to include 35 variants.
-
-**Tasks:**
-- Identify and design additional form control variants (TextInput, Checkbox, Radio, Select, Toggle).
-  - **Details:**
-    - Design new components that adhere to the locked palette and wireframe aesthetic.
-    - Ensure each component is reusable and follows existing patterns.
-- Create new component files for each variant with appropriate `meta` exports.
-  - **Details:**
-    - Follow the naming conventions and structure of existing variants.
-    - Include `meta` exports for auto-registration in the registry system.
-- Update the registry system to auto-register new variants.
-  - **Details:**
-    - Ensure the Vite-time script correctly identifies and registers new components.
-    - Test with a few new components to verify functionality.
-- Add documentation for each new variant in `docs/COMPONENTS.md`.
-  - **Details:**
-    - Include descriptions, props, and usage examples for each new component.
-    - Update the table of contents and any relevant sections.
-
-### 15.4 Per-Project Component Registry
-
-**Objective:** Implement a per-project component registry.
-
-**Tasks:**
-- Create a directory structure for per-project components (`src/components/projects/{slug}/{category}/`).
-  - **Details:**
-    - Define the folder structure to support project-specific variants.
-    - Ensure consistency with existing global variant locations.
-- Ensure auto-registration of project-specific variants alongside global ones.
-  - **Details:**
-    - Modify the Vite-time script to include project-specific components in the registry.
-    - Test with a few projects to verify functionality.
-- Update the PrototypeContext to handle both global and project-specific components.
-  - **Details:**
-    - Ensure the context can dynamically load and manage both types of components.
-    - Document any changes in `docs/DECISIONS.md`.
-- Document naming conventions to avoid collisions (e.g., `TaskTableA`).
-  - **Details:**
-    - Add guidelines for naming project-specific variants to prevent conflicts with global ones.
-    - Update `docs/COMPONENTS.md` with these guidelines.
-
-### 15.5 OutOfScope Wrapper
-
-**Objective:** Implement an OutOfScope wrapper for deferred or secondary content.
-
-**Tasks:**
-- Create a new component file for the OutOfScope wrapper with appropriate styling.
-  - **Details:**
-    - Design the wrapper to have a dashed border and label badge.
-    - Ensure it adheres to the locked palette and wireframe aesthetic.
-- Update existing components to use the OutOfScope wrapper where applicable.
-  - **Details:**
-    - Identify sections or components that should be wrapped as out-of-scope.
-    - Modify these components to include the OutOfScope wrapper.
-- Document usage and examples in `docs/COMPONENTS.md`.
-  - **Details:**
-    - Include descriptions, props, and usage examples for the OutOfScope wrapper.
-    - Update the table of contents and any relevant sections.
-
-### 15.6 SKILL-new-prototype Rewrite
-
-**Objective:** Rewrite the SKILL-new-prototype skill for improved usability.
-
-**Tasks:**
-- Refactor the skill into a more modular structure.
-  - **Details:**
-    - Break down the skill into smaller, reusable functions or modules.
-    - Ensure each module has a clear purpose and is well-documented.
-- Improve conversational flow to handle user inputs more gracefully.
-  - **Details:**
-    - Enhance the dialogue to better understand and respond to user inputs.
-    - Include error handling for invalid inputs.
-- Add support for photo/sketch analysis and automatic screen extraction.
-  - **Details:**
-    - Integrate image analysis tools to extract screens from photos or sketches.
-    - Document any dependencies or integrations in `docs/DECISIONS.md`.
-- Update documentation in `SKILL-new-prototype.md`.
-  - **Details:**
-    - Include updated instructions and examples for using the skill.
-    - Ensure all changes are reflected in the documentation.
-
-### 15.7 Hosting for Client Review
-
-**Objective:** Document hosting options for client review.
-
-**Tasks:**
-- Research and document Vercel preview deployment.
-  - **Details:**
-    - Explore Vercel's preview features and document how to set them up.
-    - Include step-by-step instructions in `docs/DECISIONS.md`.
-- Explore ngrok for local development previews.
-  - **Details:**
-    - Investigate ngrok's capabilities and document how to use it for local previews.
-    - Include step-by-step instructions in `docs/DECISIONS.md`.
-- Add hosting instructions to the PRD.
-  - **Details:**
-    - Summarize the options and provide links to detailed documentation.
-    - Ensure clarity and ease of understanding.
-- Update `WARNINGS.md` with a checklist item for hosting setup.
-  - **Details:**
-    - Add a new entry in `WARNINGS.md` to remind users to set up hosting before client reviews.
-    - Include any relevant warnings or notes.
-
-### 15.8 Additional Form Control Variants
-
-**Objective:** Implement additional form control variants.
-
-**Tasks:**
-- Design and create new form control components (TextInput, Checkbox, Radio, Select, Toggle).
-  - **Details:**
-    - Design each component to adhere to the locked palette and wireframe aesthetic.
-    - Ensure they are reusable and follow existing patterns.
-- Ensure each component adheres to the locked palette and wireframe aesthetic.
-  - **Details:**
-    - Verify that all components use only allowed colors and styles.
-    - Document any deviations or exceptions in `docs/DECISIONS.md`.
-- Update the registry system to include new form controls.
-  - **Details:**
-    - Ensure the Vite-time script correctly identifies and registers new components.
-    - Test with a few new components to verify functionality.
-- Add documentation for each new variant in `docs/COMPONENTS.md`.
-  - **Details:**
-    - Include descriptions, props, and usage examples for each new component.
-    - Update the table of contents and any relevant sections.
-
-### 15.9 Full Project Subfolder Structure
-
-**Objective:** Implement a full project subfolder structure.
-
-**Tasks:**
-- Define and document the folder structure for flows, data, and pages per project.
-  - **Details:**
-    - Design a consistent folder structure that supports multiple projects.
-    - Document the structure in `docs/STRUCTURE.md`.
-- Update SKILL-new-prototype to scaffold projects with the new structure.
-  - **Details:**
-    - Modify the skill to create the new folder structure when scaffolding projects.
-    - Test with a few projects to verify functionality.
-- Ensure existing projects can be migrated to the new structure.
-  - **Details:**
-    - Provide migration instructions or scripts if necessary.
-    - Document any changes in `docs/DECISIONS.md`.
-- Add documentation in `docs/STRUCTURE.md`.
-  - **Details:**
-    - Include detailed descriptions and examples of the new folder structure.
-    - Ensure clarity and ease of understanding.
+---
 
 ## 2026-04-13 — Hilton Brown Swimming: Desktop-First Assessment Tool
 
@@ -585,3 +295,77 @@ src/projects/
 - Sequential flow walkthrough (Flow 1 → Flow 2) mirrors real-world assessment workflow
 - AI stats categorized into: time allocation, student engagement, activity metrics, instructor positioning, safety & technique
 - Three note types supported: text, audio, video (flexibility for different assessment contexts)
+
+---
+
+## 2026-04-14 — Prescription Manager: Healthcare Change Request Flow
+
+**Choice:** NavA (top nav) + LayoutFull (single column)
+
+**Why:** Clean, professional healthcare interface. Single-column layout keeps focus on the medication information and request flow. Top navigation provides clear access to all sections (Dashboard, Prescriptions, History, Settings).
+
+**Scope decisions:**
+- One primary flow: "Request Prescription Change" (6 steps)
+- Two supporting screens outside the flow: History and Settings
+- Intentionally kept these out of the main flow to maintain focus on the core user journey
+
+**Data structure decisions:**
+- Prescription objects include provider and specialty for transparency
+- Request types are configurable (refill, dosage change, medication switch, side effects)
+- Some request types require details field (dosage, switch, side effects), others don't (refill)
+- Status badges use grayscale only (approved = filled gray, pending = outline, rejected = muted)
+
+**Open questions resolved:**
+- No "needs action" alert for expired prescriptions (deferred — keeping dashboard minimal)
+- No filter/search on prescriptions list (deferred — 3 items don't justify complexity)
+- No refill history on prescription detail (deferred — history page covers this)
+- No urgency field for side effects (deferred — all side effects treated as high priority in MVP)
+- No estimated processing time display (deferred — info box on review page provides standard 24hr expectation)
+- No additional "reason/notes" field on review page (deferred — description covers intent)
+- No "request another change" on success page (deferred — primary CTAs are clear enough)
+- No "message provider" feature (deferred — would require real backend)
+- No provider specialties in linked providers list (deferred — list kept minimal)
+
+**Alternatives considered:**
+- NavB with user avatar: Overkill for healthcare context where patient is always the current user
+- LayoutSidebar: Would create unbalanced layout for simple content
+- Including History/Settings in main flow: Would dilute the focused change request journey
+
+---
+
+## 2026-04-14 — Documentation: Project-Specific Docs in Project Folders
+
+**Choice:** Move project-specific documentation from `/docs/{project-slug}-*.md` to `src/projects/{slug}/docs/*.md`
+
+**Why:** Documentation for a specific wireframe prototype should be stored with that prototype, not mixed with framework-level documentation. This creates clean separation between:
+- Framework docs (PRD, DESIGN, COMPONENTS — how ProtoKit works)
+- Project docs (context, changelog, decisions — what this prototype is)
+
+**Structure implemented:**
+- `docs/` — Framework documentation (PRD, DESIGN, COMPONENTS, STRUCTURE, HOSTING, etc.)
+- `src/projects/{slug}/docs/` — Project documentation (context.md, changelog.md, decisions.md, warnings.md)
+
+**Benefits:**
+- Self-contained project folders — hand off a single folder with all context
+- No framework pollution — project decisions don't clutter framework decision log
+- Clear ownership — anyone can see at a glance whether a doc belongs to ProtoKit or a specific prototype
+- Easy archiving — when a client project is done, its entire folder can be archived
+
+**Files affected:**
+- Moved `docs/prescription-manager-context.md` → `src/projects/prescription-manager/docs/context.md`
+- Moved `docs/prescription-manager-changelog.md` → `src/projects/prescription-manager/docs/changelog.md`
+- Moved `docs/hilton-brown-swimming-context.md` → `src/projects/hilton-brown-swimming/docs/context.md`
+- Moved `docs/hilton-brown-swimming-changelog.md` → `src/projects/hilton-brown-swimming/docs/changelog.md`
+- Updated `skills/new-prototype.md` — output spec now points to project docs folder
+- Updated `skills/new-screen.md` — output spec now points to project docs folder
+- Updated `AGENTS.md` — file locations table reflects new structure
+- Created `docs/FRAMEWORK-vs-PROJECTS.md` — explains the separation
+
+**Alternatives considered:**
+- Keep docs in root with naming convention: Fragile, doesn't enforce separation
+- Use git submodules per project: Overkill for wireframe prototypes
+- Separate repos per project: Loses shared registry and framework updates
+
+---
+
+**Last updated:** April 14, 2026

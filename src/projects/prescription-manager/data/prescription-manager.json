@@ -1,0 +1,146 @@
+{
+  "navigation": {
+    "logo": "MedManage",
+    "username": "Jamie Chen",
+    "primary": [
+      { "label": "Dashboard", "href": "/pm/dashboard" },
+      { "label": "Prescriptions", "href": "/pm/prescriptions" },
+      { "label": "History", "href": "/pm/history" },
+      { "label": "Settings", "href": "/pm/settings" }
+    ],
+    "contextual": {
+      "/pm/prescriptions": [
+        { "label": "Request Change", "href": "/pm/request" }
+      ],
+      "/pm/prescription-detail": [
+        { "label": "Request Change", "href": "/pm/request" }
+      ],
+      "/pm/request": [
+        { "label": "Review & Submit", "href": "/pm/confirmation" }
+      ]
+    }
+  },
+  "prescriptions": [
+    {
+      "id": "rx-001",
+      "name": "Lisinopril",
+      "dosage": "10 mg",
+      "frequency": "Once daily",
+      "quantity": 30,
+      "refillsRemaining": 2,
+      "lastFilled": "2026-03-14",
+      "nextRefillDate": "2026-04-14",
+      "provider": "Dr. Sarah Mitchell",
+      "providerSpecialty": "Cardiology",
+      "status": "active"
+    },
+    {
+      "id": "rx-002",
+      "name": "Metformin",
+      "dosage": "500 mg",
+      "frequency": "Twice daily",
+      "quantity": 60,
+      "refillsRemaining": 5,
+      "lastFilled": "2026-02-10",
+      "nextRefillDate": "2026-04-10",
+      "provider": "Dr. James Rodriguez",
+      "providerSpecialty": "Endocrinology",
+      "status": "active"
+    },
+    {
+      "id": "rx-003",
+      "name": "Sertraline",
+      "dosage": "50 mg",
+      "frequency": "Once daily at bedtime",
+      "quantity": 30,
+      "refillsRemaining": 0,
+      "lastFilled": "2026-01-15",
+      "nextRefillDate": "2026-04-15",
+      "provider": "Dr. Lisa Chen",
+      "providerSpecialty": "Psychiatry",
+      "status": "expired"
+    }
+  ],
+  "requestHistory": [
+    {
+      "id": "req-001",
+      "prescriptionName": "Lisinopril",
+      "requestType": "refill",
+      "requestDescription": "Need refill for current prescription",
+      "submittedDate": "2026-04-10",
+      "status": "approved",
+      "provider": "Dr. Sarah Mitchell",
+      "notes": "Approved. Sent to pharmacy on 2026-04-11."
+    },
+    {
+      "id": "req-002",
+      "prescriptionName": "Metformin",
+      "requestType": "dosage-increase",
+      "requestDescription": "Increase to 750 mg due to blood sugar readings",
+      "submittedDate": "2026-04-08",
+      "status": "pending",
+      "provider": "Dr. James Rodriguez",
+      "notes": "Under review. Doctor will contact you within 24 hours."
+    },
+    {
+      "id": "req-003",
+      "prescriptionName": "Atorvastatin",
+      "requestType": "medication-switch",
+      "requestDescription": "Switch to generic equivalent due to insurance coverage",
+      "submittedDate": "2026-04-01",
+      "status": "approved",
+      "provider": "Dr. Sarah Mitchell",
+      "notes": "Approved and filled. New medication available for pickup."
+    }
+  ],
+  "dashboardStats": [
+    {
+      "title": "Active Prescriptions",
+      "value": 2
+    },
+    {
+      "title": "Pending Requests",
+      "value": 1
+    },
+    {
+      "title": "Refills Available",
+      "value": 7
+    }
+  ],
+  "requestTypes": [
+    {
+      "id": "refill",
+      "label": "Request Refill",
+      "description": "I need to refill this medication",
+      "requiresDetails": false
+    },
+    {
+      "id": "dosage-increase",
+      "label": "Increase Dosage",
+      "description": "I'd like to increase the dosage",
+      "requiresDetails": true,
+      "detailsLabel": "New dosage amount"
+    },
+    {
+      "id": "dosage-decrease",
+      "label": "Decrease Dosage",
+      "description": "I'd like to decrease the dosage",
+      "requiresDetails": true,
+      "detailsLabel": "New dosage amount"
+    },
+    {
+      "id": "medication-switch",
+      "label": "Switch Medication",
+      "description": "I'd like to switch to a different medication",
+      "requiresDetails": true,
+      "detailsLabel": "Reason for switch"
+    },
+    {
+      "id": "side-effects",
+      "label": "Report Side Effects",
+      "description": "I'm experiencing side effects",
+      "requiresDetails": true,
+      "detailsLabel": "Describe the side effects"
+    }
+  ]
+}

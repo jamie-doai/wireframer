@@ -1,17 +1,18 @@
 # ProtoKit — Product Requirements Document
 
-**Version:** 2.0  
-**Status:** Active — core framework built, richer overlay UX still evolving  
-**Last Updated:** April 13, 2026
+**Version:** 2.2  
+**Status:** Active — Tier 4 Scope Management & Backend Planning features planned  
+**Last Updated:** April 14, 2026
 
 ### Completion Notes
 
 - **Tier 0 (POC):** ✅ Complete — Vite + React + Router, locked palette, hardcoded variants, static flow, workspace shell, meta rails established
 - **Tier 1 (Core System):** ✅ Complete — Auto-generated registry, 13-variant library (nav, layout, hero, card, form, table, section), PrototypeContext, flow selector, hotkey system, all rails complete
 - **Tier 2 (Presentation Layer):** ✅ Complete — Shared Notes / Flow / Config workspace, Mermaid flow view, ProtoImage with Picsum, all skills tested, full documentation
-- **Tier 3 (Polish):** ✅ Mostly complete — PostHog integration, direct entry to flow list, arrow-key navigation, hosting docs, compact progress indicator
+- **Tier 3 (Polish):** ✅ Complete — PostHog integration, direct entry to flow list, arrow-key navigation, hosting docs, collapsible progress indicator
+- **Post-Tier 3:** ✅ In progress — Runtime variant swapping (edit mode), mobile-first planning, expanded variant library (35 variants), per-project component registry, OutOfScope wrapper, SKILL-new-prototype rewrite
 
-**Component Library Status:** 13 built + 6 new section variants (Testimonial, Pricing, FAQ, Blog, Quote, Team) = 19-variant core library. All follow locked palette, reuse pattern, and registry convention.
+**Component Library Status:** 35 variants across 13 categories + 1 UI atom (OutOfScope). Includes mobile-first nav (NavD hamburger, NavE bottom tab), LayoutMobile, inline-action table (TableD), SectionAlert, SectionFeed, DrawerA, and per-project variant support via `src/components/projects/{slug}/`.
 
 ---
 
@@ -46,11 +47,11 @@ Existing prototyping tools are either too high-fidelity, too slow to iterate, or
 | Config location | `/src/config/` | Inside Vite module graph — statically importable, TS-typed, hot-reloadable |
 | Registry | Auto-generated from variant `meta` exports | No manual JSON — variant files self-register |
 | Data | Static JSON in `src/projects/{activeProject}/data/` plus shared framework data in `/src/data/` | No backend, no API, fully controllable |
-| Variant switching | Runtime swapping via `VariantContext` for wired slots | Faster review loops without editing files mid-session |
-| Presentation workspace | Shared Notes / Flow / Config overlay | Central place for hotkeys, notes, flow, analytics, and variant edit mode |
+| Variant switching | Set in `prototype.ts`, not at runtime | Removes dynamic import complexity; hot-reloads on file save |
+| Presentation workspace | Read-only Notes / Flow / Config overlay | Shared control surface with variant edit mode and analytics toggle |
 | Analytics | PostHog, env-var gated, added post-testing | Off by default, existing stack |
 | Diagrams | Mermaid | Flow visualisation, no extra dep |
-| Notes | Route-keyed modal backed by JSON | Lightweight today; richer notes UI can be layered on later |
+| Notes | Floating button + modal, page-level JSON | No DOM queries, no layout conflict with progress bar |
 
 ---
 
@@ -136,6 +137,18 @@ Note: the four prototype-scaffolding skills (`/new-prototype`, `/new-screen`, `/
 ### 4.3 Reuse Over Generate
 
 Agent always lists existing variants before creating. New components require explicit user confirmation.
+
+### 4.4 Mobile-First Default
+
+All planning defaults to mobile-first unless the user explicitly states desktop-first at the start of a session.
+
+**Why:** Most SaaS products are accessed on mobile first. Designing desktop-first produces layouts that degrade on smaller screens. Mobile-first planning is now the framework default.
+
+**How it applies:**
+- Nav suggestions lead with NavD (hamburger) or NavE (bottom tab) before top-bar options
+- Layout suggestions lead with LayoutFull or LayoutMobile over LayoutDashboard
+- Multi-column layouts flagged as "desktop-focused" when presented
+- SKILL-new-prototype asks "Mobile-first or desktop-first?" in Phase 1
 
 ---
 
@@ -508,7 +521,127 @@ The core 13-variant library has been significantly expanded with 15 additional v
 
 ---
 
-## 13. Open Decisions
+## 13. Scope Management & Backend Planning Features (Tier 4)
+
+**Goal:** Bridge the gap between wireframe prototypes and production implementation by providing tools for scope documentation, backend planning, and development handoff.
+
+### 13.1 Scope Management & Export
+
+**Purpose:** Generate scope-of-work documents for client quotes, project management, and LLM-based estimation.
+
+**Features:**
+- **Scope-of-Work Generator** — Reads project flows, screens, and data entities to generate structured markdown/JSON scope documents
+- **Telos Integration** — Export scope to Telos via MCP, create tickets per screen/flow, link to project
+- **LLM-Ready Export** — Claude-optimized JSON/XML format for quote generation and requirements analysis
+- **External Tool Integration** — Export to Linear, Jira, or other project management tools
+
+**Output format:**
+```markdown
+# Scope of Work: {Project Name}
+## Screens & Flows
+- Flow 1: {name} ({N} screens)
+## Data Entities
+## Navigation Structure
+## Technical Requirements
+```
+
+### 13.2 Feature Tracking & Visualization
+
+**Purpose:** Track what's in scope, what's complete, and visualize project structure.
+
+**Features:**
+- **Feature Overview Panel** — New workspace panel showing all screens grouped by flow with status indicators
+- **In-Scope/Out-of-Scope Markers** — Visual indicators and filtering for scope management
+- **Telos Ticket Linking** — Connect features to Telos tickets, show completion status
+- **View Modes:**
+  - List view (grouped by flow)
+  - Mermaid sitemap diagram (visual navigation structure)
+  
+**Data structure addition:**
+```json
+{
+  "scope": {
+    "screens": {
+      "/route": {"status": "in-scope", "backend": "required"}
+    },
+    "features": [
+      {"id": "feature-id", "name": "Name", "status": "complete", "telosTicket": "TEL-123"}
+    ]
+  }
+}
+```
+
+### 13.3 Backend Planning Documentation
+
+**Purpose:** Generate database schemas, API specifications, and highlight UI/backend alignment issues.
+
+**Features:**
+- **Database Schema Generator:**
+  - Mermaid ERD diagrams from data entities
+  - SQL CREATE TABLE statements (PostgreSQL dialect)
+  - TypeScript types for backend models
+  
+- **API Specification Generator:**
+  - OpenAPI 3.0 specs from flows and data structures
+  - Endpoint list per screen
+  - Request/response schemas
+  
+- **UI/Backend Mismatch Highlighter:**
+  - Compare UI data fields with database schema
+  - Highlight fields in UI that don't exist in backend
+  - Show schema fields not used in any screen
+  - Visual diff in Feature Overview Panel
+
+**Example ERD output:**
+```mermaid
+erDiagram
+    User ||--o{ Prescription : has
+    Prescription ||--o{ RequestHistory : generates
+```
+
+### 13.4 App Import & Export
+
+**Purpose:** Pull flows from existing applications and export wireframes for documentation.
+
+**Features:**
+- **Flow Importer from Existing Apps:**
+  - Use cursor-ide-browser MCP to navigate existing apps
+  - Capture screenshots at each step
+  - Vision AI analysis to extract layout, navigation, fields
+  - Generate ProtoKit flow JSON + page stubs
+  
+- **Screenshot Export:**
+  - Navigate through each flow step programmatically
+  - Capture screenshot of each screen
+  - Export as PDF or ZIP with annotations from notes
+  - Use case: Client handoff documentation
+
+### 13.5 Implementation Files
+
+```
+src/
+  tools/
+    ScopeGenerator.ts          # Scope-of-work document generation
+    ExportToTelos.ts           # Telos MCP integration
+    LLMScopeExport.ts          # LLM-optimized export format
+    SitemapGenerator.ts        # Mermaid sitemap diagrams
+    DatabaseSchemaGenerator.ts # ERD + SQL generation
+    APISpecGenerator.ts        # OpenAPI spec generation
+    FlowScreenshotExporter.ts  # Screenshot export tool
+  panels/
+    FeatureOverviewPanel.tsx   # Feature tracking UI
+```
+
+### 13.6 Documentation
+
+New documentation files:
+- `docs/SCOPE-MANAGEMENT.md` — How to mark features in/out of scope, export workflows
+- `docs/BACKEND-PLANNING.md` — Database schema generation, API specs, UI/backend alignment
+- `docs/EXPORT-TOOLS.md` — Screenshot export, scope documents, LLM integration
+
+---
+
+## 14. Open Decisions
 
 | Decision | Status |
 |---|---|
@@ -516,3 +649,88 @@ The core 13-variant library has been significantly expanded with 15 additional v
 | Flow progress indicator style (bar, dots, breadcrumb) | ✅ Resolved — collapsible stage indicator with "Stage X/Y" compact view |
 | Additional form control variants | Deferred — current atom set is sufficient until a real prototype exposes a missing control |
 | Modal component variants | Deferred — current ModalA/B/C coverage is sufficient until a prototype needs a new interaction pattern |
+| Quote generation in ProtoKit | Open — Include pricing estimation or just export data for external tools? |
+| Database dialect | Open — PostgreSQL default, or support MySQL/SQLite/Prisma schema? |
+| Vision AI for app import | Open — Use Figma MCP for screenshot analysis or integrate different vision model? |
+
+---
+
+## 15. Post-Tier 3 Action Items (In Progress)
+
+These features are currently being implemented as extensions to the core Tier 0-3 framework.
+
+### 15.1 Runtime Variant Swapping (Edit Mode)
+
+**Objective:** Enable runtime swapping of variants in edit mode.
+
+**Status:** Partially implemented — edit mode toggle exists, variant slot framework in place.
+
+**Tasks:**
+- Implement click-to-swap menu for nav and section variants
+- Ensure layout swapping is not supported initially
+- Update PrototypeContext to handle variant changes dynamically
+- Add unit tests for variant swapping functionality
+
+### 15.2 Mobile-First Planning
+
+**Objective:** Default planning to mobile-first unless explicitly stated otherwise.
+
+**Status:** ✅ Implemented — SKILL-new-prototype now asks mobile-first question in Phase 1.
+
+### 15.3 Expanded Variant Library (35 Variants)
+
+**Objective:** Expand the variant library to include 35 variants.
+
+**Status:** In progress — 28 variants currently built.
+
+**Tasks:**
+- Complete remaining form control variants
+- Add mobile-specific layouts and navigation patterns
+- Document all variants in COMPONENTS.md
+
+### 15.4 Per-Project Component Registry
+
+**Objective:** Implement a per-project component registry.
+
+**Status:** ✅ Implemented — `src/components/projects/{slug}/` structure active, auto-registration working.
+
+### 15.5 OutOfScope Wrapper
+
+**Objective:** Implement an OutOfScope wrapper for deferred or secondary content.
+
+**Status:** Deferred — no current use case requiring this pattern.
+
+**Tasks:**
+- Create wrapper component with dashed border and label badge
+- Update existing components to use OutOfScope where applicable
+- Document usage in COMPONENTS.md
+
+### 15.6 SKILL-new-prototype Rewrite
+
+**Objective:** Rewrite the SKILL-new-prototype skill for improved usability.
+
+**Status:** Ongoing — skill functional, photo/sketch analysis deferred to post-MCP integration.
+
+**Tasks:**
+- Refactor skill into more modular structure
+- Improve conversational flow to handle user inputs more gracefully
+- Add support for photo/sketch analysis and automatic screen extraction
+- Update documentation in SKILL-new-prototype.md
+
+### 15.7 Hosting for Client Review
+
+**Objective:** Document hosting options for client review.
+
+**Status:** ✅ Implemented — see `docs/HOSTING.md` for Vercel, ngrok, and GitHub Pages instructions.
+
+### 15.8 Additional Form Control Variants
+
+**Objective:** Implement additional form control variants.
+
+**Status:** ✅ Implemented — TextInput, Checkbox, Radio, Select, Toggle, NumberInput, FileUpload all in `src/components/ui/`.
+
+### 15.9 Full Project Subfolder Structure
+
+**Objective:** Implement a full project subfolder structure.
+
+**Status:** ✅ Implemented — see `docs/STRUCTURE.md` and `docs/FRAMEWORK-vs-PROJECTS.md` for full documentation.
