@@ -3,11 +3,31 @@ import { Link } from 'react-router-dom'
 import { ReportLayout } from '../components/ReportLayout'
 import data from '../data/property-valuation.json'
 
+const ONSITE_COMPLETED_STORAGE_KEY = 'property-valuation-onsite-completed-items'
+
+function readOnsiteCompletedItemsFromStorage(): Record<string, number[]> {
+  try {
+    const raw = sessionStorage.getItem(ONSITE_COMPLETED_STORAGE_KEY)
+    if (!raw) return {}
+    const parsed = JSON.parse(raw) as unknown
+    if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+      return parsed as Record<string, number[]>
+    }
+  } catch {
+    /* ignore invalid JSON */
+  }
+  return {}
+}
+
 export default function ReportWriteOverviewPage() {
   const [selectedSectionKey, setSelectedSectionKey] = useState<string | null>(null)
   const [sectionTab, setSectionTab] = useState<'report' | 'structure' | 'evidence'>('report')
   const [mainTab, setMainTab] = useState<'sections' | 'todos' | 'documents'>('sections')
   const [reportText, setReportText] = useState<Record<string, string>>({})
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars -- setter reserved for future onsite sync / edits
+  const [onsiteCompletedItems, setOnsiteCompletedItems] = useState<Record<string, number[]>>(() =>
+    readOnsiteCompletedItemsFromStorage(),
+  )
 
   // Aggregate stats
   const completedSections = data.reportSections.filter((s) => s.generatedReportText).length
@@ -219,21 +239,28 @@ export default function ReportWriteOverviewPage() {
               </div>
             )}
 
-            {/* Check on Site Items */}
+            {/* Check on Site Items - completion status from onsite */}
             {selectedSection.checkOnSite && selectedSection.checkOnSite.length > 0 && (
               <div className="space-y-3">
-                <h3 className="font-medium text-gray-900">Check on Site Items</h3>
+                <h3 className="font-medium text-gray-900">Items Checked Onsite</h3>
                 <div className="space-y-2">
-                  {selectedSection.checkOnSite.map((item, idx) => (
-                    <div
-                      key={idx}
-                      className="flex items-center gap-3 rounded border border-gray-200 bg-white p-3"
-                    >
-                      <input type="checkbox" defaultChecked className="h-4 w-4 border-gray-400" />
-                      <span className="text-sm text-gray-800">{item}</span>
-                      <span className="ml-auto text-xs text-gray-700">Verified</span>
-                    </div>
-                  ))}
+                  {selectedSection.checkOnSite.map((item, idx) => {
+                    const wasChecked = (onsiteCompletedItems[selectedSection.sectionKey] || []).includes(idx)
+                    return (
+                      <div
+                        key={idx}
+                        className={`flex items-center gap-3 rounded border p-3 ${
+                          wasChecked ? 'border-gray-400 bg-gray-50' : 'border-gray-200 bg-white'
+                        }`}
+                      >
+                        <input type="checkbox" checked={wasChecked} readOnly className="h-4 w-4 border-gray-400" />
+                        <span className={`text-sm ${wasChecked ? 'text-gray-700' : 'text-gray-800'}`}>{item}</span>
+                        {wasChecked && (
+                          <span className="ml-auto text-xs text-gray-700">✓ Checked on site</span>
+                        )}
+                      </div>
+                    )
+                  })}
                 </div>
               </div>
             )}

@@ -9,14 +9,14 @@ export default function SubmitReportPage() {
     evidenceReviewed: false,
     valuationComplete: false,
   })
-  const [expandedSections, setExpandedSections] = useState<Record<string, boolean>>({})
+  const [sectionViews, setSectionViews] = useState<Record<string, 'report' | 'data' | 'analysis'>>({})
 
   const toggleCheck = (key: keyof typeof checks) => {
     setChecks((prev) => ({ ...prev, [key]: !prev[key] }))
   }
 
-  const toggleSection = (sectionKey: string) => {
-    setExpandedSections((prev) => ({ ...prev, [sectionKey]: !prev[sectionKey] }))
+  const setSectionView = (sectionKey: string, view: 'report' | 'data' | 'analysis') => {
+    setSectionViews((prev) => ({ ...prev, [sectionKey]: view }))
   }
 
   const completedSections = data.reportSections.filter((s) => s.generatedReportText).length
@@ -75,8 +75,9 @@ export default function SubmitReportPage() {
 
           <div className="divide-y divide-gray-200">
             {data.reportSections.map((section) => {
-              const isExpanded = expandedSections[section.sectionKey] ?? false
               const hasContent = !!section.generatedReportText
+              const currentView = sectionViews[section.sectionKey] || 'report'
+              const sectionEvidence = data.evidenceItems.filter((e) => e.sectionKey === section.sectionKey)
 
               return (
                 <div key={section.sectionKey} className="p-4">
@@ -93,69 +94,106 @@ export default function SubmitReportPage() {
                         </span>
                       )}
                     </div>
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-2">
                       <button
-                        onClick={() => toggleSection(section.sectionKey)}
-                        className="text-sm text-gray-700 hover:text-gray-900"
+                        onClick={() => setSectionView(section.sectionKey, 'report')}
+                        className={`rounded px-3 py-1 text-xs ${
+                          currentView === 'report'
+                            ? 'bg-gray-900 text-white'
+                            : 'border border-gray-400 text-gray-700 hover:bg-gray-100'
+                        }`}
                       >
-                        {isExpanded ? 'Collapse' : 'View'}
+                        Report
+                      </button>
+                      <button
+                        onClick={() => setSectionView(section.sectionKey, 'data')}
+                        className={`rounded px-3 py-1 text-xs ${
+                          currentView === 'data'
+                            ? 'bg-gray-900 text-white'
+                            : 'border border-gray-400 text-gray-700 hover:bg-gray-100'
+                        }`}
+                      >
+                        Gathered Data
+                      </button>
+                      <button
+                        onClick={() => setSectionView(section.sectionKey, 'analysis')}
+                        className={`rounded px-3 py-1 text-xs ${
+                          currentView === 'analysis'
+                            ? 'bg-gray-900 text-white'
+                            : 'border border-gray-400 text-gray-700 hover:bg-gray-100'
+                        }`}
+                      >
+                        Initial Analysis
                       </button>
                       <Link
                         to="/val/report-write"
-                        className="rounded border border-gray-400 px-3 py-1 text-sm text-gray-700 hover:bg-gray-100"
+                        className="ml-2 rounded border border-gray-400 px-3 py-1 text-sm text-gray-700 hover:bg-gray-100"
                       >
                         Edit
                       </Link>
                     </div>
                   </div>
 
-                  {/* Expanded Content */}
-                  {isExpanded && (
-                    <div className="mt-4 border-t border-gray-200 pt-4">
-                      {hasContent ? (
-                        <div className="space-y-4">
-                          <div className="rounded border border-gray-200 bg-gray-50 p-4">
-                            <p className="text-sm leading-relaxed text-gray-800">
-                              {section.generatedReportText}
-                            </p>
+                  {/* Always Expanded Content */}
+                  <div className="mt-4 border-t border-gray-200 pt-4">
+                    {currentView === 'report' && (
+                      <div className="rounded border border-gray-200 bg-gray-50 p-4">
+                        <p className="text-sm leading-relaxed text-gray-800">
+                          {section.generatedReportText || 'No report text generated yet.'}
+                        </p>
+                      </div>
+                    )}
+
+                    {currentView === 'data' && (
+                      <div className="space-y-4">
+                        {/* Show data fields and onsite observations */}
+                        <div className="space-y-2">
+                          <p className="text-xs font-medium text-gray-700 uppercase">Data Fields</p>
+                          <div className="grid gap-2 md:grid-cols-2">
+                            {section.fields.map((field) => (
+                              <div key={field.key} className="flex items-center justify-between rounded border border-gray-200 bg-white p-2">
+                                <span className="text-xs text-gray-700">{field.label}</span>
+                                <span className="text-xs font-medium text-gray-900">{field.value || '-'}</span>
+                              </div>
+                            ))}
                           </div>
-
-                          {/* AI Overview if available */}
-                          {section.aiOverview && (
-                            <div className="rounded border border-gray-200 bg-gray-100 p-3">
-                              <p className="text-xs font-medium text-gray-700 uppercase">AI Overview</p>
-                              <p className="mt-1 text-sm text-gray-800">{section.aiOverview}</p>
-                            </div>
-                          )}
-
-                          {/* Key Fields Summary */}
+                        </div>
+                        {section.checkOnSite && section.checkOnSite.length > 0 && (
                           <div className="space-y-2">
-                            <p className="text-xs font-medium text-gray-700 uppercase">Key Data Fields</p>
-                            <div className="grid gap-2 md:grid-cols-2">
-                              {section.fields.slice(0, 4).map((field) => (
-                                <div key={field.key} className="flex items-center justify-between rounded border border-gray-200 bg-white p-2">
-                                  <span className="text-xs text-gray-700">{field.label}</span>
-                                  <span className="text-xs font-medium text-gray-900">
-                                    {field.value || '-'}
-                                  </span>
+                            <p className="text-xs font-medium text-gray-700 uppercase">Onsite Check Items</p>
+                            <div className="space-y-1">
+                              {section.checkOnSite.map((item, idx) => (
+                                <div key={idx} className="flex items-center gap-2 text-sm text-gray-800">
+                                  <span>•</span>
+                                  <span>{item}</span>
                                 </div>
                               ))}
                             </div>
                           </div>
-                        </div>
-                      ) : (
-                        <div className="rounded border border-gray-200 bg-gray-50 p-4 text-center">
-                          <p className="text-sm text-gray-700">No report text generated for this section yet.</p>
-                          <Link
-                            to="/val/report-write"
-                            className="mt-2 inline-block text-sm text-gray-700 underline hover:text-gray-900"
-                          >
-                            Go to Report Writing to add content
-                          </Link>
-                        </div>
-                      )}
-                    </div>
-                  )}
+                        )}
+                      </div>
+                    )}
+
+                    {currentView === 'analysis' && (
+                      <div className="space-y-4">
+                        {/* Show evidence and AI analysis */}
+                        {sectionEvidence.length === 0 ? (
+                          <p className="text-sm text-gray-700">No evidence items for this section.</p>
+                        ) : (
+                          sectionEvidence.map((evidence) => (
+                            <div key={evidence.id} className="rounded border border-gray-400 bg-white p-3">
+                              <p className="text-sm text-gray-900">{evidence.content}</p>
+                              {evidence.aiGenerated && (
+                                <span className="mt-1 inline-block rounded bg-gray-100 px-2 py-1 text-xs">
+                                  AI: {evidence.aiConfidence}
+                                </span>
+                              )}
+                            </div>
+                          ))
+                        )}
+                      </div>
+                    )}
+                  </div>
                 </div>
               )
             })}

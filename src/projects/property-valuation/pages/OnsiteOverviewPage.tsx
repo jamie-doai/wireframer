@@ -1,11 +1,29 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ReportLayout } from '../components/ReportLayout'
 import data from '../data/property-valuation.json'
 
+const ONSITE_COMPLETED_STORAGE_KEY = 'property-valuation-onsite-completed-items'
+
+function readOnsiteCompletedItemsFromStorage(): Record<string, number[]> {
+  try {
+    const raw = sessionStorage.getItem(ONSITE_COMPLETED_STORAGE_KEY)
+    if (!raw) return {}
+    const parsed = JSON.parse(raw) as unknown
+    if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+      return parsed as Record<string, number[]>
+    }
+  } catch {
+    /* ignore invalid JSON */
+  }
+  return {}
+}
+
 export default function OnsiteOverviewPage() {
   const [selectedSectionKey, setSelectedSectionKey] = useState<string | null>(null)
-  const [completedItems, setCompletedItems] = useState<Record<string, number[]>>({})
+  const [completedItems, setCompletedItems] = useState<Record<string, number[]>>(() =>
+    readOnsiteCompletedItemsFromStorage(),
+  )
   const [sectionProgress, setSectionProgress] = useState<Record<string, 'not-started' | 'in-progress' | 'complete'>>({})
   const [sectionTab, setSectionTab] = useState<'todo' | 'evidence'>('todo')
 
@@ -24,6 +42,14 @@ export default function OnsiteOverviewPage() {
     acc[todo.sectionLabel].push(todo.item)
     return acc
   }, {} as Record<string, string[]>)
+
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(ONSITE_COMPLETED_STORAGE_KEY, JSON.stringify(completedItems))
+    } catch {
+      /* ignore quota or private mode */
+    }
+  }, [completedItems])
 
   const toggleTodoItem = (sectionKey: string, idx: number) => {
     setCompletedItems((prev) => {
@@ -71,13 +97,12 @@ export default function OnsiteOverviewPage() {
       {/* Title Row */}
       <div className="mb-4 flex items-center justify-between">
         <div>
-          <h1 className="text-xl font-bold text-gray-900">
-            {selectedSection ? selectedSection.sectionLabel : 'Onsite Inspection'}
-          </h1>
+          <h1 className="text-xl font-bold text-gray-900">Onsite Inspection</h1>
           <p className="text-sm text-gray-700">
             {selectedSection
-              ? `Section ${currentSectionIndex + 1} of ${data.reportSections.length} • ${data.propertyInfo.address}`
-              : `${Object.values(sectionProgress).filter((s) => s === 'complete').length} of ${data.reportSections.length} sections complete • ${data.propertyInfo.address}`}
+              ? `${selectedSection.sectionLabel} • Section ${currentSectionIndex + 1} of ${data.reportSections.length}`
+              : `${Object.values(sectionProgress).filter((s) => s === 'complete').length} of ${data.reportSections.length} sections complete`}
+            • {data.propertyInfo.address}
           </p>
         </div>
         <div className="flex items-center gap-3">
@@ -172,8 +197,7 @@ export default function OnsiteOverviewPage() {
               className="w-full border border-gray-400 bg-white px-3 py-2 text-sm text-gray-800 placeholder-gray-400"
             />
           )
-        case 'select':
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        case 'select': {
           const options = (field as unknown as { options?: string[] }).options || []
           return (
             <select
@@ -188,6 +212,7 @@ export default function OnsiteOverviewPage() {
               ))}
             </select>
           )
+        }
         case 'boolean':
           return (
             <div className="flex items-center gap-2">
@@ -250,14 +275,6 @@ export default function OnsiteOverviewPage() {
   // Section Detail Content
   const sectionDetailContent = selectedSection ? (
     <div className="space-y-6">
-      {/* AI Overview */}
-      {selectedSection.aiOverview && (
-        <div className="rounded border border-gray-400 bg-gray-100 p-4">
-          <p className="text-xs font-medium text-gray-700 uppercase">AI Overview</p>
-          <p className="mt-1 text-sm text-gray-800">{selectedSection.aiOverview}</p>
-        </div>
-      )}
-
       {/* Sub-tabs: To Do | Evidence */}
       <div className="border-b border-gray-400">
         <div className="flex gap-6">
@@ -287,6 +304,13 @@ export default function OnsiteOverviewPage() {
       {/* To Do Tab Content */}
       {sectionTab === 'todo' && (
         <div className="space-y-6">
+          {selectedSection.aiOverview && (
+            <div className="rounded border border-gray-400 bg-gray-100 p-4">
+              <p className="text-xs font-medium text-gray-700 uppercase">AI Overview</p>
+              <p className="mt-1 text-sm text-gray-800">{selectedSection.aiOverview}</p>
+            </div>
+          )}
+
           {/* Check on Site Items - Interactive */}
           {selectedSection.checkOnSite && selectedSection.checkOnSite.length > 0 && (
             <div className="space-y-3">
