@@ -20,7 +20,6 @@ const sidebarItems = [
 ]
 
 export default function ConfirmBookingPage() {
-  const parent = (data as any).parent
   const lessonId = 'lesson-001'
   const childId = 'child-001'
   const lessons = (data as any).lessons || []

@@ -67,12 +67,12 @@ export default function ReportWritingPage() {
   return (
     <PropertyValuationLayout sectionSidebar={sidebarContent}>
       <div className="px-6 py-8">
-        {/* Header */}
-        <div className="mb-6">
-          <h1 className="text-2xl font-bold text-gray-900">{section.sectionLabel}</h1>
-          <p className="mt-1 text-gray-700">
-            Section {currentSectionIndex + 1} of {data.reportSections.length}
-          </p>
+        {/* Subsection Header with section name and actions */}
+        <div className="mb-6 flex items-center justify-between border-b border-gray-400 pb-4">
+          <h2 className="text-xl font-bold text-gray-900">{section.sectionLabel}</h2>
+          <button className="rounded border border-gray-900 bg-gray-900 px-4 py-2 text-sm font-medium text-white hover:bg-gray-800">
+            Mark as Complete
+          </button>
         </div>
 
         {/* Tabs */}
@@ -81,7 +81,7 @@ export default function ReportWritingPage() {
         {/* Tab Content */}
         <div className="mt-6 space-y-6">
           {activeTab === 'report' && (
-            <div className="space-y-4">
+            <div className="space-y-6">
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <h3 className="font-semibold text-gray-900">Generated Report Text</h3>
@@ -242,6 +242,7 @@ export default function ReportWritingPage() {
                   </div>
                 ))
               )}
+            </div>
             </div>
           )}
         </div>

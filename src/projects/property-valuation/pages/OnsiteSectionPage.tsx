@@ -159,12 +159,17 @@ export default function OnsiteSectionPage() {
   return (
     <PropertyValuationLayout sectionSidebar={sidebarContent}>
       <div className="px-6 py-8">
-        {/* Header with Onsite badge */}
-        <div className="mb-6 flex items-center gap-3">
-          <h1 className="text-2xl font-bold text-gray-900">{section.sectionLabel}</h1>
-          <span className="rounded border border-gray-900 bg-gray-900 px-3 py-1 text-xs font-medium text-white">
-            ONSITE MODE
-          </span>
+        {/* Subsection Header with section name and actions */}
+        <div className="mb-6 flex items-center justify-between border-b border-gray-400 pb-4">
+          <div className="flex items-center gap-3">
+            <h2 className="text-xl font-bold text-gray-900">{section.sectionLabel}</h2>
+            <span className="rounded border border-gray-900 bg-gray-900 px-3 py-1 text-xs font-medium text-white">
+              ONSITE MODE
+            </span>
+          </div>
+          <button className="rounded border border-gray-900 bg-gray-900 px-4 py-2 text-sm font-medium text-white hover:bg-gray-800">
+            Mark as Complete
+          </button>
         </div>
 
         {/* Tabs */}
@@ -173,7 +178,8 @@ export default function OnsiteSectionPage() {
         {/* Tab Content */}
         <div className="mt-6 space-y-6">
           {activeTab === 'todo' && (
-            <>
+            <div className="space-y-6">
+
               {/* AI Overview */}
               {section.aiOverview && (
                 <Alert type="info">
@@ -233,13 +239,7 @@ export default function OnsiteSectionPage() {
                 </div>
               </div>
 
-              {/* Section Complete CTA */}
-              <div className="border-t border-gray-400 pt-6">
-                <button className="rounded border border-gray-900 bg-gray-900 px-6 py-3 font-medium text-white hover:bg-gray-800">
-                  Mark Section Complete
-                </button>
-              </div>
-            </>
+            </div>
           )}
 
           {activeTab === 'evidence' && (
@@ -286,6 +286,7 @@ export default function OnsiteSectionPage() {
                   </div>
                 ))
               )}
+            </div>
             </div>
           )}
         </div>

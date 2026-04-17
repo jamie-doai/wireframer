@@ -10,36 +10,73 @@ type ReportLayoutProps = {
 
 export function ReportLayout({ header, sidebar, children }: ReportLayoutProps) {
   const nav = data.navigation
+  const secondaryNav = nav.secondary?.admin || []
   const hasSidebar = sidebar !== null
 
   return (
     <div className="flex min-h-screen bg-white">
-      {/* Main Navigation Sidebar (NavC style) - Fixed */}
-      <nav className="fixed left-0 top-0 z-20 h-screen w-48 flex-col border-r border-gray-400 bg-white p-6">
-        <div className="border-b border-gray-400 pb-6">
-          <span className="font-medium text-gray-800">{nav.logo}</span>
+      {/* Main Navigation Sidebar - Fixed */}
+      <nav className="fixed left-0 top-0 z-20 h-screen w-45 flex flex-col bg-gray-100 border-r border-gray-400">
+        {/* Header */}
+        <div className="p-6 border-b border-gray-400">
+          <h1 className="text-xl font-bold text-gray-800">{nav.logo}</h1>
         </div>
-        <ul className="flex flex-1 flex-col gap-3 py-6">
-          {nav.primary.map((link) => (
-            <li key={link.href}>
-              <Link
-                to={link.href}
-                className="text-sm text-gray-800 underline-offset-2 hover:underline"
-              >
-                {link.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-        <div className="border-t border-gray-400 pt-3 text-xs font-medium text-gray-800">
-          {nav.username}
+
+        {/* Primary Navigation */}
+        <div className="flex-1 p-4">
+          <ul className="space-y-1">
+            {nav.primary.map((link) => {
+              const isActive = link.href !== '#'
+              return (
+                <li key={link.href}>
+                  {link.href === '#' ? (
+                    <button
+                      className="w-full px-4 py-3 text-left text-sm text-gray-600 cursor-not-allowed"
+                      disabled
+                    >
+                      {link.label}
+                    </button>
+                  ) : (
+                    <Link
+                      to={link.href}
+                      className={`block px-4 py-3 text-sm ${
+                        isActive
+                          ? 'bg-gray-900 text-white font-medium'
+                          : 'text-gray-800 hover:bg-gray-200'
+                      }`}
+                    >
+                      {link.label}
+                    </Link>
+                  )}
+                </li>
+              )
+            })}
+          </ul>
         </div>
+
+        {/* Secondary Navigation (Footer) */}
+        {secondaryNav.length > 0 && (
+          <div className="border-t border-gray-400">
+            <ul className="p-4 space-y-1">
+              {secondaryNav.map((link) => (
+                <li key={link.label}>
+                  <button
+                    className="w-full px-4 py-3 text-left text-sm text-gray-800 hover:bg-gray-200 cursor-not-allowed"
+                    disabled
+                  >
+                    {link.label}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </nav>
 
       {/* Main Area - positioned to the right of nav */}
-      <div className="ml-48 flex flex-1 flex-col">
+      <div className="ml-45 flex flex-1 flex-col">
         {/* Fixed Header */}
-        <header className="fixed left-48 right-0 top-0 z-10 border-b border-gray-400 bg-white">
+        <header className="fixed left-45 right-0 top-0 z-10 border-b border-gray-400 bg-white">
           {header}
         </header>
 
@@ -48,7 +85,7 @@ export function ReportLayout({ header, sidebar, children }: ReportLayoutProps) {
           {/* mt-32 for header height */}
           {/* Sidebar - Fixed below header (conditional) */}
           {hasSidebar && (
-            <aside className="fixed bottom-0 left-48 top-32 w-64 overflow-y-auto border-r border-gray-400 bg-white">
+            <aside className="fixed bottom-0 left-45 top-32 w-64 overflow-y-auto border-r border-gray-400 bg-white">
               {sidebar}
             </aside>
           )}

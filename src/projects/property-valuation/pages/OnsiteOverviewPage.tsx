@@ -26,6 +26,8 @@ export default function OnsiteOverviewPage() {
   )
   const [sectionProgress, setSectionProgress] = useState<Record<string, 'not-started' | 'in-progress' | 'complete'>>({})
   const [sectionTab, setSectionTab] = useState<'todo' | 'evidence'>('todo')
+  const [mainTab, setMainTab] = useState<'sections' | 'onsite' | 'documents'>('sections')
+  const [expandedDocs, setExpandedDocs] = useState<string[]>([])
 
   // Aggregate all check-on-site items grouped by section
   const allTodoItems = data.reportSections.flatMap((section) =>
@@ -97,12 +99,13 @@ export default function OnsiteOverviewPage() {
       {/* Title Row */}
       <div className="mb-4 flex items-center justify-between">
         <div>
-          <h1 className="text-xl font-bold text-gray-900">Onsite Inspection</h1>
-          <p className="text-sm text-gray-700">
-            {selectedSection
-              ? `${selectedSection.sectionLabel} • Section ${currentSectionIndex + 1} of ${data.reportSections.length}`
-              : `${Object.values(sectionProgress).filter((s) => s === 'complete').length} of ${data.reportSections.length} sections complete`}
-            • {data.propertyInfo.address}
+          <div className="flex items-baseline gap-3">
+            <h1 className="text-2xl font-bold text-gray-900">Onsite Inspection</h1>
+            <span className="text-2xl font-bold text-gray-900">•</span>
+            <h2 className="text-2xl font-bold text-gray-900">{data.propertyInfo.address}</h2>
+          </div>
+          <p className="mt-1 text-sm text-gray-700">
+            {data.propertyInfo.propertyType} • {Object.values(sectionProgress).filter((s) => s === 'complete').length} of {data.reportSections.length} sections complete
           </p>
         </div>
         <div className="flex items-center gap-3">
@@ -118,36 +121,46 @@ export default function OnsiteOverviewPage() {
         </div>
       </div>
 
-      {/* Status buttons - only show when viewing a section */}
-      {selectedSection && (
-        <div className="flex items-center gap-3">
+      {/* Main Tabs */}
+      <div className="border-b border-gray-400">
+        <div className="flex gap-6">
           <button
-            onClick={() => markSectionProgress(selectedSection.sectionKey, 'in-progress')}
-            className={`rounded px-3 py-1 text-xs ${
-              sectionProgress[selectedSection.sectionKey] === 'in-progress'
-                ? 'bg-gray-200 text-gray-900'
-                : 'border border-gray-400 text-gray-700 hover:bg-gray-100'
+            onClick={() => setMainTab('sections')}
+            className={`border-b-2 px-4 py-2 text-sm font-medium ${
+              mainTab === 'sections'
+                ? 'border-gray-800 text-gray-900'
+                : 'border-transparent text-gray-700 hover:text-gray-900'
             }`}
           >
-            Mark In Progress
+            Report Sections
           </button>
           <button
-            onClick={() => markSectionProgress(selectedSection.sectionKey, 'complete')}
-            className={`rounded px-3 py-1 text-xs ${
-              sectionProgress[selectedSection.sectionKey] === 'complete'
-                ? 'bg-gray-900 text-white'
-                : 'border border-gray-400 text-gray-700 hover:bg-gray-100'
+            onClick={() => setMainTab('onsite')}
+            className={`border-b-2 px-4 py-2 text-sm font-medium ${
+              mainTab === 'onsite'
+                ? 'border-gray-800 text-gray-900'
+                : 'border-transparent text-gray-700 hover:text-gray-900'
             }`}
           >
-            Mark Complete
+            To Do Onsite ({allTodoItems.length})
+          </button>
+          <button
+            onClick={() => setMainTab('documents')}
+            className={`border-b-2 px-4 py-2 text-sm font-medium ${
+              mainTab === 'documents'
+                ? 'border-gray-800 text-gray-900'
+                : 'border-transparent text-gray-700 hover:text-gray-900'
+            }`}
+          >
+            Document Analysis
           </button>
         </div>
-      )}
+      </div>
     </div>
   )
 
-  // Sidebar Component - always visible
-  const sidebar = (
+  // Sidebar Component - only show on Report Sections tab
+  const sidebar = mainTab === 'sections' ? (
     <div className="p-4">
       <p className="mb-3 text-xs font-semibold uppercase text-gray-700">Report Sections</p>
       <div className="space-y-1">
@@ -174,7 +187,7 @@ export default function OnsiteOverviewPage() {
         ))}
       </div>
     </div>
-  )
+  ) : null
 
   // Editable field renderer for onsite mode
   const renderEditableField = (field: typeof data.reportSections[0]['fields'][0]) => {
@@ -275,6 +288,22 @@ export default function OnsiteOverviewPage() {
   // Section Detail Content
   const sectionDetailContent = selectedSection ? (
     <div className="space-y-6">
+      {/* Subsection Header with section name and actions */}
+      <div className="flex items-center justify-between border-b border-gray-400 pb-4">
+        <div className="flex items-center gap-3">
+          <h2 className="text-xl font-bold text-gray-900">{selectedSection.sectionLabel}</h2>
+          <span className="rounded border border-gray-900 bg-gray-900 px-3 py-1 text-xs font-medium text-white">
+            ONSITE MODE
+          </span>
+        </div>
+        <button
+          onClick={() => markSectionProgress(selectedSection.sectionKey, 'complete')}
+          className="rounded border border-gray-900 bg-gray-900 px-4 py-2 text-sm font-medium text-white hover:bg-gray-800"
+        >
+          Mark as Complete
+        </button>
+      </div>
+
       {/* Sub-tabs: To Do | Evidence */}
       <div className="border-b border-gray-400">
         <div className="flex gap-6">
@@ -440,6 +469,29 @@ export default function OnsiteOverviewPage() {
     </div>
   ) : null
 
+  // Helper: Get evidence items for a document
+  const getDocumentEvidence = (docId: string) => {
+    return data.evidenceItems.filter((e) => e.sourceDocumentId === docId)
+  }
+
+  // Helper: Map sectionKey to display name
+  const getCategoryLabel = (sectionKey: string) => {
+    const section = data.reportSections.find((s) => s.sectionKey === sectionKey)
+    return section?.sectionLabel || sectionKey
+  }
+
+  // Helper: Get status badge for evidence based on aiConfidence
+  const getEvidenceStatusBadge = (aiConfidence?: string | null) => {
+    switch (aiConfidence) {
+      case 'high':
+        return { text: 'Verified', colorClass: 'border-l-green-500', badgeClass: 'bg-gray-900 text-white' }
+      case 'medium':
+        return { text: 'Partial', colorClass: 'border-l-orange-400', badgeClass: 'bg-gray-100 text-gray-900' }
+      default:
+        return { text: 'Pending', colorClass: 'border-l-gray-300', badgeClass: 'bg-white text-gray-700' }
+    }
+  }
+
   // Sections List Content
   const sectionsListContent = (
     <div className="space-y-6">
@@ -485,35 +537,160 @@ export default function OnsiteOverviewPage() {
           </button>
         ))}
       </div>
+    </div>
+  )
 
-      {/* Grouped To Do Items */}
-      {Object.keys(groupedTodos).length > 0 && (
-        <div className="space-y-6">
-          <h3 className="font-semibold text-gray-900">To Do Onsite</h3>
-          {Object.entries(groupedTodos).map(([sectionLabel, items]) => (
-            <div key={sectionLabel} className="space-y-2">
-              <h4 className="font-medium text-gray-900">{sectionLabel}</h4>
-              <div className="space-y-2">
-                {items.map((item, idx) => (
-                  <div
-                    key={idx}
-                    className="flex items-start gap-3 rounded border border-gray-200 bg-white p-3"
-                  >
-                    <input type="checkbox" className="mt-0.5 h-4 w-4 border-gray-400" />
-                    <span className="text-sm text-gray-800">{item}</span>
-                  </div>
-                ))}
+  // To Do Onsite Tab Content
+  const onsiteListContent = (
+    <div className="space-y-6">
+      {Object.entries(groupedTodos).map(([sectionLabel, items]) => (
+        <div key={sectionLabel} className="space-y-3">
+          <h3 className="font-semibold text-gray-900">{sectionLabel}</h3>
+          <div className="space-y-2">
+            {items.map((item, idx) => (
+              <div
+                key={idx}
+                className="flex items-start gap-3 rounded border border-gray-200 bg-white p-3"
+              >
+                <input type="checkbox" className="mt-0.5 h-4 w-4 border-gray-400" />
+                <span className="text-sm text-gray-800">{item}</span>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
+        </div>
+      ))}
+      {Object.keys(groupedTodos).length === 0 && (
+        <div className="rounded border border-gray-400 bg-gray-100 p-8 text-center">
+          <p className="text-gray-700">No onsite items for this property</p>
         </div>
       )}
     </div>
   )
 
+  // Document Analysis Tab Content
+  const documentsContent = (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <p className="text-sm text-gray-700">
+          {data.documents.filter((d) => d.documentType !== 'photo').length} documents analyzed.
+        </p>
+      </div>
+
+      <div className="space-y-4">
+        {data.documents
+          .filter((d) => d.documentType !== 'photo')
+          .map((doc) => {
+            const isExpanded = expandedDocs.includes(doc.id)
+            const docEvidence = getDocumentEvidence(doc.id)
+            const verifiedCount = docEvidence.filter((e) => e.aiConfidence === 'high').length
+            const partialCount = docEvidence.filter((e) => e.aiConfidence === 'medium').length
+
+            return (
+              <div key={doc.id} className="rounded border border-gray-400 bg-white">
+                {/* Document Header Card */}
+                <div className="p-4">
+                  <div className="flex items-start gap-3">
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-3 flex-wrap">
+                        {/* Document Name */}
+                        <h4 className="font-medium text-gray-900">{doc.fileName}</h4>
+
+                        {/* Document Type Badge */}
+                        <span
+                          className={`rounded px-2 py-1 text-xs ${
+                            doc.documentType === 'previous_report'
+                              ? 'border border-gray-900 bg-gray-900 text-white'
+                              : 'border border-gray-400 bg-gray-100 text-gray-900'
+                          }`}
+                        >
+                          {doc.documentType}
+                        </span>
+                      </div>
+
+                      {/* Stats */}
+                      <p className="mt-1 text-xs text-gray-700">
+                        {docEvidence.length} claims, {verifiedCount} verified, {partialCount} partial
+                      </p>
+                    </div>
+
+                    {/* Action Buttons */}
+                    <div className="flex items-center gap-2">
+                      <button
+                        onClick={() =>
+                          setExpandedDocs((prev) =>
+                            prev.includes(doc.id) ? prev.filter((id) => id !== doc.id) : [...prev, doc.id],
+                          )
+                        }
+                        className="rounded border border-gray-400 px-3 py-1 text-xs font-medium text-gray-700 hover:bg-gray-100"
+                      >
+                        {isExpanded ? 'Collapse' : 'Expand'}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Expanded Evidence Cards */}
+                {isExpanded && docEvidence.length > 0 && (
+                  <div className="border-t border-gray-200 bg-gray-50 p-4">
+                    <p className="mb-3 text-xs font-medium text-gray-700 uppercase">
+                      Extracted Facts ({docEvidence.length})
+                    </p>
+                    <div className="space-y-3">
+                      {docEvidence.map((evidence) => {
+                        const status = getEvidenceStatusBadge(evidence.aiConfidence)
+                        return (
+                          <div
+                            key={evidence.id}
+                            className={`rounded border border-gray-300 bg-white p-3 border-l-4 ${status.colorClass}`}
+                          >
+                            <div className="flex items-start justify-between gap-3">
+                              <div className="flex-1">
+                                {/* Category and Status */}
+                                <div className="flex items-center gap-2 mb-2">
+                                  <span className="rounded bg-gray-100 px-2 py-0.5 text-xs text-gray-700">
+                                    {getCategoryLabel(evidence.sectionKey)}
+                                  </span>
+                                  <span className={`rounded px-2 py-0.5 text-xs ${status.badgeClass}`}>
+                                    {status.text}
+                                  </span>
+                                </div>
+
+                                {/* Fact Content */}
+                                <p className="text-sm text-gray-800">{evidence.content}</p>
+
+                                {/* Source Reference */}
+                                {evidence.sourceExtract && (
+                                  <p className="mt-2 text-xs text-gray-500 italic">
+                                    &ldquo;{evidence.sourceExtract}&rdquo;
+                                  </p>
+                                )}
+                              </div>
+                            </div>
+                          </div>
+                        )
+                      })}
+                    </div>
+                  </div>
+                )}
+
+                {/* Expanded but no evidence */}
+                {isExpanded && docEvidence.length === 0 && (
+                  <div className="border-t border-gray-200 bg-gray-50 p-4">
+                    <p className="text-sm text-gray-500">No extracted facts for this document</p>
+                  </div>
+                )}
+              </div>
+            )
+          })}
+      </div>
+    </div>
+  )
+
   return (
     <ReportLayout header={reportHeader} sidebar={sidebar}>
-      {selectedSection ? sectionDetailContent : sectionsListContent}
+      {mainTab === 'sections' && (selectedSection ? sectionDetailContent : sectionsListContent)}
+      {mainTab === 'onsite' && onsiteListContent}
+      {mainTab === 'documents' && documentsContent}
     </ReportLayout>
   )
 }

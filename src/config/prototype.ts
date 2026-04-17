@@ -3,7 +3,7 @@ export const prototype = {
   name: 'Property Valuation Tool - Research to Report',
   nav: 'NavC',
   layout: 'LayoutSidebar',
-  sidebar: 'SidebarC',
+  sidebar: 'SidebarD',
   data: 'property-valuation',
   analytics: false,
   flows: ['property-research-flow'],

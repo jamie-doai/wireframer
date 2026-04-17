@@ -24,10 +24,10 @@ export default function ReportWriteOverviewPage() {
   const [sectionTab, setSectionTab] = useState<'report' | 'structure' | 'evidence'>('report')
   const [mainTab, setMainTab] = useState<'sections' | 'todos' | 'documents'>('sections')
   const [reportText, setReportText] = useState<Record<string, string>>({})
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars -- setter reserved for future onsite sync / edits
-  const [onsiteCompletedItems, setOnsiteCompletedItems] = useState<Record<string, number[]>>(() =>
+  const [onsiteCompletedItems] = useState<Record<string, number[]>>(() =>
     readOnsiteCompletedItemsFromStorage(),
   )
+  // Note: onsiteCompletedItems is read-only for now; setter reserved for future onsite sync / edits
   const [expandedDocs, setExpandedDocs] = useState<string[]>([])
 
   // Aggregate stats
@@ -63,13 +63,13 @@ export default function ReportWriteOverviewPage() {
       {/* Title Row */}
       <div className="mb-4 flex items-center justify-between">
         <div>
-          <h1 className="text-xl font-bold text-gray-900">
-            {selectedSection ? selectedSection.sectionLabel : 'Report Writing'}
-          </h1>
-          <p className="text-sm text-gray-700">
-            {selectedSection
-              ? `Section ${currentSectionIndex + 1} of ${data.reportSections.length} • ${data.propertyInfo.address}`
-              : `${completedSections} of ${data.reportSections.length} sections written • ${data.propertyInfo.address}`}
+          <div className="flex items-baseline gap-3">
+            <h1 className="text-2xl font-bold text-gray-900">Report Writing</h1>
+            <span className="text-2xl font-bold text-gray-900">•</span>
+            <h2 className="text-2xl font-bold text-gray-900">{data.propertyInfo.address}</h2>
+          </div>
+          <p className="mt-1 text-sm text-gray-700">
+            {data.propertyInfo.propertyType} • {completedSections} of {data.reportSections.length} sections written
           </p>
         </div>
         <div className="flex items-center gap-3">
@@ -183,6 +183,14 @@ export default function ReportWriteOverviewPage() {
   // Section Detail Content
   const sectionDetailContent = selectedSection ? (
     <div className="space-y-6">
+      {/* Subsection Header with section name and actions */}
+      <div className="flex items-center justify-between border-b border-gray-400 pb-4">
+        <h2 className="text-xl font-bold text-gray-900">{selectedSection.sectionLabel}</h2>
+        <button className="rounded border border-gray-900 bg-gray-900 px-4 py-2 text-sm font-medium text-white hover:bg-gray-800">
+          Mark as Complete
+        </button>
+      </div>
+
       {/* Section Sub-tabs: Report | Structure | Evidence */}
       <div className="border-b border-gray-400">
         <div className="flex gap-6">

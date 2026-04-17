@@ -25,7 +25,11 @@ export default {
       ],
       mono: ['ui-monospace', 'Consolas', 'monospace'],
     },
-    extend: {},
+    extend: {
+      spacing: {
+        '45': '11.25rem', // 180px - custom width for sidebar (75% of w-60)
+      },
+    },
   },
   plugins: [],
 } satisfies Config

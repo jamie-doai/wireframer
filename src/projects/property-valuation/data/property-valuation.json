@@ -1,25 +1,43 @@
 {
   "navigation": {
-    "logo": "Logan Stone Valuations",
+    "logo": "Logan Stone",
     "username": "William Lawler",
     "primary": [
       {
         "label": "Dashboard",
-        "href": "/val/dashboard"
+        "href": "#",
+        "icon": "🏠"
       },
       {
         "label": "Documents",
-        "href": "/val/documents"
-      },
-      {
-        "label": "Report",
-        "href": "/val/report"
-      },
-      {
-        "label": "Submit",
-        "href": "/val/submit"
+        "href": "/val/documents",
+        "icon": "📁"
       }
     ],
+    "secondary": {
+      "admin": [
+        {
+          "label": "Admin",
+          "href": "#",
+          "icon": "🛡️"
+        },
+        {
+          "label": "Settings",
+          "href": "#",
+          "icon": "⚙️"
+        },
+        {
+          "label": "Dark Mode",
+          "href": "#",
+          "icon": "🌙"
+        },
+        {
+          "label": "Logout",
+          "href": "#",
+          "icon": "🚪"
+        }
+      ]
+    },
     "contextual": {
       "/val/documents": [
         {

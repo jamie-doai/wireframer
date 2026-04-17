@@ -112,8 +112,12 @@ export default function ReportOverviewPage() {
       {/* Title Row */}
       <div className="mb-4 flex items-center justify-between">
         <div>
-          <h1 className="text-xl font-bold text-gray-900">Commercial Property Report</h1>
-          <p className="text-sm text-gray-700">{data.propertyInfo.address}</p>
+          <div className="flex items-baseline gap-3">
+            <h1 className="text-2xl font-bold text-gray-900">Research</h1>
+            <span className="text-2xl font-bold text-gray-900">•</span>
+            <h2 className="text-2xl font-bold text-gray-900">{data.propertyInfo.address}</h2>
+          </div>
+          <p className="mt-1 text-sm text-gray-700">{data.propertyInfo.propertyType}</p>
         </div>
         <Link
           to="/val/onsite"
