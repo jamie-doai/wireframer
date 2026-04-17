@@ -1,10 +1,10 @@
 export const prototype = {
-  activeProject: 'prescription-manager',
-  name: 'Prescription Manager - Change Request Flow',
-  nav: 'NavA',
-  layout: 'LayoutFull',
-  sidebar: '',
-  data: 'prescription-manager',
+  activeProject: 'property-valuation',
+  name: 'Property Valuation Tool - Research to Report',
+  nav: 'NavC',
+  layout: 'LayoutSidebar',
+  sidebar: 'SidebarC',
+  data: 'property-valuation',
   analytics: false,
-  flows: ['prescription-change-flow'],
+  flows: ['property-research-flow'],
 } as const

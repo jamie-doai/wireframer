@@ -1,0 +1,1802 @@
+{
+  "navigation": {
+    "logo": "Logan Stone Valuations",
+    "username": "William Lawler",
+    "primary": [
+      { "label": "Dashboard", "href": "/val/dashboard" },
+      { "label": "Documents", "href": "/val/documents" },
+      { "label": "Report", "href": "/val/report" },
+      { "label": "Submit", "href": "/val/submit" }
+    ],
+    "contextual": {
+      "/val/documents": [
+        { "label": "Analyze Documents", "href": "/val/loading" }
+      ],
+      "/val/report": [
+        { "label": "Start Onsite", "href": "/val/onsite" }
+      ],
+      "/val/onsite-complete": [
+        { "label": "Start Report Writing", "href": "/val/report-write" }
+      ],
+      "/val/report-write": [
+        { "label": "Submit Report", "href": "/val/submit" }
+      ]
+    }
+  },
+  "propertyInfo": {
+    "id": 11536,
+    "address": "1001 Windsor Avenue, Hastings",
+    "propertyType": "Commercial - Industrial/Warehouse with Office",
+    "legalDescription": "Lot 1 DP 548723",
+    "titleIdentifier": "HA45D/670334",
+    "landArea": 548,
+    "tenure": "Freehold - Fee Simple",
+    "zoning": "General Industrial Zone",
+    "inspectionDate": "2025-12-15",
+    "valuationDate": "2025-12-16",
+    "status": "In Progress",
+    "assignedValuer": "William Lawler",
+    "clientName": "Hastings Industrial Holdings Ltd",
+    "purpose": "Secured Lending",
+    "sharepointFolderUrl": "https://loganstonehb.sharepoint.com/Shared%20Documents/1001-Windsor",
+    "createdAt": "2025-12-10T08:00:00Z",
+    "updatedAt": "2025-12-16T14:30:00Z"
+  },
+  "reportSections": [
+    {
+      "sectionKey": "property_overview",
+      "sectionLabel": "Property Overview",
+      "displayOrder": 1,
+      "propertyTypes": ["Commercial"],
+      "status": "completed",
+      "generatedReportText": "1001 Windsor Avenue, Hastings is a commercial industrial property comprising a warehouse and office component. The property was inspected on 15 December 2025 in the presence of James Thompson, property manager for Hastings Industrial Holdings. The land area is 548 square metres held in fee simple freehold tenure per Certificate of Title HA45D/670334. The property presents well externally with good street appeal and adequate vehicle access for industrial vehicles.",
+      "aiOverview": "Commercial industrial property with warehouse and office components. Good street presentation and adequate industrial access. Land area 548m² freehold.",
+      "checkOnSite": [
+        "Verify land area matches title documentation",
+        "Confirm tenure is Freehold - Fee Simple",
+        "Check owner/tenant availability for inspection"
+      ],
+      "fields": [
+        {
+          "key": "inspection_date",
+          "label": "Inspection Date",
+          "type": "date",
+          "value": "2025-12-15",
+          "required": true,
+          "placeholder": "",
+          "helpText": "Date you physically inspected the property."
+        },
+        {
+          "key": "owner_occupier_on_day",
+          "label": "Owner / Tenant Present",
+          "type": "text",
+          "value": "James Thompson (property manager, Hastings Industrial Holdings)",
+          "required": false,
+          "placeholder": "e.g. Frank Jones (property manager)",
+          "helpText": "Name and role of person present at inspection."
+        },
+        {
+          "key": "total_area_m2_confirmed",
+          "label": "Land Area (m²) — confirmed",
+          "type": "number",
+          "value": 548,
+          "required": false,
+          "placeholder": "e.g. 548",
+          "helpText": "Verify land area against title documents. Note any discrepancy."
+        },
+        {
+          "key": "tenure_noted",
+          "label": "Tenure",
+          "type": "select",
+          "value": "Freehold – Fee Simple",
+          "required": false,
+          "options": ["Freehold – Fee Simple", "Leasehold", "Unit Title", "Cross Lease"],
+          "placeholder": "",
+          "helpText": "Confirm the tenure type."
+        },
+        {
+          "key": "overview_notes",
+          "label": "General Notes",
+          "type": "textarea",
+          "value": "Property presents well externally. Good street appeal on Windsor Avenue. Site is tidy and well maintained. Access appears adequate for industrial vehicles. Property manager cooperative and provided lease documentation on the day.",
+          "required": false,
+          "placeholder": "e.g. Good presentation, well maintained externally",
+          "helpText": "First-impression notes from the inspection."
+        }
+      ]
+    },
+    {
+      "sectionKey": "site_land",
+      "sectionLabel": "Site & Land",
+      "displayOrder": 2,
+      "propertyTypes": ["Commercial"],
+      "status": "completed",
+      "generatedReportText": "The site comprises 548 square metres with a regular rectangular shape measuring approximately 18.5 metres frontage by 29.6 metres depth. The topography is level and the site is well above street level with no evidence of flooding. Vehicle access is via two points on Windsor Avenue — a main entrance with electric gates and a separate loading bay access. The site provides eight marked car parking spaces including one disabled space, and the concrete yard area of approximately 150m² provides adequate circulation for industrial vehicles.",
+      "aiOverview": "Regular rectangular site (548m²), level topography, dual vehicle access, 8 parking spaces with concrete yard area.",
+      "checkOnSite": [
+        "Verify site dimensions match survey plan",
+        "Confirm topography and drainage observed",
+        "Count and verify car parking spaces",
+        "Check services connections (power, water, sewer)"
+      ],
+      "fields": [
+        {
+          "key": "site_shape",
+          "label": "Site Shape",
+          "type": "select",
+          "value": "Regular – rectangular",
+          "required": false,
+          "options": ["Regular – rectangular", "Regular – square", "Irregular", "Corner site", "Through-block"],
+          "placeholder": "",
+          "helpText": "Site shape as observed."
+        },
+        {
+          "key": "site_dimensions",
+          "label": "Site Dimensions (approx.)",
+          "type": "text",
+          "value": "18.5m frontage × 29.6m depth",
+          "required": false,
+          "placeholder": "e.g. 18m frontage × 30m depth",
+          "helpText": "Approximate dimensions including frontage and depth."
+        },
+        {
+          "key": "topography",
+          "label": "Contour / Topography",
+          "type": "select",
+          "value": "Level",
+          "required": false,
+          "options": ["Level", "Gently sloping", "Sloping", "Steep"],
+          "placeholder": "",
+          "helpText": "Contour of the site as observed."
+        },
+        {
+          "key": "access_observed",
+          "label": "Access & Frontage",
+          "type": "text",
+          "value": "18.5m to Windsor Avenue. Two vehicle access points — main entrance with electric gates and separate loading bay access to rear. Vehicle access adequate for B-double trucks.",
+          "required": false,
+          "placeholder": "e.g. 18m to Queen St East, rear ROW access, vehicle access adequate",
+          "helpText": "Describe street frontage and vehicle / pedestrian access observed."
+        },
+        {
+          "key": "car_parking_count",
+          "label": "Car Parks (count)",
+          "type": "number",
+          "value": 8,
+          "required": false,
+          "placeholder": "e.g. 12",
+          "helpText": "Count of on-site car parking spaces observed."
+        },
+        {
+          "key": "car_parking_type",
+          "label": "Car Parking Type",
+          "type": "select",
+          "value": "On-site paved",
+          "required": false,
+          "options": ["On-site paved", "On-site gravel", "Off-site secured", "On-street metered", "On-street unrestricted", "Combination"],
+          "placeholder": "",
+          "helpText": "Type of car parking available."
+        },
+        {
+          "key": "services_observed",
+          "label": "Services Observed",
+          "type": "textarea",
+          "value": "Mains water connected, sewerage to council network, 3-phase power supply (verified with property manager), fibre internet connection available (Chorus ONT visible), stormwater to council network.",
+          "required": false,
+          "placeholder": "e.g. Mains water, sewerage, 3-phase power, fibre connected",
+          "helpText": "Note reticulated services observed connected to the site."
+        },
+        {
+          "key": "liquefaction_signage",
+          "label": "Liquefaction / Hazard Notices",
+          "type": "text",
+          "value": "HBRC hazard notice on file — medium liquefaction zone. No active notices on site.",
+          "required": false,
+          "placeholder": "e.g. HBRC hazard notice on file — medium liquefaction",
+          "helpText": "Note any hazard notices or placard information observed on-site."
+        },
+        {
+          "key": "encroachments_observed",
+          "label": "Encroachments",
+          "type": "text",
+          "value": "None observed. Boundary fencing aligned with title plan. No apparent encroachments from adjoining properties.",
+          "required": false,
+          "placeholder": "e.g. None observed",
+          "helpText": "Note any apparent encroachments onto or from the site."
+        }
+      ]
+    },
+    {
+      "sectionKey": "building",
+      "sectionLabel": "Building",
+      "displayOrder": 3,
+      "propertyTypes": ["Commercial"],
+      "status": "completed",
+      "generatedReportText": "The building comprises a warehouse component of 298 square metres and an office component of 150 square metres, providing a total net lettable area of 448 square metres. The building was constructed circa 2002 and is in good overall condition with minor maintenance items identified. Construction comprises reinforced concrete foundation pads and slab floor, steel portal frame, tilt-panel concrete walls to warehouse, Colorsteel cladding and roofing, and aluminium window joinery to the office area.",
+      "aiOverview": "Warehouse (298m²) + Office (150m²), NLA 448m², circa 2002 construction, good condition with minor maintenance items.",
+      "checkOnSite": [
+        "Verify building areas match lease documents",
+        "Confirm construction type and materials",
+        "Assess overall building condition rating",
+        "Identify any deferred maintenance items"
+      ],
+      "fields": [
+        {
+          "key": "building_use",
+          "label": "Building Use",
+          "type": "select",
+          "value": "Industrial – Warehouse with Office",
+          "required": false,
+          "options": ["Industrial – Warehouse", "Industrial – Warehouse with Office", "Industrial – Manufacturing", "Commercial Office", "Retail – Large Format", "Retail – Strip / CBD", "Mixed Use – Office/Retail", "Hospitality / Restaurant", "Healthcare / Medical", "Other"],
+          "placeholder": "",
+          "helpText": "Select the primary use of the building as observed."
+        },
+        {
+          "key": "year_approx",
+          "label": "Approximate Year Built",
+          "type": "text",
+          "value": "circa 2002",
+          "required": false,
+          "placeholder": "e.g. circa 1975",
+          "helpText": "Estimated year of construction based on construction type and condition."
+        },
+        {
+          "key": "construction_description",
+          "label": "Construction Description",
+          "type": "textarea",
+          "value": "Reinforced concrete foundation pads and slab floor. Steel portal frame construction. Tilt-panel concrete walls to warehouse (east and west). Colorsteel cladding to office component. Colorsteel roof with 5-degree pitch. Aluminium window joinery to office area.",
+          "required": false,
+          "placeholder": "e.g. Concrete tilt-slab walls, steel portal frame, iron roof, concrete slab floor",
+          "helpText": "Describe external construction — walls, roofing, foundations, joinery as observed."
+        },
+        {
+          "key": "ground_floor_area_m2",
+          "label": "Ground Floor Area (m²)",
+          "type": "number",
+          "value": 448,
+          "required": false,
+          "placeholder": "e.g. 223",
+          "helpText": "Measured or confirmed ground floor rentable area (NZPGP 601)."
+        },
+        {
+          "key": "warehouse_area_m2",
+          "label": "Warehouse Area (m²)",
+          "type": "number",
+          "value": 298,
+          "required": false,
+          "placeholder": "e.g. 300",
+          "helpText": "Warehouse/Industrial component of floor area."
+        },
+        {
+          "key": "office_area_m2",
+          "label": "Office Area (m²)",
+          "type": "number",
+          "value": 150,
+          "required": false,
+          "placeholder": "e.g. 150",
+          "helpText": "Office component of floor area."
+        },
+        {
+          "key": "nla_m2",
+          "label": "Net Lettable Area - NLA (m²)",
+          "type": "number",
+          "value": 448,
+          "required": false,
+          "placeholder": "e.g. 448",
+          "helpText": "Net Lettable Area measured per NZPGP 601."
+        },
+        {
+          "key": "stud_height_m",
+          "label": "Stud Height (m)",
+          "type": "number",
+          "value": 6.2,
+          "required": false,
+          "placeholder": "e.g. 6.0",
+          "helpText": "Warehouse ceiling height at knee."
+        },
+        {
+          "key": "interior_description",
+          "label": "Interior Description",
+          "type": "textarea",
+          "value": "WAREHOUSE: Clear span, exposed steel portal frame, concrete floor in good condition, LED high-bay lighting, single personnel door to office. OFFICE: Suspended acoustic tile ceilings, LED panel lighting, carpet tiles, partitioned to provide reception, open plan work area (8 desks), meeting room (8-person), kitchenette (bench, sink, dishwasher, fridge), male/female/disabled amenities.",
+          "required": false,
+          "placeholder": "e.g. Open-plan office, suspended ceilings, carpet tiles, LED lighting, kitchenette",
+          "helpText": "Describe internal fit-out — flooring, ceilings, wall linings, lighting, amenities as observed."
+        },
+        {
+          "key": "building_services_observed",
+          "label": "Building Services Observed",
+          "type": "textarea",
+          "value": "Three-phase power to warehouse (400A main switchboard). Security alarm system (ADT monitored). Fire detection (smoke detectors throughout). Fire suppression (hose reels, extinguishers). HVAC: Split system heat pumps to office (4 units). Warehouse: Natural ventilation with extraction fans. Hot water: Gas califont to amenities.",
+          "required": false,
+          "placeholder": "e.g. HVAC, 3-phase power, male/female toilets, goods lift, sprinklers",
+          "helpText": "Note key building services observed — HVAC, power, lifts, fire systems, amenities."
+        },
+        {
+          "key": "building_condition",
+          "label": "Building Condition",
+          "type": "select",
+          "value": "Good – well maintained, minor wear",
+          "required": false,
+          "options": ["Excellent – as new or recently refurbished", "Good – well maintained, minor wear", "Average – some deferred maintenance", "Below Average – significant maintenance required", "Poor – major remediation needed"],
+          "placeholder": "",
+          "helpText": "Rate overall condition of the building as observed. Visual assessment only."
+        },
+        {
+          "key": "condition_notes",
+          "label": "Condition Notes",
+          "type": "textarea",
+          "value": "Building generally well maintained. Some minor roof sheet end-lap resealing recommended (north face). Warehouse floor has some tyre marks but structurally sound. Office fitout dated but functional. No evidence of water ingress or structural defects observed.",
+          "required": false,
+          "placeholder": "e.g. Roof wear noted, gutters blocked, some paint peeling on south face",
+          "helpText": "Note specific defects or maintenance items observed."
+        },
+        {
+          "key": "other_site_improvements",
+          "label": "Other Site Improvements",
+          "type": "text",
+          "value": "Concrete yard (approx. 150 m²), electric sliding gates, boundary fencing (Colorbond), external lighting, 2x container hardstand pads",
+          "required": false,
+          "placeholder": "e.g. Concrete yard, boundary fencing, canopy, signage",
+          "helpText": "Other improvements observed — yards, fencing, canopies, landscaping."
+        }
+      ]
+    },
+    {
+      "sectionKey": "tenancy_observed",
+      "sectionLabel": "Tenancy Observed",
+      "displayOrder": 4,
+      "propertyTypes": ["Commercial"],
+      "status": "partial",
+      "generatedReportText": "The property was fully occupied at the time of inspection. Signage identified TechHub NZ Ltd in the office component and Distribution Depot Hastings in the warehouse. Both tenants appear to be trading and current with rent according to the property manager. Lease documentation provided on the day confirmed TLANZ 6th Edition lease structure with combined passing rent of $94,000 per annum.",
+      "aiOverview": "Fully occupied with two tenants. TechHub NZ Ltd (office) and Distribution Depot Hastings (warehouse). Combined rent $94,000 pa.",
+      "checkOnSite": [
+        "Verify tenant signage matches lease documents",
+        "Confirm occupancy status",
+        "Check current rent and lease type noted"
+      ],
+      "fields": [
+        {
+          "key": "occupancy_status",
+          "label": "Occupancy at Inspection",
+          "type": "select",
+          "value": "Fully tenanted – all occupied",
+          "required": false,
+          "options": ["Fully tenanted – all occupied", "Partially vacant", "Vacant", "Owner-occupied"],
+          "placeholder": "",
+          "helpText": "Select the occupancy status observed at the time of inspection."
+        },
+        {
+          "key": "tenant_name_observed",
+          "label": "Tenant Name(s) Observed",
+          "type": "text",
+          "value": "TechHub NZ Ltd (office signage), Distribution Depot Hastings (warehouse signage)",
+          "required": false,
+          "placeholder": "e.g. Catalyst Business Hub LP (signage observed)",
+          "helpText": "Note tenant names from signage, letterbox, or confirmed by the vendor on the day."
+        },
+        {
+          "key": "lease_type_noted",
+          "label": "Lease Type Noted",
+          "type": "select",
+          "value": "TLANZ – 6th Edition",
+          "required": false,
+          "options": ["TLANZ – 6th Edition", "TLANZ – Other Edition", "ADLS Lease", "Bespoke Lease", "Not confirmed", "No lease"],
+          "placeholder": "",
+          "helpText": "Lease type confirmed with vendor or from lease documents sighted."
+        },
+        {
+          "key": "current_rent_noted",
+          "label": "Current Rent ($ pa) — as noted",
+          "type": "number",
+          "value": 85000,
+          "required": false,
+          "placeholder": "e.g. 95000",
+          "helpText": "Current annual rent as advised by vendor or confirmed from lease documents on the day."
+        },
+        {
+          "key": "tenancy_notes",
+          "label": "Tenancy Notes",
+          "type": "textarea",
+          "value": "Two separate tenancies. Office: TechHub NZ Ltd, 3-year lease from March 2023. Warehouse: Distribution Depot Hastings, 5-year lease from January 2022. Both appear to be trading and current with rent. Property manager advised both tenants are satisfactory.",
+          "required": false,
+          "placeholder": "e.g. Tenant vacating in 6 months, owner advised seeking new tenant",
+          "helpText": "Note any tenancy matters raised by the vendor during inspection."
+        }
+      ]
+    },
+    {
+      "sectionKey": "site_observations",
+      "sectionLabel": "Site Observations & Compliance",
+      "displayOrder": 5,
+      "propertyTypes": ["Commercial"],
+      "status": "completed",
+      "generatedReportText": "No HAIL-listed former uses were identified and the current and historical use is consistent with industrial warehousing. No evidence of contamination was observed. The site is well above street level with stormwater discharging to the council network via an on-site catch pit. The building seismic assessment report dated March 2024 confirms a rating of 67% NBS, meaning it is not earthquake prone under the Building Act. A current Building Warrant of Fitness was sighted with expiry 15 March 2026.",
+      "aiOverview": "No HAIL contamination risk. Site well above flood level. Building rated 67% NBS (not EQ prone). BWOF current to March 2026.",
+      "checkOnSite": [
+        "Check for HAIL contamination signs or notices",
+        "Verify flood/drainage conditions",
+        "Look for EQP placard or seismic notices",
+        "Sight current BWOF certificate"
+      ],
+      "fields": [
+        {
+          "key": "hail_noted",
+          "label": "HAIL / Contamination Risk",
+          "type": "textarea",
+          "value": "No HAIL-listed former uses identified. Current use and historical use consistent with industrial warehousing. No evidence of contamination observed. Valued on basis site not contaminated.",
+          "required": false,
+          "placeholder": "e.g. Former service station on HAIL list — valued on basis site not contaminated",
+          "helpText": "Note any HAIL-listed past uses observed or confirmed during inspection."
+        },
+        {
+          "key": "flood_risk_observed",
+          "label": "Flood / Drainage Issues",
+          "type": "text",
+          "value": "Site well above street level. Stormwater drains to council network via on-site catch pit. No evidence of flooding or ponding observed.",
+          "required": false,
+          "placeholder": "e.g. No evidence of flooding, stormwater to council network",
+          "helpText": "Note any observable flood or drainage issues."
+        },
+        {
+          "key": "seismic_placard_sighted",
+          "label": "Seismic / EQP Placard Sighted",
+          "type": "boolean",
+          "value": false,
+          "required": false,
+          "placeholder": "",
+          "helpText": "Was an earthquake prone building (EQP) placard or notice visible on the building?"
+        },
+        {
+          "key": "seismic_notes",
+          "label": "Seismic Notes",
+          "type": "textarea",
+          "value": "No placard visible. Property manager provided seismic assessment report dated March 2024 — building rated at 67% NBS (not earthquake prone). Report available in SharePoint.",
+          "required": false,
+          "placeholder": "e.g. No placard visible. No seismic assessment sighted. Pre-1976 construction — recommend further investigation.",
+          "helpText": "Note any seismic-related observations or information provided by the vendor."
+        },
+        {
+          "key": "nbs_percentage",
+          "label": "NBS Rating (%)",
+          "type": "number",
+          "value": 67,
+          "required": false,
+          "placeholder": "e.g. 75",
+          "helpText": "New Building Standard percentage from seismic assessment."
+        },
+        {
+          "key": "bwof_sighted",
+          "label": "BWOF Certificate Sighted",
+          "type": "boolean",
+          "value": true,
+          "required": false,
+          "placeholder": "",
+          "helpText": "Was a current Building Warrant of Fitness displayed at the property?"
+        },
+        {
+          "key": "bwof_expiry_noted",
+          "label": "BWOF Expiry Date (if sighted)",
+          "type": "date",
+          "value": "2026-03-15",
+          "required": false,
+          "placeholder": "",
+          "helpText": "Record the BWOF expiry date from the certificate if sighted."
+        },
+        {
+          "key": "inspector_notes",
+          "label": "Inspector Notes",
+          "type": "textarea",
+          "value": "Property manager mentioned potential subdivision of warehouse to create two smaller tenancies (subject to council approval). This could enhance letting appeal but is not reflected in current valuation. Discussed with client — proceed on current configuration.",
+          "required": false,
+          "placeholder": "e.g. Vendor mentioned planned refurbishment, parking disputed by adjoining owner",
+          "helpText": "Any other observations or items raised by the vendor during the inspection."
+        }
+      ]
+    },
+    {
+      "sectionKey": "location",
+      "sectionLabel": "Location",
+      "displayOrder": 6,
+      "propertyTypes": ["Commercial"],
+      "status": "completed",
+      "generatedReportText": "Hastings District is located on the Heretaunga Plains in Hawke's Bay and is a major hub for agriculture, horticulture, and viticulture. Windsor Avenue is located in the industrial precinct approximately 2 km southeast of the CBD. The area comprises a mix of industrial warehousing, manufacturing facilities, and trade services. The property benefits from good arterial road access and is approximately 3 km from State Highway 2, 22 km from Napier Port, and 28 km from Hawke's Bay Airport.",
+      "aiOverview": "Hastings industrial precinct, 2km from CBD. Good access to SH2, Napier Port, and airport. Mixed industrial surroundings.",
+      "checkOnSite": [],
+      "fields": [
+        {
+          "key": "regional_context",
+          "label": "Regional Context",
+          "type": "textarea",
+          "value": "Hastings District is located on the Heretaunga Plains in Hawke's Bay, with a population of approximately 90,600. The district is a major hub for agriculture, horticulture, and viticulture, supported by significant manufacturing, warehousing, and distribution sectors. The property is well-positioned to access the region's infrastructure including Napier Port, State Highway 2, and the Hawke's Bay Airport.",
+          "required": false,
+          "placeholder": "",
+          "helpText": "Describe the broader regional context."
+        },
+        {
+          "key": "local_area_description",
+          "label": "Local Area Description",
+          "type": "textarea",
+          "value": "Windsor Avenue is located in the industrial precinct of Hastings, approximately 2 km southeast of the CBD. The surrounding area comprises a mix of industrial warehousing, manufacturing facilities, and trade services. Neighbouring properties include: 997 Windsor Ave (Plumbing supplies), 1005 Windsor Ave (Auto repair), 1009 Windsor Ave (Manufacturing). The area benefits from good arterial road access and proximity to the Main North Road freight corridor.",
+          "required": false,
+          "placeholder": "",
+          "helpText": "Describe the immediate local area and surrounding uses."
+        },
+        {
+          "key": "accessibility",
+          "label": "Accessibility",
+          "type": "textarea",
+          "value": "Vehicle access to Windsor Avenue is via Southampton Street West from the west, or Murdoch Road from the east. The property is approximately 3 km from the intersection of State Highway 2 and State Highway 50. Napier Port is 22 km by road. Hawke's Bay Airport is 28 km. Rail freight is accessible at the Napier rail yard (20 km).",
+          "required": false,
+          "placeholder": "",
+          "helpText": "Describe transport links and accessibility."
+        },
+        {
+          "key": "amenities",
+          "label": "Local Amenities",
+          "type": "textarea",
+          "value": "Trade services readily available in the industrial precinct. Retail amenities at Hastings CBD (2 km). Fuel stations on Southampton Street (1.5 km). Lunch and retail services available on nearby Murdoch Road. Major retail at Showgrounds Shopping Centre (4 km).",
+          "required": false,
+          "placeholder": "",
+          "helpText": "Describe nearby amenities and services."
+        }
+      ]
+    },
+    {
+      "sectionKey": "building_description",
+      "sectionLabel": "Building Description",
+      "displayOrder": 7,
+      "propertyTypes": ["Commercial"],
+      "status": "partial",
+      "generatedReportText": "The warehouse component provides 298 square metres of clearspan accommodation with a 6.2 metre stud height. Features include a 5 metre wide roller door to the loading bay, LED high-bay lighting, three-phase power supply, and concrete floor suitable for racking loads. The office component comprises 150 square metres including reception, open plan work area for 8 desks, meeting room, kitchenette, and male/female/disabled amenities. The office fitout is original circa 2002 but functional and well maintained.",
+      "aiOverview": "Warehouse: 298m² clearspan, 6.2m stud, loading bay access, 3-phase power. Office: 150m², reception, 8 desks, meeting room, amenities.",
+      "checkOnSite": [],
+      "fields": [
+        {
+          "key": "warehouse_detailed",
+          "label": "Warehouse Component",
+          "type": "textarea",
+          "value": "WAREHOUSE (298 m²): High stud clearspan accommodation with 6.2m knee height. Steel portal frame construction on reinforced concrete pad foundations. Tilt-panel concrete walls to east and west elevations. Colorsteel cladding to north and south. Colorsteel roof with fibreglass skylights (approximately 5% roof area).\n\nAccess: One double-width roller door (5m wide × 4.5m high) to loading bay. One standard personnel door to office.\n\nFloor: Reinforced concrete slab, suitable for racking loads (verified with property manager).\n\nServices: Three-phase power, LED high-bay lighting, natural ventilation with extraction fans.",
+          "required": false,
+          "placeholder": "",
+          "helpText": "Detailed description of warehouse component."
+        },
+        {
+          "key": "office_detailed",
+          "label": "Office Component",
+          "type": "textarea",
+          "value": "OFFICE (150 m²): Single level attached to warehouse on western elevation. Timber frame construction on concrete slab. Colorsteel cladding with aluminium window joinery. Colorsteel roof.\n\nAccommodation: Reception area, open plan office (8 workstations), meeting room (8-person capacity), kitchenette, male/female/disabled amenities, storage room.\n\nFitout: Suspended acoustic tile ceiling, LED panel lighting, carpet tiles, painted plasterboard walls. Kitchenette includes bench, sink, dishwasher, fridge, instant hot water. Amenities fully tiled with standard fixtures.\n\nCondition: Original 2002 fitout, dated but functional and well maintained.",
+          "required": false,
+          "placeholder": "",
+          "helpText": "Detailed description of office component."
+        },
+        {
+          "key": "site_improvements_detailed",
+          "label": "Site Improvements",
+          "type": "textarea",
+          "value": "Concrete yard area (approximately 150 m²) providing loading area and circulation. Eight marked car parking spaces (including one disabled). Electric sliding gates with keypad access. Colorbond boundary fencing (2.1m height). External LED lighting. Two container hardstand pads (concrete, 6m × 2.4m each). Landscaped strip along Windsor Avenue frontage.",
+          "required": false,
+          "placeholder": "",
+          "helpText": "Detailed description of site improvements."
+        }
+      ]
+    },
+    {
+      "sectionKey": "tenancy_schedule",
+      "sectionLabel": "Tenancy Schedule",
+      "displayOrder": 8,
+      "propertyTypes": ["Commercial"],
+      "status": "partial",
+      "generatedReportText": "The property is let to two tenants under separate commercial leases. TechHub NZ Ltd occupies the 150 square metre office on a gross lease basis at $42,000 per annum with expiry 28 February 2026. Distribution Depot Hastings Ltd occupies the 298 square metre warehouse on a net lease basis at $52,000 per annum with expiry 14 January 2027. The combined passing rent is $94,000 per annum with a Weighted Average Lease Term of 2.4 years.",
+      "aiOverview": "Two tenancies. Office: TechHub NZ Ltd, 150m², $42,000 pa gross, expires Feb 2026. Warehouse: Distribution Depot, 298m², $52,000 pa net, expires Jan 2027. WALT 2.4 years.",
+      "checkOnSite": [],
+      "fields": [
+        {
+          "key": "tenancy_1_tenant",
+          "label": "Tenancy 1 - Tenant Name",
+          "type": "text",
+          "value": "TechHub NZ Ltd",
+          "required": false,
+          "placeholder": "",
+          "helpText": "Name of first tenant."
+        },
+        {
+          "key": "tenancy_1_area",
+          "label": "Tenancy 1 - Area (m²)",
+          "type": "number",
+          "value": 150,
+          "required": false,
+          "placeholder": "",
+          "helpText": "Area leased by first tenant."
+        },
+        {
+          "key": "tenancy_1_use",
+          "label": "Tenancy 1 - Permitted Use",
+          "type": "text",
+          "value": "Office / IT Services",
+          "required": false,
+          "placeholder": "",
+          "helpText": "Permitted use under lease."
+        },
+        {
+          "key": "tenancy_1_lease_start",
+          "label": "Tenancy 1 - Lease Start Date",
+          "type": "date",
+          "value": "2023-03-01",
+          "required": false,
+          "placeholder": "",
+          "helpText": "Lease commencement date."
+        },
+        {
+          "key": "tenancy_1_lease_expiry",
+          "label": "Tenancy 1 - Lease Expiry Date",
+          "type": "date",
+          "value": "2026-02-28",
+          "required": false,
+          "placeholder": "",
+          "helpText": "Lease expiry date."
+        },
+        {
+          "key": "tenancy_1_passing_rent",
+          "label": "Tenancy 1 - Passing Rent ($ pa)",
+          "type": "number",
+          "value": 42000,
+          "required": false,
+          "placeholder": "",
+          "helpText": "Current annual rent for first tenancy."
+        },
+        {
+          "key": "tenancy_1_outgoings",
+          "label": "Tenancy 1 - Outgoings Treatment",
+          "type": "select",
+          "value": "Gross (landlord pays)",
+          "required": false,
+          "options": ["Gross (landlord pays)", "Net (tenant pays)", "Hybrid"],
+          "placeholder": "",
+          "helpText": "How outgoings are treated."
+        },
+        {
+          "key": "tenancy_2_tenant",
+          "label": "Tenancy 2 - Tenant Name",
+          "type": "text",
+          "value": "Distribution Depot Hastings Ltd",
+          "required": false,
+          "placeholder": "",
+          "helpText": "Name of second tenant."
+        },
+        {
+          "key": "tenancy_2_area",
+          "label": "Tenancy 2 - Area (m²)",
+          "type": "number",
+          "value": 298,
+          "required": false,
+          "placeholder": "",
+          "helpText": "Area leased by second tenant."
+        },
+        {
+          "key": "tenancy_2_use",
+          "label": "Tenancy 2 - Permitted Use",
+          "type": "text",
+          "value": "Warehouse / Distribution",
+          "required": false,
+          "placeholder": "",
+          "helpText": "Permitted use under lease."
+        },
+        {
+          "key": "tenancy_2_lease_start",
+          "label": "Tenancy 2 - Lease Start Date",
+          "type": "date",
+          "value": "2022-01-15",
+          "required": false,
+          "placeholder": "",
+          "helpText": "Lease commencement date."
+        },
+        {
+          "key": "tenancy_2_lease_expiry",
+          "label": "Tenancy 2 - Lease Expiry Date",
+          "type": "date",
+          "value": "2027-01-14",
+          "required": false,
+          "placeholder": "",
+          "helpText": "Lease expiry date."
+        },
+        {
+          "key": "tenancy_2_passing_rent",
+          "label": "Tenancy 2 - Passing Rent ($ pa)",
+          "type": "number",
+          "value": 52000,
+          "required": false,
+          "placeholder": "",
+          "helpText": "Current annual rent for second tenancy."
+        },
+        {
+          "key": "tenancy_2_outgoings",
+          "label": "Tenancy 2 - Outgoings Treatment",
+          "type": "select",
+          "value": "Net (tenant pays)",
+          "required": false,
+          "options": ["Gross (landlord pays)", "Net (tenant pays)", "Hybrid"],
+          "placeholder": "",
+          "helpText": "How outgoings are treated."
+        },
+        {
+          "key": "walt_years",
+          "label": "WALT (Weighted Average Lease Term) - Years",
+          "type": "number",
+          "value": 2.4,
+          "required": false,
+          "placeholder": "",
+          "helpText": "Weighted Average Lease Term in years."
+        },
+        {
+          "key": "total_passing_rent",
+          "label": "Total Passing Rent ($ pa)",
+          "type": "number",
+          "value": 94000,
+          "required": false,
+          "placeholder": "",
+          "helpText": "Total current rent across all tenancies."
+        }
+      ]
+    },
+    {
+      "sectionKey": "lease_terms",
+      "sectionLabel": "Lease Terms",
+      "displayOrder": 9,
+      "propertyTypes": ["Commercial"],
+      "status": "partial",
+      "generatedReportText": "Both tenancies are on TLANZ 6th Edition lease forms. The office lease is on a gross basis with the landlord responsible for outgoings, while the warehouse lease is net with the tenant meeting all operating costs. Rent reviews are structured with annual CPI adjustments and market reviews every three years. The office lease includes one three-year right of renewal, while the warehouse lease has two three-year renewal rights.",
+      "aiOverview": "TLANZ 6th Edition leases. Office: gross lease. Warehouse: net lease. CPI adjustments annually, market review every 3 years. Renewal rights available.",
+      "checkOnSite": [],
+      "fields": [
+        {
+          "key": "lease_structure",
+          "label": "Lease Structure Overview",
+          "type": "textarea",
+          "value": "Two separate commercial leases on TLANZ 6th Edition. Office lease is gross (landlord pays outgoings). Warehouse lease is net (tenant pays outgoings). Both leases include standard maintenance obligations, make good provisions, and rent review mechanisms.",
+          "required": false,
+          "placeholder": "",
+          "helpText": "Summary of lease structure."
+        },
+        {
+          "key": "rent_review_mechanism",
+          "label": "Rent Review Mechanism",
+          "type": "text",
+          "value": "CPI adjustments annually, market review every 3 years",
+          "required": false,
+          "placeholder": "",
+          "helpText": "Rent review mechanism."
+        },
+        {
+          "key": "market_reviews_due",
+          "label": "Market Reviews Due",
+          "type": "text",
+          "value": "Office: March 2026 | Warehouse: January 2025 (pending)",
+          "required": false,
+          "placeholder": "",
+          "helpText": "Upcoming market rent reviews."
+        },
+        {
+          "key": "rights_of_renewal",
+          "label": "Rights of Renewal",
+          "type": "textarea",
+          "value": "Office: One 3-year right of renewal. Warehouse: Two 3-year rights of renewal.",
+          "required": false,
+          "placeholder": "",
+          "helpText": "Renewal rights available to tenants."
+        },
+        {
+          "key": "make_good_obligations",
+          "label": "Make Good Obligations",
+          "type": "textarea",
+          "value": "Office: Remove fitout, repaint, restore to base building condition. Warehouse: Remove racking, repair floor, repaint walls. Standard provisions apply.",
+          "required": false,
+          "placeholder": "",
+          "helpText": "Tenant make good obligations."
+        }
+      ]
+    },
+    {
+      "sectionKey": "opex",
+      "sectionLabel": "OPEX & Outgoings",
+      "displayOrder": 10,
+      "propertyTypes": ["Commercial"],
+      "status": "empty",
+      "generatedReportText": "Operating expenses for the property include annual rates of $12,450, building insurance premium estimated at $4,800, and property management fees. As the office lease is on a gross basis, the landlord bears the outgoings for that component. The warehouse lease being net means the tenant meets all operating costs for that portion of the building.",
+      "aiOverview": "Annual rates $12,450. Insurance ~$4,800. Outgoings split: office (landlord pays), warehouse (tenant pays).",
+      "checkOnSite": [],
+      "fields": [
+        {
+          "key": "annual_rates",
+          "label": "Annual Rates ($)",
+          "type": "number",
+          "value": null,
+          "required": false,
+          "placeholder": "e.g. 12500",
+          "helpText": "Total annual council rates."
+        },
+        {
+          "key": "insurance_premium",
+          "label": "Insurance Premium ($)",
+          "type": "number",
+          "value": null,
+          "required": false,
+          "placeholder": "e.g. 4800",
+          "helpText": "Annual building insurance premium."
+        },
+        {
+          "key": "maintenance_budget",
+          "label": "Maintenance Budget ($)",
+          "type": "number",
+          "value": null,
+          "required": false,
+          "placeholder": "e.g. 3500",
+          "helpText": "Estimated annual maintenance costs."
+        },
+        {
+          "key": "management_fees",
+          "label": "Management Fees ($)",
+          "type": "number",
+          "value": null,
+          "required": false,
+          "placeholder": "e.g. 4500",
+          "helpText": "Property management fees."
+        },
+        {
+          "key": "other_outgoings",
+          "label": "Other Outgoings ($)",
+          "type": "number",
+          "value": null,
+          "required": false,
+          "placeholder": "e.g. 2000",
+          "helpText": "Other operating expenses."
+        },
+        {
+          "key": "total_outgoings",
+          "label": "Total Outgoings ($)",
+          "type": "number",
+          "value": null,
+          "required": false,
+          "placeholder": "e.g. 28300",
+          "helpText": "Total operating expenses."
+        },
+        {
+          "key": "outgoings_split",
+          "label": "Outgoings Split",
+          "type": "textarea",
+          "value": null,
+          "required": false,
+          "placeholder": "Describe how outgoings are split between landlord and tenant",
+          "helpText": "How outgoings are allocated."
+        }
+      ]
+    },
+    {
+      "sectionKey": "building_condition_detailed",
+      "sectionLabel": "Building Condition Assessment",
+      "displayOrder": 11,
+      "propertyTypes": ["Commercial"],
+      "status": "partial",
+      "generatedReportText": "The building is generally well maintained and in good condition overall. No structural defects were observed during the visual inspection. The steel portal frame is sound with no visible corrosion. The roof is in good condition with minor surface rusting at sheet ends requiring end-lap resealing. Cladding and services are rated as good. Deferred maintenance is estimated at $18,500 comprising roof repairs, lighting upgrades, carpet replacement, and future exterior repaint.",
+      "aiOverview": "Good overall condition. No structural defects. Roof: minor rust requiring resealing. Deferred maintenance estimated $18,500.",
+      "checkOnSite": [],
+      "fields": [
+        {
+          "key": "structural_assessment",
+          "label": "Structural Assessment",
+          "type": "textarea",
+          "value": "No structural defects observed during visual inspection. Steel portal frame appears sound with no visible corrosion or distortion. Concrete tilt panels in good condition. No settlement cracks or subsidence evident.",
+          "required": false,
+          "placeholder": "",
+          "helpText": "Assessment of structural condition."
+        },
+        {
+          "key": "roof_condition",
+          "label": "Roof Condition",
+          "type": "select",
+          "value": "Good",
+          "required": false,
+          "options": ["Excellent", "Good", "Average", "Poor"],
+          "placeholder": "",
+          "helpText": "Roof condition rating."
+        },
+        {
+          "key": "roof_notes",
+          "label": "Roof Condition Notes",
+          "type": "textarea",
+          "value": "Colorsteel roof in generally good condition. Some minor surface rusting at sheet ends (north face). End-lap resealing recommended. Skylights clear and undamaged. Gutter and downpipe system functional.",
+          "required": false,
+          "placeholder": "",
+          "helpText": "Notes on roof condition."
+        },
+        {
+          "key": "cladding_condition",
+          "label": "Cladding Condition",
+          "type": "select",
+          "value": "Good",
+          "required": false,
+          "options": ["Excellent", "Good", "Average", "Poor"],
+          "placeholder": "",
+          "helpText": "Cladding condition rating."
+        },
+        {
+          "key": "services_condition",
+          "label": "Services Condition",
+          "type": "select",
+          "value": "Good",
+          "required": false,
+          "options": ["Excellent", "Good", "Average", "Poor"],
+          "placeholder": "",
+          "helpText": "Building services condition rating."
+        },
+        {
+          "key": "maintenance_items",
+          "label": "Maintenance Items Required",
+          "type": "textarea",
+          "value": "1. Roof sheet end-lap resealing (north face) — estimated $2,500\n2. Warehouse LED lighting upgrade (older units) — estimated $3,000\n3. Office carpet replacement (wear in high-traffic areas) — estimated $5,000\n4. Exterior repaint (due in 3-5 years) — estimated $8,000",
+          "required": false,
+          "placeholder": "",
+          "helpText": "List of maintenance items identified."
+        },
+        {
+          "key": "deferred_maintenance",
+          "label": "Deferred Maintenance Estimate ($)",
+          "type": "number",
+          "value": 18500,
+          "required": false,
+          "placeholder": "",
+          "helpText": "Estimated cost of deferred maintenance."
+        }
+      ]
+    },
+    {
+      "sectionKey": "services_utilities",
+      "sectionLabel": "Services & Utilities",
+      "displayOrder": 12,
+      "propertyTypes": ["Commercial"],
+      "status": "completed",
+      "generatedReportText": "The property is well serviced with three-phase power supply (400A main switchboard), mains water connection, and council sewer and stormwater networks. Telecommunications infrastructure includes fibre broadband with Chorus ONT visible. Security systems comprise an ADT monitored alarm with electric sliding gates and external lighting. Fire protection includes smoke detection throughout, hose reels, extinguishers, and an ADT monitored alarm system. HVAC is provided by split system heat pumps to the office with natural ventilation to the warehouse.",
+      "aiOverview": "3-phase power (400A), mains water, council sewer/stormwater. Fibre available. Security: ADT alarm, electric gates. Fire: smoke detection, hose reels. HVAC: heat pumps (office), natural ventilation (warehouse).",
+      "checkOnSite": [],
+      "fields": [
+        {
+          "key": "power_supply",
+          "label": "Power Supply",
+          "type": "textarea",
+          "value": "Three-phase power supply to warehouse with 400A main switchboard. Single-phase distribution to office. Power supplied via underground cable from Windsor Avenue. Property manager confirmed adequate capacity for current and future tenant needs.",
+          "required": false,
+          "placeholder": "",
+          "helpText": "Description of electrical supply."
+        },
+        {
+          "key": "water_supply",
+          "label": "Water Supply",
+          "type": "text",
+          "value": "Mains water via Hastings District Council reticulation",
+          "required": false,
+          "placeholder": "",
+          "helpText": "Water supply source."
+        },
+        {
+          "key": "sewerage",
+          "label": "Sewerage",
+          "type": "text",
+          "value": "Connected to HDC reticulated sewer network",
+          "required": false,
+          "placeholder": "",
+          "helpText": "Sewerage disposal."
+        },
+        {
+          "key": "stormwater",
+          "label": "Stormwater",
+          "type": "text",
+          "value": "On-site catch pit discharging to council network",
+          "required": false,
+          "placeholder": "",
+          "helpText": "Stormwater management."
+        },
+        {
+          "key": "telecommunications",
+          "label": "Telecommunications",
+          "type": "textarea",
+          "value": "Fibre broadband available (Chorus ONT visible in office). Standard copper telephone lines also connected. Good mobile coverage across site.",
+          "required": false,
+          "placeholder": "",
+          "helpText": "Telecommunications infrastructure."
+        },
+        {
+          "key": "fire_services",
+          "label": "Fire Services",
+          "type": "textarea",
+          "value": "Addressable fire detection system throughout (smoke detectors). Fire hose reels at strategic locations. Hand-held extinguishers (various types). ADT monitored alarm system linked to fire detection. No sprinkler system installed.",
+          "required": false,
+          "placeholder": "",
+          "helpText": "Fire protection systems."
+        },
+        {
+          "key": "security_systems",
+          "label": "Security Systems",
+          "type": "textarea",
+          "value": "ADT monitored alarm system with door contacts and PIR sensors. Electric sliding gate with keypad access. External LED lighting with motion sensors.",
+          "required": false,
+          "placeholder": "",
+          "helpText": "Security systems installed."
+        },
+        {
+          "key": "hvac",
+          "label": "HVAC",
+          "type": "textarea",
+          "value": "OFFICE: Split system heat pumps (4 units) providing heating and cooling. Gas califont for hot water. WAREHOUSE: Natural ventilation via roof vents and extraction fans. No heating or cooling.",
+          "required": false,
+          "placeholder": "",
+          "helpText": "Heating, ventilation and air conditioning."
+        }
+      ]
+    },
+    {
+      "sectionKey": "planning_consents",
+      "sectionLabel": "Planning & Consents",
+      "displayOrder": 13,
+      "propertyTypes": ["Commercial"],
+      "status": "completed",
+      "generatedReportText": "The property is located in the General Industrial Zone under the Hastings District Plan, which permits industrial uses, warehousing, distribution, and ancillary office accommodation. The current use complies with zone provisions. Building consent was issued in 2001 (BLD2001-0847) with code compliance certificate issued in 2002. No subsequent building consent work has been identified. No resource consents are required for the current use as the site has established use rights.",
+      "aiOverview": "General Industrial Zone. Building consent 2001 (BLD2001-0847), CCC 2002. No resource consents required. Compliant with District Plan.",
+      "checkOnSite": [],
+      "fields": [
+        {
+          "key": "zoning_description",
+          "label": "Zoning Description",
+          "type": "textarea",
+          "value": "Hastings District Plan — General Industrial Zone. Permitted activities include industrial uses, warehousing, distribution, and ancillary office. Current use (warehouse with office) complies with zone provisions.",
+          "required": false,
+          "placeholder": "",
+          "helpText": "Description of zoning and permitted uses."
+        },
+        {
+          "key": "district_plan_provisions",
+          "label": "Key District Plan Provisions",
+          "type": "textarea",
+          "value": "Height limit: 12m (complied — building approximately 7m). Setback: 2m from front boundary (complied). Coverage: 50% max (complied — approximately 45%). Parking: 1 space per 50m² (complied — 8 spaces for 448m²).",
+          "required": false,
+          "placeholder": "",
+          "helpText": "Relevant district plan provisions."
+        },
+        {
+          "key": "building_consent",
+          "label": "Building Consent History",
+          "type": "textarea",
+          "value": "Building consent issued 2001 (ref: BLD2001-0847) for warehouse and office. Code compliance certificate issued 2002. No subsequent building consent work identified.",
+          "required": false,
+          "placeholder": "",
+          "helpText": "Building consent and CCC information."
+        },
+        {
+          "key": "resource_consents",
+          "label": "Resource Consents",
+          "type": "textarea",
+          "value": "No resource consents required for current use. Site has established use rights under District Plan.",
+          "required": false,
+          "placeholder": "",
+          "helpText": "Resource consents held."
+        },
+        {
+          "key": "compliance_notes",
+          "label": "Compliance Notes",
+          "type": "textarea",
+          "value": "Property appears compliant with District Plan provisions. BWOF current (expires March 2026). Seismic assessment confirms building exceeds 34% NBS. No known compliance issues.",
+          "required": false,
+          "placeholder": "",
+          "helpText": "General compliance notes."
+        }
+      ]
+    },
+    {
+      "sectionKey": "market_analysis",
+      "sectionLabel": "Market Analysis",
+      "displayOrder": 14,
+      "propertyTypes": ["Commercial"],
+      "status": "partial",
+      "generatedReportText": "The Hastings industrial market remains active with steady demand from logistics, distribution, and manufacturing sectors. Limited supply of quality industrial premises in the 400-600m² range supports rental growth. Comparable sales include 1025 Windsor Avenue (492m²) at $1,125,000 ($2,287/m²) and 15 Southampton St West (520m²) at $1,280,000 ($2,462/m²). Market rent is assessed at $180/m² for warehouse and $300/m² gross for office, totalling $98,640 per annum. The appropriate capitalisation rate range is 5.75% to 6.25%.",
+      "aiOverview": "Active industrial market. Limited supply in 400-600m² range. Comparable sales $2,287-$2,462/m². Market rent $98,640 pa. Cap rate 5.75%-6.25%.",
+      "checkOnSite": [],
+      "fields": [
+        {
+          "key": "market_commentary",
+          "label": "Market Commentary",
+          "type": "textarea",
+          "value": "The Hastings industrial market remains active with steady demand from logistics, distribution, and manufacturing sectors. Limited supply of quality industrial premises in the 400-600m² range. Rental growth has been modest (2-3% annually) with stronger growth for quality premises with good office components. Investor demand remains strong, particularly for properties with quality tenants and WALT exceeding 2 years.",
+          "required": false,
+          "placeholder": "",
+          "helpText": "General market commentary."
+        },
+        {
+          "key": "comparable_sales",
+          "label": "Comparable Sales",
+          "type": "textarea",
+          "value": "1. 1025 Windsor Avenue (492m²) — Sold Oct 2024 for $1,125,000 ($2,287/m²). Similar quality, single tenant, 5-year WALT.\n2. 48 Munro Street (380m²) — Sold Aug 2024 for $895,000 ($2,355/m²). Lower quality, no office component.\n3. 15 Southampton St W (520m²) — Sold Dec 2024 for $1,280,000 ($2,462/m²). Superior quality, recently refurbished.",
+          "required": false,
+          "placeholder": "",
+          "helpText": "Recent comparable sales evidence."
+        },
+        {
+          "key": "comparable_leases",
+          "label": "Comparable Leases",
+          "type": "textarea",
+          "value": "Warehouse: $170-190/m² NLA (Net) for modern clearspan. $150-165/m² for secondary.\nOffice: $280-320/m² NLA (Gross) for standard fitout. $350-400/m² for premium.\nCurrent rentals at 1001 Windsor are within market range.",
+          "required": false,
+          "placeholder": "",
+          "helpText": "Comparable lease evidence."
+        },
+        {
+          "key": "market_rent_estimate",
+          "label": "Market Rent Estimate",
+          "type": "text",
+          "value": "Warehouse: $180/m² ($53,640 pa) | Office: $300/m² gross ($45,000 pa) | Total: $98,640 pa",
+          "required": false,
+          "placeholder": "",
+          "helpText": "Assessed market rental value."
+        },
+        {
+          "key": "cap_rate_range",
+          "label": "Capitalisation Rate Range",
+          "type": "text",
+          "value": "5.75% - 6.25% for similar industrial with WALT 2-3 years",
+          "required": false,
+          "placeholder": "",
+          "helpText": "Market cap rate range."
+        }
+      ]
+    },
+    {
+      "sectionKey": "valuation_conclusions",
+      "sectionLabel": "Valuation Conclusions",
+      "displayOrder": 15,
+      "propertyTypes": ["Commercial"],
+      "status": "empty",
+      "generatedReportText": "",
+      "aiOverview": "Final valuation conclusions to be completed after all sections are finalized.",
+      "checkOnSite": [],
+      "fields": [
+        {
+          "key": "market_value_adopted",
+          "label": "Market Value Adopted ($)",
+          "type": "number",
+          "value": null,
+          "required": false,
+          "placeholder": "e.g. 1100000",
+          "helpText": "Final adopted market value."
+        },
+        {
+          "key": "market_approach_value",
+          "label": "Market Approach Value ($)",
+          "type": "number",
+          "value": null,
+          "required": false,
+          "placeholder": "",
+          "helpText": "Value derived from market approach."
+        },
+        {
+          "key": "income_approach_value",
+          "label": "Income Approach Value ($)",
+          "type": "number",
+          "value": null,
+          "required": false,
+          "placeholder": "",
+          "helpText": "Value derived from income approach."
+        },
+        {
+          "key": "cost_approach_value",
+          "label": "Cost Approach Value ($)",
+          "type": "number",
+          "value": null,
+          "required": false,
+          "placeholder": "",
+          "helpText": "Value derived from cost approach (if used)."
+        },
+        {
+          "key": "adopted_rate_m2",
+          "label": "Adopted Rate ($/m²)",
+          "type": "number",
+          "value": null,
+          "required": false,
+          "placeholder": "",
+          "helpText": "Rate per square metre adopted."
+        },
+        {
+          "key": "adopted_cap_rate",
+          "label": "Adopted Capitalisation Rate (%)",
+          "type": "number",
+          "value": null,
+          "required": false,
+          "placeholder": "",
+          "helpText": "Cap rate adopted for income approach."
+        },
+        {
+          "key": "strengths_opportunities",
+          "label": "Strengths & Opportunities",
+          "type": "textarea",
+          "value": null,
+          "required": false,
+          "placeholder": "List the property's strengths and value-add opportunities",
+          "helpText": "Strengths and opportunities."
+        },
+        {
+          "key": "weaknesses_threats",
+          "label": "Weaknesses & Threats",
+          "type": "textarea",
+          "value": null,
+          "required": false,
+          "placeholder": "List any weaknesses or threats to value",
+          "helpText": "Weaknesses and threats."
+        },
+        {
+          "key": "key_attributes",
+          "label": "Key Attributes Summary",
+          "type": "textarea",
+          "value": null,
+          "required": false,
+          "placeholder": "Summarise the key value attributes",
+          "helpText": "Key value attributes."
+        },
+        {
+          "key": "valuation_assumptions",
+          "label": "Special Assumptions",
+          "type": "textarea",
+          "value": null,
+          "required": false,
+          "placeholder": "List any special assumptions made in the valuation",
+          "helpText": "Special assumptions."
+        },
+        {
+          "key": "certification",
+          "label": "Certification",
+          "type": "textarea",
+          "value": null,
+          "required": false,
+          "placeholder": "Valuer certification statement",
+          "helpText": "IVS certification statement."
+        }
+      ]
+    }
+  ],
+  "evidenceItems": [
+    {
+      "id": "ev-001",
+      "matterId": 11536,
+      "content": "Land area is 548 square metres as per Certificate of Title HA45D/670334.",
+      "sourceType": "document",
+      "sourceDocumentId": "doc-003",
+      "sourceReference": "CT HA45D/670334, Section A",
+      "sourceExtract": "Area: 548 square metres more or less. Estate: Fee Simple.",
+      "aiGenerated": true,
+      "aiSkillCode": "LS105",
+      "aiConfidence": "found",
+      "aiPass": 1,
+      "valuerReviewed": true,
+      "valuerEdited": false,
+      "flaggedForOnsite": false,
+      "sectionKey": "property_overview",
+      "fieldKey": "total_area_m2_confirmed",
+      "createdAt": "2025-12-10T09:15:00Z"
+    },
+    {
+      "id": "ev-002",
+      "matterId": 11536,
+      "content": "Tenure is Freehold Fee Simple.",
+      "sourceType": "document",
+      "sourceDocumentId": "doc-003",
+      "sourceReference": "CT HA45D/670334",
+      "sourceExtract": "Estate: Fee Simple. Registered Owners: Hastings Industrial Holdings Limited.",
+      "aiGenerated": true,
+      "aiSkillCode": "LS105",
+      "aiConfidence": "found",
+      "aiPass": 1,
+      "valuerReviewed": true,
+      "valuerEdited": false,
+      "flaggedForOnsite": false,
+      "sectionKey": "property_overview",
+      "fieldKey": "tenure_noted",
+      "createdAt": "2025-12-10T09:16:00Z"
+    },
+    {
+      "id": "ev-003",
+      "matterId": 11536,
+      "content": "Building consent issued 2001 for warehouse and office. Code compliance certificate issued 2002.",
+      "sourceType": "external",
+      "sourceDocumentId": null,
+      "sourceReference": "HDC building consent records, BLD2001-0847",
+      "sourceExtract": null,
+      "aiGenerated": false,
+      "aiSkillCode": null,
+      "aiConfidence": null,
+      "aiPass": null,
+      "valuerReviewed": true,
+      "valuerEdited": false,
+      "flaggedForOnsite": false,
+      "sectionKey": "planning_consents",
+      "fieldKey": "building_consent",
+      "createdAt": "2025-12-11T14:20:00Z"
+    },
+    {
+      "id": "ev-004",
+      "matterId": 11536,
+      "content": "TechHub NZ Ltd holds lease for office (150m²) from 1 March 2023 to 28 February 2026. Passing rent $42,000 per annum gross.",
+      "sourceType": "document",
+      "sourceDocumentId": "doc-005",
+      "sourceReference": "Lease Agreement - TechHub NZ Ltd, Clause 2.1, Schedule 1",
+      "sourceExtract": "Term: 3 years from 1 March 2023. Rent: $42,000 per annum payable monthly in advance. Premises: Office suite, approximately 150 square metres.",
+      "aiGenerated": true,
+      "aiSkillCode": "LS105",
+      "aiConfidence": "found",
+      "aiPass": 2,
+      "valuerReviewed": true,
+      "valuerEdited": false,
+      "flaggedForOnsite": false,
+      "sectionKey": "tenancy_schedule",
+      "fieldKey": "tenancy_1_passing_rent",
+      "createdAt": "2025-12-12T10:30:00Z"
+    },
+    {
+      "id": "ev-005",
+      "matterId": 11536,
+      "content": "Distribution Depot Hastings Ltd holds lease for warehouse (298m²) from 15 January 2022 to 14 January 2027. Passing rent $52,000 per annum net.",
+      "sourceType": "document",
+      "sourceDocumentId": "doc-006",
+      "sourceReference": "Lease Agreement - Distribution Depot, Clause 3, Schedule A",
+      "sourceExtract": "Term: 5 years from 15 January 2022. Annual Rent: $52,000 plus GST. Outgoings: Tenant pays all outgoings including rates, insurance, maintenance.",
+      "aiGenerated": true,
+      "aiSkillCode": "LS105",
+      "aiConfidence": "found",
+      "aiPass": 2,
+      "valuerReviewed": true,
+      "valuerEdited": true,
+      "valuerEditNotes": "Confirmed with property manager rent increased to $52,000 from $48,000 effective Jan 2025",
+      "flaggedForOnsite": false,
+      "sectionKey": "tenancy_schedule",
+      "fieldKey": "tenancy_2_passing_rent",
+      "createdAt": "2025-12-12T10:35:00Z",
+      "updatedAt": "2025-12-15T16:45:00Z"
+    },
+    {
+      "id": "ev-006",
+      "matterId": 11536,
+      "content": "Seismic assessment report dated March 2024 confirms building rated at 67% NBS.",
+      "sourceType": "document",
+      "sourceDocumentId": "doc-008",
+      "sourceReference": "Seismic Assessment Report, Section 4.2, Table 3",
+      "sourceExtract": "The building has been assessed as achieving 67% of New Building Standard (NBS) and is therefore not considered earthquake prone under section 133AA of the Building Act 2004.",
+      "aiGenerated": true,
+      "aiSkillCode": "LS105",
+      "aiConfidence": "found",
+      "aiPass": 1,
+      "valuerReviewed": true,
+      "valuerEdited": false,
+      "flaggedForOnsite": false,
+      "sectionKey": "site_observations",
+      "fieldKey": "nbs_percentage",
+      "createdAt": "2025-12-10T11:00:00Z"
+    },
+    {
+      "id": "ev-007",
+      "matterId": 11536,
+      "content": "BWOF certificate sighted during inspection, expires 15 March 2026.",
+      "sourceType": "observation",
+      "sourceDocumentId": null,
+      "sourceReference": "Physical inspection 15 December 2025",
+      "sourceExtract": "BWOF displayed in office reception area, expiry 15/03/2026",
+      "aiGenerated": false,
+      "aiSkillCode": null,
+      "aiConfidence": null,
+      "aiPass": null,
+      "valuerReviewed": true,
+      "valuerEdited": false,
+      "flaggedForOnsite": false,
+      "sectionKey": "site_observations",
+      "fieldKey": "bwof_expiry_noted",
+      "createdAt": "2025-12-15T14:30:00Z"
+    },
+    {
+      "id": "ev-008",
+      "matterId": 11536,
+      "content": "Site has eight marked car parking spaces including one disabled space.",
+      "sourceType": "observation",
+      "sourceDocumentId": null,
+      "sourceReference": "Physical inspection 15 December 2025",
+      "sourceExtract": null,
+      "aiGenerated": false,
+      "aiSkillCode": null,
+      "aiConfidence": null,
+      "aiPass": null,
+      "valuerReviewed": true,
+      "valuerEdited": false,
+      "flaggedForOnsite": false,
+      "sectionKey": "site_land",
+      "fieldKey": "car_parking_count",
+      "createdAt": "2025-12-15T14:45:00Z"
+    },
+    {
+      "id": "ev-009",
+      "matterId": 11536,
+      "content": "Three-phase power supply confirmed by property manager. Main switchboard 400A capacity.",
+      "sourceType": "observation",
+      "sourceDocumentId": null,
+      "sourceReference": "Discussion with James Thompson, property manager, 15 Dec 2025",
+      "sourceExtract": null,
+      "aiGenerated": false,
+      "aiSkillCode": null,
+      "aiConfidence": null,
+      "aiPass": null,
+      "valuerReviewed": true,
+      "valuerEdited": false,
+      "flaggedForOnsite": false,
+      "sectionKey": "building",
+      "fieldKey": "building_services_observed",
+      "createdAt": "2025-12-15T15:00:00Z"
+    },
+    {
+      "id": "ev-010",
+      "matterId": 11536,
+      "content": "Capital value per rating valuation 2024: $980,000. Annual rates: $12,450.",
+      "sourceType": "document",
+      "sourceDocumentId": "doc-007",
+      "sourceReference": "Hastings District Council Rates Certificate, 2024/25",
+      "sourceExtract": "Capital Value: $980,000. Annual Rates (incl GST): $12,450.00",
+      "aiGenerated": true,
+      "aiSkillCode": "LS105",
+      "aiConfidence": "found",
+      "aiPass": 1,
+      "valuerReviewed": true,
+      "valuerEdited": false,
+      "flaggedForOnsite": false,
+      "sectionKey": "opex",
+      "fieldKey": "annual_rates",
+      "createdAt": "2025-12-11T09:00:00Z"
+    },
+    {
+      "id": "ev-011",
+      "matterId": 11536,
+      "content": "Comparable sale: 1025 Windsor Avenue (492m²) sold October 2024 for $1,125,000 ($2,287/m²). Similar quality, single tenant.",
+      "sourceType": "external",
+      "sourceDocumentId": null,
+      "sourceReference": "Quotable Value sales data, Deed L1234567.1",
+      "sourceExtract": null,
+      "aiGenerated": false,
+      "aiSkillCode": null,
+      "aiConfidence": null,
+      "aiPass": null,
+      "valuerReviewed": true,
+      "valuerEdited": false,
+      "flaggedForOnsite": false,
+      "sectionKey": "market_analysis",
+      "fieldKey": "comparable_sales",
+      "createdAt": "2025-12-13T10:00:00Z"
+    },
+    {
+      "id": "ev-012",
+      "matterId": 11536,
+      "content": "Zoning is General Industrial Zone under Hastings District Plan.",
+      "sourceType": "external",
+      "sourceDocumentId": null,
+      "sourceReference": "Hastings District Plan, Planning Maps",
+      "sourceExtract": null,
+      "aiGenerated": false,
+      "aiSkillCode": null,
+      "aiConfidence": null,
+      "aiPass": null,
+      "valuerReviewed": true,
+      "valuerEdited": false,
+      "flaggedForOnsite": false,
+      "sectionKey": "planning_consents",
+      "fieldKey": "zoning_description",
+      "createdAt": "2025-12-11T11:30:00Z"
+    }
+  ],
+  "documents": [
+    {
+      "id": "doc-001",
+      "fileName": "Beach Clubrooms Evaluation incl Tower April 2022.pdf",
+      "documentType": "previous_report",
+      "docStatus": "available",
+      "sharepointItemId": "sp-001",
+      "sharepointUrl": "https://loganstonehb.sharepoint.com/Shared%20Documents/1001-Windsor/Deletions/Beach%20Clubrooms%20Evaluation%20April%202022.pdf",
+      "uploadDate": "2022-04-15T00:00:00Z",
+      "contextScanAt": "2025-12-10T09:00:00Z",
+      "deepAnalysisAt": "2025-12-10T09:15:00Z",
+      "folderName": "Deletions",
+      "fileSize": 2048000,
+      "mimeType": "application/pdf",
+      "metadata": {
+        "suggestedType": "previous_report",
+        "suggestedSections": ["market_evidence", "improvements", "valuation_conclusions"],
+        "description": "Previous valuation report from 2022 — contains comparable sales and prior capital value. Note: Different property (Beach Clubrooms), provided as context only.",
+        "detectedAt": "2025-12-10T09:00:00Z"
+      }
+    },
+    {
+      "id": "doc-002",
+      "fileName": "1001 Windsor Previous Valuation March 2024.pdf",
+      "documentType": "previous_report",
+      "docStatus": "available",
+      "sharepointItemId": "sp-002",
+      "sharepointUrl": "https://loganstonehb.sharepoint.com/Shared%20Documents/1001-Windsor/Deletions/1001%20Windsor%20Previous%20Valuation%20March%202024.pdf",
+      "uploadDate": "2024-03-20T00:00:00Z",
+      "contextScanAt": "2025-12-10T09:05:00Z",
+      "deepAnalysisAt": "2025-12-10T09:20:00Z",
+      "folderName": "Deletions",
+      "fileSize": 1850000,
+      "mimeType": "application/pdf",
+      "metadata": {
+        "suggestedType": "previous_report",
+        "suggestedSections": ["market_evidence", "tenancy_schedule", "valuation_conclusions"],
+        "description": "Previous valuation of 1001 Windsor from March 2024. Market value $1,050,000. Same tenants. Useful for tracking rental growth and market movement.",
+        "detectedAt": "2025-12-10T09:05:00Z"
+      }
+    },
+    {
+      "id": "doc-003",
+      "fileName": "Certificate of Title HA45D-670334.pdf",
+      "documentType": "legal",
+      "docStatus": "available",
+      "sharepointItemId": "sp-003",
+      "sharepointUrl": "https://loganstonehb.sharepoint.com/Shared%20Documents/1001-Windsor/Legal/Certificate%20of%20Title%20HA45D-670334.pdf",
+      "uploadDate": "2025-12-08T10:00:00Z",
+      "contextScanAt": "2025-12-10T09:30:00Z",
+      "deepAnalysisAt": "2025-12-10T09:45:00Z",
+      "folderName": "Legal",
+      "fileSize": 450000,
+      "mimeType": "application/pdf",
+      "metadata": {
+        "suggestedType": "title_certificate",
+        "suggestedSections": ["property_overview", "site_land", "planning_consents"],
+        "description": "Current Certificate of Title. Land area 548m², Freehold, registered owner Hastings Industrial Holdings Ltd. No encumbrances other than standard mortgage.",
+        "detectedAt": "2025-12-10T09:30:00Z"
+      }
+    },
+    {
+      "id": "doc-004",
+      "fileName": "Survey Plan DP 548723.pdf",
+      "documentType": "legal",
+      "docStatus": "available",
+      "sharepointItemId": "sp-004",
+      "sharepointUrl": "https://loganstonehb.sharepoint.com/Shared%20Documents/1001-Windsor/Legal/Survey%20Plan%20DP%20548723.pdf",
+      "uploadDate": "2025-12-08T10:05:00Z",
+      "contextScanAt": "2025-12-10T09:35:00Z",
+      "deepAnalysisAt": null,
+      "folderName": "Legal",
+      "fileSize": 380000,
+      "mimeType": "application/pdf",
+      "metadata": {
+        "suggestedType": "survey_plan",
+        "suggestedSections": ["site_land"],
+        "description": "Deposited Plan showing Lot 1 with dimensions 18.5m × 29.6m.",
+        "detectedAt": "2025-12-10T09:35:00Z"
+      }
+    },
+    {
+      "id": "doc-005",
+      "fileName": "Lease Agreement - TechHub NZ Ltd.pdf",
+      "documentType": "lease",
+      "docStatus": "available",
+      "sharepointItemId": "sp-005",
+      "sharepointUrl": "https://loganstonehb.sharepoint.com/Shared%20Documents/1001-Windsor/Evidence/Lease%20Agreement%20-%20TechHub%20NZ%20Ltd.pdf",
+      "uploadDate": "2025-12-09T14:00:00Z",
+      "contextScanAt": "2025-12-12T10:30:00Z",
+      "deepAnalysisAt": "2025-12-12T10:45:00Z",
+      "folderName": "Evidence",
+      "fileSize": 1250000,
+      "mimeType": "application/pdf",
+      "metadata": {
+        "suggestedType": "lease_agreement",
+        "suggestedSections": ["tenancy_schedule", "lease_terms"],
+        "description": "3-year lease from 1 March 2023. Office 150m². Passing rent $42,000 pa gross. Tenant: TechHub NZ Ltd.",
+        "detectedAt": "2025-12-12T10:30:00Z"
+      }
+    },
+    {
+      "id": "doc-006",
+      "fileName": "Lease Agreement - Distribution Depot Hastings Ltd.pdf",
+      "documentType": "lease",
+      "docStatus": "available",
+      "sharepointItemId": "sp-006",
+      "sharepointUrl": "https://loganstonehb.sharepoint.com/Shared%20Documents/1001-Windsor/Evidence/Lease%20Agreement%20-%20Distribution%20Depot.pdf",
+      "uploadDate": "2025-12-09T14:05:00Z",
+      "contextScanAt": "2025-12-12T10:35:00Z",
+      "deepAnalysisAt": "2025-12-12T10:50:00Z",
+      "folderName": "Evidence",
+      "fileSize": 1320000,
+      "mimeType": "application/pdf",
+      "metadata": {
+        "suggestedType": "lease_agreement",
+        "suggestedSections": ["tenancy_schedule", "lease_terms"],
+        "description": "5-year lease from 15 January 2022. Warehouse 298m². Passing rent $52,000 pa net. Tenant: Distribution Depot Hastings Ltd.",
+        "detectedAt": "2025-12-12T10:35:00Z"
+      }
+    },
+    {
+      "id": "doc-007",
+      "fileName": "HDC Rates Certificate 2024-25.pdf",
+      "documentType": "compliance",
+      "docStatus": "available",
+      "sharepointItemId": "sp-007",
+      "sharepointUrl": "https://loganstonehb.sharepoint.com/Shared%20Documents/1001-Windsor/Evidence/HDC%20Rates%20Certificate%202024-25.pdf",
+      "uploadDate": "2025-12-09T11:00:00Z",
+      "contextScanAt": "2025-12-11T09:00:00Z",
+      "deepAnalysisAt": "2025-12-11T09:10:00Z",
+      "folderName": "Evidence",
+      "fileSize": 180000,
+      "mimeType": "application/pdf",
+      "metadata": {
+        "suggestedType": "rates_certificate",
+        "suggestedSections": ["opex", "property_overview"],
+        "description": "Hastings District Council rates certificate 2024/25. Capital value $980,000. Annual rates $12,450.",
+        "detectedAt": "2025-12-11T09:00:00Z"
+      }
+    },
+    {
+      "id": "doc-008",
+      "fileName": "Seismic Assessment Report - March 2024.pdf",
+      "documentType": "compliance",
+      "docStatus": "available",
+      "sharepointItemId": "sp-008",
+      "sharepointUrl": "https://loganstonehb.sharepoint.com/Shared%20Documents/1001-Windsor/Evidence/Seismic%20Assessment%20Report%20March%202024.pdf",
+      "uploadDate": "2025-12-09T09:30:00Z",
+      "contextScanAt": "2025-12-10T11:00:00Z",
+      "deepAnalysisAt": "2025-12-10T11:15:00Z",
+      "folderName": "Evidence",
+      "fileSize": 2450000,
+      "mimeType": "application/pdf",
+      "metadata": {
+        "suggestedType": "seismic_assessment",
+        "suggestedSections": ["site_observations"],
+        "description": "Engineering assessment dated March 2024. Building rated 67% NBS. Not earthquake prone.",
+        "detectedAt": "2025-12-10T11:00:00Z"
+      }
+    },
+    {
+      "id": "doc-009",
+      "fileName": "GIS Site Plan - 1001 Windsor.pdf",
+      "documentType": "gis",
+      "docStatus": "available",
+      "sharepointItemId": "sp-009",
+      "sharepointUrl": "https://loganstonehb.sharepoint.com/Shared%20Documents/1001-Windsor/Evidence/GIS%20Site%20Plan%20-%201001%20Windsor.pdf",
+      "uploadDate": "2025-12-08T08:00:00Z",
+      "contextScanAt": "2025-12-10T10:00:00Z",
+      "deepAnalysisAt": null,
+      "folderName": "Evidence",
+      "fileSize": 750000,
+      "mimeType": "application/pdf",
+      "metadata": {
+        "suggestedType": "gis_plan",
+        "suggestedSections": ["site_land", "building"],
+        "description": "GIS site plan showing boundaries, building footprint, and site layout. Valuer note required for building measurements.",
+        "detectedAt": "2025-12-10T10:00:00Z"
+      }
+    },
+    {
+      "id": "doc-010",
+      "fileName": "Front Elevation.jpg",
+      "documentType": "photo",
+      "docStatus": "available",
+      "sharepointItemId": "sp-010",
+      "sharepointUrl": "https://loganstonehb.sharepoint.com/Shared%20Documents/1001-Windsor/Photos/Front%20Elevation.jpg",
+      "uploadDate": "2025-12-15T14:00:00Z",
+      "contextScanAt": null,
+      "deepAnalysisAt": null,
+      "folderName": "Photos",
+      "fileSize": 2400000,
+      "mimeType": "image/jpeg",
+      "metadata": {
+        "suggestedType": "site_photo",
+        "suggestedSections": ["building"],
+        "description": "Photograph of building front elevation from Windsor Avenue. Shows office entrance, signage, fencing.",
+        "detectedAt": null
+      }
+    },
+    {
+      "id": "doc-011",
+      "fileName": "Warehouse Interior.jpg",
+      "documentType": "photo",
+      "docStatus": "available",
+      "sharepointItemId": "sp-011",
+      "sharepointUrl": "https://loganstonehb.sharepoint.com/Shared%20Documents/1001-Windsor/Photos/Warehouse%20Interior.jpg",
+      "uploadDate": "2025-12-15T14:10:00Z",
+      "contextScanAt": null,
+      "deepAnalysisAt": null,
+      "folderName": "Photos",
+      "fileSize": 2100000,
+      "mimeType": "image/jpeg",
+      "metadata": {
+        "suggestedType": "site_photo",
+        "suggestedSections": ["building"],
+        "description": "Interior warehouse photograph showing clearspan accommodation, roller door, steel portal frame.",
+        "detectedAt": null
+      }
+    },
+    {
+      "id": "doc-012",
+      "fileName": "Office Fitout.jpg",
+      "documentType": "photo",
+      "docStatus": "available",
+      "sharepointItemId": "sp-012",
+      "sharepointUrl": "https://loganstonehb.sharepoint.com/Shared%20Documents/1001-Windsor/Photos/Office%20Fitout.jpg",
+      "uploadDate": "2025-12-15T14:15:00Z",
+      "contextScanAt": null,
+      "deepAnalysisAt": null,
+      "folderName": "Photos",
+      "fileSize": 1800000,
+      "mimeType": "image/jpeg",
+      "metadata": {
+        "suggestedType": "site_photo",
+        "suggestedSections": ["building"],
+        "description": "Photograph of office interior showing open plan work area, suspended ceiling, carpet tiles.",
+        "detectedAt": null
+      }
+    },
+    {
+      "id": "doc-013",
+      "fileName": "Loading Bay.jpg",
+      "documentType": "photo",
+      "docStatus": "available",
+      "sharepointItemId": "sp-013",
+      "sharepointUrl": "https://loganstonehb.sharepoint.com/Shared%20Documents/1001-Windsor/Photos/Loading%20Bay.jpg",
+      "uploadDate": "2025-12-15T14:20:00Z",
+      "contextScanAt": null,
+      "deepAnalysisAt": null,
+      "folderName": "Photos",
+      "fileSize": 1950000,
+      "mimeType": "image/jpeg",
+      "metadata": {
+        "suggestedType": "site_photo",
+        "suggestedSections": ["building"],
+        "description": "Photograph of warehouse loading bay with double-width roller door.",
+        "detectedAt": null
+      }
+    },
+    {
+      "id": "doc-014",
+      "fileName": "Car Park and Yard.jpg",
+      "documentType": "photo",
+      "docStatus": "available",
+      "sharepointItemId": "sp-014",
+      "sharepointUrl": "https://loganstonehb.sharepoint.com/Shared%20Documents/1001-Windsor/Photos/Car%20Park%20and%20Yard.jpg",
+      "uploadDate": "2025-12-15T14:25:00Z",
+      "contextScanAt": null,
+      "deepAnalysisAt": null,
+      "folderName": "Photos",
+      "fileSize": 1700000,
+      "mimeType": "image/jpeg",
+      "metadata": {
+        "suggestedType": "site_photo",
+        "suggestedSections": ["site_land"],
+        "description": "Photograph showing on-site car parking and concrete yard area.",
+        "detectedAt": null
+      }
+    }
+  ],
+  "sharepointFolder": {
+    "folderUrl": "https://loganstonehb.sharepoint.com/Shared%20Documents/1001-Windsor",
+    "folderName": "1001 Windsor Avenue Hastings",
+    "subfolders": [
+      {
+        "name": "Deletions",
+        "itemId": "sf-001",
+        "fileCount": 2
+      },
+      {
+        "name": "Legal",
+        "itemId": "sf-002",
+        "fileCount": 2
+      },
+      {
+        "name": "Evidence",
+        "itemId": "sf-003",
+        "fileCount": 4
+      },
+      {
+        "name": "Photos",
+        "itemId": "sf-004",
+        "fileCount": 5
+      }
+    ]
+  }
+}

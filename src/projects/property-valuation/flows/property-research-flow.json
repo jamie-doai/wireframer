@@ -1,0 +1,16 @@
+{
+  "id": "property-research-flow",
+  "title": "Property Valuation — Research to Report",
+  "description": "Complete workflow from document analysis through onsite inspection to final report writing.",
+  "persona": "William, a commercial property valuer managing complex industrial property assessments",
+  "diagram": "graph LR\n A[Document Selection] --> B[AI Analysis] --> C[Report Overview] --> D[Section Detail] --> E[Onsite Editing] --> F[Report Writing] --> G[Submit Report]",
+  "steps": [
+    { "label": "Document Selection", "route": "/val/documents" },
+    { "label": "AI Analysis", "route": "/val/loading" },
+    { "label": "Report Overview", "route": "/val/report" },
+    { "label": "Section Detail", "route": "/val/section/property_overview" },
+    { "label": "Onsite Editing", "route": "/val/onsite/property_overview" },
+    { "label": "Report Writing", "route": "/val/report-write/property_overview" },
+    { "label": "Submit Report", "route": "/val/submit" }
+  ]
+}

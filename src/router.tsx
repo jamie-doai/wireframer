@@ -34,6 +34,16 @@ import ConfirmationPMPage from './projects/prescription-manager/pages/Confirmati
 import SuccessPage from './projects/prescription-manager/pages/SuccessPage'
 import HistoryPage from './projects/prescription-manager/pages/HistoryPage'
 import SettingsPMPage from './projects/prescription-manager/pages/SettingsPage'
+import DocumentSelectionPage from './projects/property-valuation/pages/DocumentSelectionPage'
+import LoadingPage from './projects/property-valuation/pages/LoadingPage'
+import ReportOverviewPage from './projects/property-valuation/pages/ReportOverviewPage'
+import SectionDetailPage from './projects/property-valuation/pages/SectionDetailPage'
+import OnsiteSectionPage from './projects/property-valuation/pages/OnsiteSectionPage'
+import OnsiteOverviewPage from './projects/property-valuation/pages/OnsiteOverviewPage'
+import OnsiteCompletePage from './projects/property-valuation/pages/OnsiteCompletePage'
+import ReportWritingPage from './projects/property-valuation/pages/ReportWritingPage'
+import ReportWriteOverviewPage from './projects/property-valuation/pages/ReportWriteOverviewPage'
+import SubmitReportPage from './projects/property-valuation/pages/SubmitReportPage'
 
 export const router = createBrowserRouter([
   {
@@ -174,6 +184,46 @@ export const router = createBrowserRouter([
       {
         path: '/pm/settings',
         element: <SettingsPMPage />,
+      },
+      {
+        path: '/val/documents',
+        element: <DocumentSelectionPage />,
+      },
+      {
+        path: '/val/loading',
+        element: <LoadingPage />,
+      },
+      {
+        path: '/val/report',
+        element: <ReportOverviewPage />,
+      },
+      {
+        path: '/val/section/:sectionKey',
+        element: <SectionDetailPage />,
+      },
+      {
+        path: '/val/onsite',
+        element: <OnsiteOverviewPage />,
+      },
+      {
+        path: '/val/onsite/:sectionKey',
+        element: <OnsiteSectionPage />,
+      },
+      {
+        path: '/val/onsite-complete',
+        element: <OnsiteCompletePage />,
+      },
+      {
+        path: '/val/report-write',
+        element: <ReportWriteOverviewPage />,
+      },
+      {
+        path: '/val/report-write/:sectionKey',
+        element: <ReportWritingPage />,
+      },
+      {
+        path: '/val/submit',
+        element: <SubmitReportPage />,
       },
     ],
   },

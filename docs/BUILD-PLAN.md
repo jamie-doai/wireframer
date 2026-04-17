@@ -506,47 +506,66 @@ Complete this before using ProtoKit with a real client. Run it against a fresh c
 
 ### T4.1 — Scope-of-Work Generator
 
+**Output location:** `src/projects/{slug}/docs/scope.md`
+
 - [ ] Create `src/tools/ScopeGenerator.ts`
-  - [ ] Read project flows, screens, data entities
+  - [ ] Read project flows from `src/projects/{slug}/flows/*.json`
+  - [ ] Read data entities from `src/projects/{slug}/data/{slug}.json`
   - [ ] Generate structured markdown scope document
   - [ ] Include: screens by flow, data entities, navigation, technical requirements
+  - [ ] Write to `src/projects/{slug}/docs/scope.md`
   - [ ] Export to JSON for external tool consumption
 - [ ] Create `src/tools/LLMScopeExport.ts`
   - [ ] Claude-optimized JSON/XML format
   - [ ] Include component usage, data structure, navigation patterns
   - [ ] Use case: LLM-based quote/estimate generation
-- [ ] Add export command to dev panel or CLI
-- [ ] Test with prescription-manager and hilton-brown-swimming projects
-
-### T4.2 — Telos Integration
-
-- [ ] Create `src/tools/ExportToTelos.ts`
-  - [ ] Use `telos-mcp` MCP server (already available)
-  - [ ] Export scope document to Telos
-  - [ ] Create tickets per screen/flow
-  - [ ] Link tickets to project
-  - [ ] Optional: sync completion status back to ProtoKit
-- [ ] Document Telos workflow in `docs/SCOPE-MANAGEMENT.md`
-- [ ] Test with real Telos project
-
-### T4.3 — Feature Overview Panel
-
-- [ ] Create `src/panels/FeatureOverviewPanel.tsx`
-  - [ ] List view: all screens grouped by flow
-  - [ ] Show in-scope/out-of-scope status per screen
-  - [ ] Show backend requirements (required/none/future)
-  - [ ] Link to Telos tickets if available
-  - [ ] Toggle between list and diagram view
-- [ ] Add scope metadata to project data JSON schema:
+- [ ] Add scope data structure to project data JSON:
   ```json
   {
     "scope": {
-      "screens": {"/route": {"status": "in-scope", "backend": "required"}},
-      "features": [{"id": "", "name": "", "status": "", "telosTicket": ""}]
+      "features": [{"id": "", "name": "", "status": "", "telosTicket": "", "backend": "", "priority": ""}],
+      "screens": {"/route": {"status": "", "features": []}}
     }
   }
   ```
-- [ ] Add hotkey to open Feature Overview Panel
+- [ ] Add export command to workspace panel (hotkey: `S`)
+- [ ] Test with prescription-manager and hilton-brown-swimming projects
+
+### T4.2 — Telos Integration (Hybrid Status Tracking)
+
+**Status tracking:** Manual with optional Telos sync
+
+- [ ] Create `src/tools/ExportToTelos.ts`
+  - [ ] Use `telos-mcp` MCP server (already available)
+  - [ ] Export scope document to Telos project
+  - [ ] Create tickets per feature/screen
+  - [ ] Store telosTicket IDs in project data JSON scope.features[].telosTicket
+  - [ ] Link tickets to project
+- [ ] Create `src/tools/TelosSync.ts`
+  - [ ] Poll Telos for ticket status updates (background sync)
+  - [ ] Update local scope data with Telos status
+  - [ ] Cache last sync timestamp
+  - [ ] Show "sync with Telos" button in Feature Overview Panel
+- [ ] Add Telos status indicator in Feature Overview Panel (green dot = synced, gray = manual)
+- [ ] Document Telos workflow in `docs/SCOPE-MANAGEMENT.md`
+- [ ] Test with real Telos project
+
+### T4.3 — Feature Overview Panel (Scope Overview Viewer)
+
+**Views:** Dashboard stats + Mermaid diagram (toggle between)
+
+- [ ] Create `src/panels/FeatureOverviewPanel.tsx`
+  - [ ] **Dashboard view:** Stats cards showing counts (Complete: N, In Progress: N, Not Started: N, Not in Scope: N)
+  - [ ] **List view:** All screens grouped by flow with status badges
+  - [ ] **Diagram view:** Mermaid sitemap with color-coded nodes by status (green=complete, yellow=in-progress, gray=not-started, red=not-in-scope)
+  - [ ] Show backend requirements (required/none/future)
+  - [ ] Show feature priority (high/medium/low)
+  - [ ] Link to Telos tickets if available
+  - [ ] Toggle buttons: Dashboard | List | Diagram
+  - [ ] Manual status toggle (click to change status)
+- [ ] Scope data already added in T4.1
+- [ ] Add hotkey: `S` to open Feature Overview Panel
+- [ ] Add to hotkey panel reference
 - [ ] Update `skills/new-prototype.md` to include scope marking step
 
 ### T4.4 — Sitemap Generator
