@@ -20,7 +20,7 @@ export default function HistoryPage() {
 
         {/* Request Timeline */}
         <div className="space-y-3">
-          {data.requestHistory.map((request, index) => (
+          {data.requestHistory.map((request) => (
             <div key={request.id} className="rounded border border-gray-400 bg-white p-6">
               <div className="flex items-start justify-between gap-4">
                 <div className="flex-1">

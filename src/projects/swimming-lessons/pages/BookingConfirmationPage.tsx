@@ -1,19 +1,8 @@
 import { LayoutCentered } from '../../../components/variants/layout/LayoutCentered'
-import { VariantSlot } from '../../../components/VariantSlot'
-
-const navProps = {
-  logo: 'SwimClub',
-  username: 'Emma Johnson',
-  links: [
-    { label: 'Dashboard', href: '/swim/dashboard' },
-    { label: 'Browse Lessons', href: '/swim/lessons' },
-    { label: 'My Bookings', href: '/swim/bookings' },
-  ],
-}
 
 export default function BookingConfirmationPage() {
   return (
-    <LayoutCentered nav={<VariantSlot category="nav" props={navProps} />}>
+    <LayoutCentered>
       <div className="text-center space-y-6 py-12">
         <div className="text-5xl">✓</div>
 

@@ -95,7 +95,7 @@ export default function ReportOverviewPage() {
   }
 
   // Helper: Get status badge for evidence based on aiConfidence
-  const getEvidenceStatusBadge = (aiConfidence?: string) => {
+  const getEvidenceStatusBadge = (aiConfidence?: string | null) => {
     switch (aiConfidence) {
       case 'high':
         return { text: 'Verified', colorClass: 'border-l-green-500', badgeClass: 'bg-gray-900 text-white' }
