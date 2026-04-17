@@ -7,6 +7,8 @@ export default function ReportOverviewPage() {
   const [activeTab, setActiveTab] = useState<'sections' | 'todos' | 'documents'>('sections')
   const [selectedSectionKey, setSelectedSectionKey] = useState<string | null>(null)
   const [sectionTab, setSectionTab] = useState<'todo' | 'evidence'>('todo')
+  const [expandedDocs, setExpandedDocs] = useState<string[]>([])
+  const [selectedDocs, setSelectedDocs] = useState<string[]>([])
 
   // Aggregate all check-on-site items grouped by section
   const allTodoItems = data.reportSections.flatMap((section) =>
@@ -31,8 +33,20 @@ export default function ReportOverviewPage() {
     return acc
   }, {} as Record<string, typeof data.documents>)
 
-  const folderOrder = ['Deletions', 'Legal', 'Evidence', 'Photos']
+  const folderOrder = ["Deletions", "Legal", "Evidence"]
   const orderedFolders = folderOrder.filter((f) => groupedDocs[f])
+
+  const toggleDocExpanded = (docId: string) => {
+    setExpandedDocs((prev) =>
+      prev.includes(docId) ? prev.filter((id) => id !== docId) : [...prev, docId]
+    )
+  }
+
+  const toggleDocSelected = (docId: string) => {
+    setSelectedDocs((prev) =>
+      prev.includes(docId) ? prev.filter((id) => id !== docId) : [...prev, docId]
+    )
+  }
 
   const getStatusBadge = (status: string) => {
     switch (status) {
@@ -67,6 +81,29 @@ export default function ReportOverviewPage() {
       photo: 'Photo',
     }
     return labels[type] || type
+  }
+
+  // Helper: Get evidence items for a document
+  const getDocumentEvidence = (docId: string) => {
+    return data.evidenceItems.filter((e) => e.sourceDocumentId === docId)
+  }
+
+  // Helper: Map sectionKey to display name
+  const getCategoryLabel = (sectionKey: string) => {
+    const section = data.reportSections.find((s) => s.sectionKey === sectionKey)
+    return section?.sectionLabel || sectionKey
+  }
+
+  // Helper: Get status badge for evidence based on aiConfidence
+  const getEvidenceStatusBadge = (aiConfidence?: string) => {
+    switch (aiConfidence) {
+      case 'high':
+        return { text: 'Verified', colorClass: 'border-l-green-500', badgeClass: 'bg-gray-900 text-white' }
+      case 'medium':
+        return { text: 'Partial', colorClass: 'border-l-orange-400', badgeClass: 'bg-gray-100 text-gray-900' }
+      default:
+        return { text: 'Pending', colorClass: 'border-l-gray-300', badgeClass: 'bg-white text-gray-700' }
+    }
   }
 
   // Report Header Component
@@ -350,60 +387,173 @@ export default function ReportOverviewPage() {
     </div>
   )
 
-  // Document Analysis Tab Content
+  // Document Analysis Tab Content - Card-based layout
   const documentsContent = (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <p className="text-sm text-gray-700">
-          {data.documents.length} documents analyzed. You can re-analyze if needed.
+          {data.documents.filter(d => d.documentType !== 'photo').length} documents analyzed. Select documents to include in report.
         </p>
         <Link
-          to="/val/documents"
+          to="/val/loading"
           className="rounded border border-gray-900 bg-gray-900 px-4 py-2 text-sm font-medium text-white hover:bg-gray-800"
         >
-          Re-analyze Documents
+          Re-analyse All
         </Link>
       </div>
 
       {orderedFolders.map((folderName) => (
-        <div key={folderName} className="space-y-3">
+        <div key={folderName} className="space-y-4">
           <h3 className="font-semibold text-gray-900">{folderName}</h3>
-          <div className="rounded border border-gray-400">
-            <table className="w-full">
-              <thead className="border-b border-gray-400 bg-gray-100">
-                <tr>
-                  <th className="px-4 py-3 text-left text-sm font-medium text-gray-900">Document</th>
-                  <th className="px-4 py-3 text-left text-sm font-medium text-gray-900">Type</th>
-                  <th className="px-4 py-3 text-left text-sm font-medium text-gray-900">Size</th>
-                  <th className="px-4 py-3 text-left text-sm font-medium text-gray-900">Uploaded</th>
-                </tr>
-              </thead>
-              <tbody>
-                {groupedDocs[folderName].map((doc) => (
-                  <tr key={doc.id} className="border-b border-gray-200 last:border-0 hover:bg-gray-50">
-                    <td className="px-4 py-3">
-                      <p className="font-medium text-gray-900">{doc.fileName}</p>
-                      {doc.metadata?.description && (
-                        <p className="mt-1 text-xs text-gray-700">{doc.metadata.description}</p>
-                      )}
-                    </td>
-                    <td className="px-4 py-3">
-                      <span
-                        className={`rounded px-2 py-1 text-xs ${
-                          doc.documentType === 'previous_report'
-                            ? 'border border-gray-900 bg-gray-900 text-white'
-                            : 'border border-gray-400 bg-gray-100 text-gray-900'
-                        }`}
-                      >
-                        {getDocTypeLabel(doc.documentType)}
-                      </span>
-                    </td>
-                    <td className="px-4 py-3 text-sm text-gray-700">{formatFileSize(doc.fileSize)}</td>
-                    <td className="px-4 py-3 text-sm text-gray-700">{formatDate(doc.uploadDate)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div className="space-y-4">
+            {groupedDocs[folderName]
+              .filter((doc) => doc.documentType !== 'photo')
+              .map((doc) => {
+                const isExpanded = expandedDocs.includes(doc.id)
+                const isSelected = selectedDocs.includes(doc.id)
+                const docEvidence = getDocumentEvidence(doc.id)
+                const verifiedCount = docEvidence.filter((e) => e.aiConfidence === 'high').length
+                const partialCount = docEvidence.filter((e) => e.aiConfidence === 'medium').length
+
+                return (
+                  <div key={doc.id} className="rounded border border-gray-400 bg-white">
+                    {/* Document Header Card */}
+                    <div className="p-4">
+                      <div className="flex items-start gap-3">
+                        {/* Selection Checkbox */}
+                        <input
+                          type="checkbox"
+                          checked={isSelected}
+                          onChange={() => toggleDocSelected(doc.id)}
+                          className="mt-1 h-4 w-4 border-gray-400"
+                        />
+
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center gap-3 flex-wrap">
+                            {/* Document Name */}
+                            <h4 className="font-medium text-gray-900">{doc.fileName}</h4>
+
+                            {/* Document Type Badge */}
+                            <span
+                              className={`rounded px-2 py-1 text-xs ${
+                                doc.documentType === 'previous_report'
+                                  ? 'border border-gray-900 bg-gray-900 text-white'
+                                  : 'border border-gray-400 bg-gray-100 text-gray-900'
+                              }`}
+                            >
+                              {getDocTypeLabel(doc.documentType)}
+                            </span>
+                          </div>
+
+                          {/* Stats */}
+                          <p className="mt-1 text-xs text-gray-700">
+                            {docEvidence.length} claims, {verifiedCount} verified, {partialCount} partial
+                          </p>
+
+                          {/* Metadata */}
+                          <p className="mt-1 text-xs text-gray-500">
+                            {formatFileSize(doc.fileSize)} • {formatDate(doc.uploadDate)}
+                            {doc.metadata?.description && ` • ${doc.metadata.description}`}
+                          </p>
+                        </div>
+
+                        {/* Action Buttons */}
+                        <div className="flex items-center gap-2">
+                          <Link
+                            to="/val/loading"
+                            className="rounded border border-gray-400 px-3 py-1 text-xs font-medium text-gray-700 hover:bg-gray-100"
+                          >
+                            Re-analyse
+                          </Link>
+                          <button
+                            onClick={() => toggleDocExpanded(doc.id)}
+                            className="rounded border border-gray-400 px-3 py-1 text-xs font-medium text-gray-700 hover:bg-gray-100"
+                          >
+                            {isExpanded ? 'Collapse' : 'Expand'}
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Expanded Evidence Cards */}
+                    {isExpanded && docEvidence.length > 0 && (
+                      <div className="border-t border-gray-200 bg-gray-50 p-4">
+                        <p className="mb-3 text-xs font-medium text-gray-700 uppercase">
+                          Extracted Facts ({docEvidence.length})
+                        </p>
+                        <div className="space-y-3">
+                          {docEvidence.map((evidence) => {
+                            const status = getEvidenceStatusBadge(evidence.aiConfidence)
+                            return (
+                              <div
+                                key={evidence.id}
+                                className={`rounded border border-gray-300 bg-white p-3 border-l-4 ${status.colorClass}`}
+                              >
+                                <div className="flex items-start justify-between gap-3">
+                                  <div className="flex-1">
+                                    {/* Category and Status */}
+                                    <div className="flex items-center gap-2 mb-2">
+                                      <span className="rounded bg-gray-100 px-2 py-0.5 text-xs text-gray-700">
+                                        {getCategoryLabel(evidence.sectionKey)}
+                                      </span>
+                                      <span className={`rounded px-2 py-0.5 text-xs ${status.badgeClass}`}>
+                                        {status.text}
+                                      </span>
+                                    </div>
+
+                                    {/* Fact Content */}
+                                    <p className="text-sm text-gray-800">{evidence.content}</p>
+
+                                    {/* Source Reference */}
+                                    <p className="mt-2 text-xs text-gray-500">
+                                      Source: {evidence.sourceReference || 'AI extracted'}
+                                    </p>
+                                  </div>
+
+                                  {/* Action Buttons */}
+                                  <div className="flex items-center gap-1">
+                                    <button
+                                      className="rounded p-1 text-gray-500 hover:bg-gray-100 hover:text-gray-700"
+                                      title="Edit"
+                                    >
+                                      <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                                      </svg>
+                                    </button>
+                                    <button
+                                      className="rounded p-1 text-gray-500 hover:bg-gray-100 hover:text-gray-700"
+                                      title="Flag"
+                                    >
+                                      <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 21v-8a2 2 0 012-2h14a2 2 0 012 2v8M3 21h18M5 21v-8a2 2 0 012-2h14a2 2 0 012 2v8" />
+                                      </svg>
+                                    </button>
+                                    <button
+                                      className="rounded p-1 text-gray-500 hover:bg-gray-100 hover:text-green-600"
+                                      title="Verify"
+                                    >
+                                      <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                                      </svg>
+                                    </button>
+                                  </div>
+                                </div>
+                              </div>
+                            )
+                          })}
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Expanded but no evidence */}
+                    {isExpanded && docEvidence.length === 0 && (
+                      <div className="border-t border-gray-200 bg-gray-50 p-4">
+                        <p className="text-sm text-gray-500">No extracted facts for this document</p>
+                      </div>
+                    )}
+                  </div>
+                )
+              })}
           </div>
         </div>
       ))}

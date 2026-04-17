@@ -16,7 +16,7 @@ export default function DocumentSelectionPage() {
     return acc
   }, {} as Record<string, typeof data.documents>)
 
-  const folderOrder = ['Deletions', 'Legal', 'Evidence', 'Photos']
+  const folderOrder = ["Deletions", "Legal", "Evidence"]
   const orderedFolders = folderOrder.filter((f) => groupedDocs[f])
 
   const toggleDoc = (id: string) => {

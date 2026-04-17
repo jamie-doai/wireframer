@@ -9,8 +9,8 @@
     { "label": "AI Analysis", "route": "/val/loading" },
     { "label": "Report Overview", "route": "/val/report" },
     { "label": "Section Detail", "route": "/val/section/property_overview" },
-    { "label": "Onsite Editing", "route": "/val/onsite/property_overview" },
-    { "label": "Report Writing", "route": "/val/report-write/property_overview" },
+    { "label": "Onsite Editing", "route": "/val/onsite" },
+    { "label": "Report Writing", "route": "/val/report-write" },
     { "label": "Submit Report", "route": "/val/submit" }
   ]
 }
